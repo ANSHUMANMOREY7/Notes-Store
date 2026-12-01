@@ -1,4 +1,35 @@
-const MobileLoader = ({ title, description, icon: Icon }) => {
+import { useEffect } from "react";
+
+const MobileLoader = ({ title, description, icon }) => {
+  const Icon = icon;
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalHtmlOverflow = document.documentElement.style.overflow;
+
+    const handleScrollLock = () => {
+      if (mediaQuery.matches) {
+        document.body.style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
+      } else {
+        document.body.style.overflow = originalBodyOverflow;
+        document.documentElement.style.overflow = originalHtmlOverflow;
+      }
+    };
+
+    handleScrollLock();
+
+    mediaQuery.addEventListener("change", handleScrollLock);
+
+    return () => {
+      document.body.style.overflow = originalBodyOverflow;
+      document.documentElement.style.overflow = originalHtmlOverflow;
+
+      mediaQuery.removeEventListener("change", handleScrollLock);
+    };
+  }, []);
+
   return (
     <div
       role="status"
@@ -14,7 +45,7 @@ const MobileLoader = ({ title, description, icon: Icon }) => {
         <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-purple-500 animate-spin" />
 
         {/* Dynamic Icon */}
-        <Icon className="w-9 h-9 text-purple-400" />
+        {Icon && <Icon className="w-9 h-9 text-purple-400" />}
 
       </div>
 

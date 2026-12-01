@@ -14,7 +14,7 @@ import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
 import StaffRegister from "./pages/Portals/StaffRegister";
 import ProtectedRoute from "./pages/Portals/ProtectedRoute";
-import { Toaster } from 'react-hot-toast'
+import ToastProvider from './components/ToastProvider'
 
 function App() {
   const location = useLocation();
@@ -22,36 +22,8 @@ function App() {
     
     
   <div className="flex flex-col min-h-screen">
-    <Toaster 
-        position="center-top"
-       toastOptions={{
-  style: {
-    background: '#1a1717', 
-    color: '#fff',        
-    borderRadius: '16px',
-    fontSize: '14px',
-    padding: '16px',
-  
-  },
-  success: {
-   
-    iconTheme: {
-      primary: '#22c55e',   
-      secondary: '#fff',  
-    },
-  
-  },
-  error: {
-    iconTheme: {
-      primary: '#ef4444',   
-      secondary: '#fff',
-    },
-  
-  }
-}}
-      />
-    
-        <ScrollToTop />
+    <ToastProvider />
+    <ScrollToTop />
     <StarsBackground semester={location.pathname + location.search} />
     <main className="flex-grow">
     <Routes>

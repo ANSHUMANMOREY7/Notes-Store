@@ -1,4 +1,4 @@
-import { memo, useState, useEffect, useRef } from "react";
+import { memo, useState, useEffect, useRef, createElement  } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import {
@@ -214,7 +214,9 @@ return (
                       <p className="text-[10px] sm:text-xs font-bold uppercase">
                         {title}
                       </p>
-                      <Icon className="w-5 h-5 shrink-0" />
+                      {createElement(Icon, {
+  className: "w-5 h-5 shrink-0",
+})}
                     </div>
 
                     <h3 className="text-xl sm:text-3xl font-black break-words">

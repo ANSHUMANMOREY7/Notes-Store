@@ -1,15 +1,55 @@
-import { memo, useState } from 'react';
-import React from 'react';
-import './Navbar.css';
-import { Link ,useNavigate } from 'react-router-dom';
-import { toast } from 'react-hot-toast';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { memo, useState, useEffect, useRef, useCallback } from "react";
+import "./Navbar.css";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { toast } from "react-hot-toast";
+import { FaBars, FaTimes } from "react-icons/fa";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isAdmin = Boolean(sessionStorage.getItem("adminToken")); 
+
+  const linksRef = useRef(null);
+
+  const [indicator, setIndicator] = useState({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
+  const isAdmin = Boolean(sessionStorage.getItem("adminToken"));
+
   const closeMenu = () => setIsMenuOpen(false);
+
+  const moveIndicator = useCallback((element) => {
+  if (!element) {
+    setIndicator((prev) => ({ ...prev, opacity: 0 }));
+    return;
+  }
+
+  setIndicator({
+    left: element.offsetLeft,
+    width: element.offsetWidth,
+    opacity: 1,
+  });
+}, []);
+
+const resetIndicator = useCallback(() => {
+  const activeLink = linksRef.current?.querySelector(".bb.active");
+  moveIndicator(activeLink);
+}, [moveIndicator]);
+
+useEffect(() => {
+  const frameId = requestAnimationFrame(resetIndicator);
+
+  window.addEventListener("resize", resetIndicator);
+
+  return () => {
+    cancelAnimationFrame(frameId);
+    window.removeEventListener("resize", resetIndicator);
+  };
+}, [location.pathname, isAdmin, resetIndicator]);
 
   const handleLogout = () => {
     sessionStorage.removeItem("adminToken");
@@ -17,42 +57,102 @@ const Navbar = () => {
     closeMenu();
     toast.success("Logged out successfully!");
   };
+
   return (
-    <>
-      <div className='navbar font-[font1]'>
-        <Link to="/" onClick={closeMenu}>
-          <span className='icon-text'>Notes Store</span>
-        </Link>
+    <div className="navbar font-[font1]">
+      <Link to="/" onClick={closeMenu}>
+        <span className="icon-text">Notes Store</span>
+      </Link>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setIsMenuOpen((open) => !open)}
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isMenuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setIsMenuOpen((open) => !open)}
+      >
+        {isMenuOpen ? (
+          <FaTimes aria-hidden="true" />
+        ) : (
+          <FaBars aria-hidden="true" />
+        )}
+      </button>
+
+      <div
+        id="primary-navigation"
+        ref={linksRef}
+        className={`navbar-links${isMenuOpen ? " is-open" : ""}`}
+        onMouseLeave={resetIndicator}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            resetIndicator();
+          }
+        }}
+      >
+        <span
+          className="nav-indicator"
+          aria-hidden="true"
+          style={{
+            left: `${indicator.left}px`,
+            width: `${indicator.width}px`,
+            opacity: indicator.opacity,
+          }}
+        />
+        <NavLink
+          to="/Student"
+          className="bb"
+          onClick={closeMenu}
+          onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+          onFocus={(e) => moveIndicator(e.currentTarget)}
         >
-          {isMenuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
-        </button>
+          Notes
+        </NavLink>
 
-        <div id="primary-navigation" className={`navbar-links${isMenuOpen ? ' is-open' : ''}`}>
-          <Link to="/about" className='bb' onClick={closeMenu}>About Us</Link>
-          <Link to="/contact" className='bb' onClick={closeMenu}>Contact Us</Link>
-          <Link to="/Student" className='bb' onClick={closeMenu}>Notes</Link>
-        
-          {isAdmin ? (
-            <span
-              className='bb logout-btn'
-              onClick={handleLogout}
-            >
-              Logout
-            </span>
-          ) : (
-            <Link to="/admin-login" className='bb' onClick={closeMenu}>Admin Login</Link>
-          )}
-        </div>
+        <NavLink
+          to="/about"
+          className="bb"
+          onClick={closeMenu}
+          onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+          onFocus={(e) => moveIndicator(e.currentTarget)}
+        >
+          About Us
+        </NavLink>
+
+        <NavLink
+          to="/contact"
+          className="bb"
+          onClick={closeMenu}
+          onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+          onFocus={(e) => moveIndicator(e.currentTarget)}
+        >
+          Contact Us
+        </NavLink>
+
+
+        {isAdmin ? (
+          <button
+            type="button"
+            className="bb logout-btn"
+            onClick={handleLogout}
+            onMouseEnter={() => moveIndicator(null)}
+            onFocus={() => moveIndicator(null)}
+          >
+            Logout
+          </button>
+        ) : (
+          <NavLink
+            to="/admin-login"
+            className="bb"
+            onClick={closeMenu}
+            onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+            onFocus={(e) => moveIndicator(e.currentTarget)}
+          >
+            Admin Login
+          </NavLink>
+        )}
       </div>
-    </>
+    </div>
   );
 };
 
