@@ -38,7 +38,7 @@ return (
     description="Have questions, feedback, or need support? We're here to help!"
   />
 
-   <div className="contact-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-10 items-stretch">
+   <div className="contact-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 md:gap-10 items-stretch">
           {/* Left Side: Faculty Info Card */}
 <div className="lg:col-span-2">
   <div className="contact-card h-full bg-black/70 p-10 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden flex flex-col justify-center">
