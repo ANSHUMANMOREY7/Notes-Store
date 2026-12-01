@@ -212,28 +212,55 @@
     box-shadow: none;
     transform: none;
 }
-/* Homepage CTA subtle pulse */
+/* Homepage CTA animated border */
 
-.button.explore-cta {
-    animation: explorePulse 3s ease-in-out infinite;
+@property --explore-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
 }
 
-@keyframes explorePulse {
-    0%, 100% {
-        box-shadow: 0 0 5px rgba(168, 85, 247, 0.15);
+.button.explore-cta {
+    border: 1.5px solid transparent;
+
+    background:
+        linear-gradient(black, black) padding-box,
+        conic-gradient(
+            from var(--explore-angle),
+            transparent 0deg,
+            transparent 240deg,
+            #a855f7 300deg,
+            #e9d5ff 330deg,
+            transparent 360deg
+        ) border-box;
+
+    animation: exploreBorder 3s linear infinite;
+}
+
+@keyframes exploreBorder {
+    from {
+        --explore-angle: 0deg;
     }
 
-    50% {
-        box-shadow: 0 0 16px 2px rgba(168, 85, 247, 0.4);
+    to {
+        --explore-angle: 360deg;
     }
 }
 
 .button.explore-cta:hover {
     animation: none;
+    background: rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-.button.explore-cta {
-    animation: explorePulse 2s ease-in-out infinite;
+    .button.explore-cta {
+        animation: none;
+    }
 }
+@media (max-width: 767px) {
+    .button.explore-cta {
+        width: 100%;
+        padding: 15px 16px;
+        font-size: 15px;
+    }
 }
