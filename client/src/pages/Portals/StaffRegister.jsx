@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import Button from "../../components/Buttons/Button";
@@ -162,7 +162,21 @@ return (
   disabled={loading}
   className="full-width"
 />
-
+{/* Registration Approval Notice */}
+{!otpSent && (
+  <p className="text-xs text-gray-400 text-center leading-relaxed mt-2">
+    Only faculty email addresses approved by the Super Admin
+    can be registered. To request approval, submit your faculty
+    email address through the{" "}
+    <Link
+      to="/contact"
+      className="text-purple-300 hover:text-white underline transition-colors"
+    >
+      Contact Us
+    </Link>{" "}
+    page.
+  </p>
+)}
 
               </div>
       </div>
