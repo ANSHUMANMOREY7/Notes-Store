@@ -24,11 +24,11 @@ const Home = () => {
 
       <div className="overflow-x-hidden overflow-y-auto">
 
-        <div className="home-screen h-screen w-screen absolute top-0 z-10">
+       <div className="home-screen h-[100svh] md:h-screen w-screen absolute top-0 z-10">
           <Video />
         </div>
 
-        <div className="home-screen w-screen h-screen relative z-10 flex flex-col justify-center items-center">
+       <div className="home-screen w-screen h-[100svh] md:h-screen relative z-10 flex flex-col justify-center items-center">
 
           <HomeHeroText />
 

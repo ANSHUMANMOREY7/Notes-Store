@@ -46,7 +46,7 @@ const HomeBottomText = () => {
     </div>
 
     {/* Description */}
-    <div className="font-[font1] px-0 md:px-10 pt-4 pb-5 max-w-5xl">
+    <div className="font-[font1] px-0 md:px-10 pt-2 pb-3 md:pt-4 md:pb-5 max-w-5xl">
       <p className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed">
         Access organized study materials for every semester,
         with resources arranged by subject and unit.
@@ -56,7 +56,7 @@ const HomeBottomText = () => {
   </div>
 
   {/* Features */}
-  <div className="px-0 md:px-10 flex flex-col gap-5 mt-3 text-base sm:text-lg text-gray-200 font-[font1]">
+  <div className="px-0 md:px-10 flex flex-col gap-4 md:gap-5 mt-2 md:mt-3 text-base sm:text-lg text-gray-200 font-[font1]">
 
     <div className="flex items-center gap-4">
       <BookOpen size={22} className="text-purple-300 shrink-0" />
@@ -76,7 +76,7 @@ const HomeBottomText = () => {
   </div>
 
 {/* CTA Button */}
-<div className="px-0 md:px-10 mt-8">
+<div className="px-0 md:px-10 mt-5 md:mt-8">
   <Button
     className="explore-cta"
     label={
