@@ -1,8 +1,23 @@
-import { memo } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Button.css';
-const Button = ({ label , onClick, to = '/Path', param, className = '', style = {} }) => {
+import { memo } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Button.css";
+
+const Button = ({
+  label,
+  onClick,
+  to = "/Path",
+  param,
+  className = "",
+  style = {},
+  variant = "default",
+  href,
+  target,
+  rel,
+  type = "button",
+  disabled = false,
+}) => {
   const navigate = useNavigate();
+
   const handleClick = () => {
     if (onClick) {
       onClick();
@@ -10,14 +25,53 @@ const Button = ({ label , onClick, to = '/Path', param, className = '', style = 
       navigate(to, { state: param });
     }
   };
-  return (
-    
-        <div className='main-btn font-[font1] font-bold weight-500 '>
-      <button className={`button ${className}`} style={style} onClick={handleClick}>
+
+  // Preserve existing Home and Path buttons
+  if (variant === "default") {
+    return (
+      <div className="main-btn font-[font1] font-bold weight-500">
+        <button
+          type={type}
+          className={`button ${className}`}
+          style={style}
+          onClick={handleClick}
+          disabled={disabled}
+        >
+          {label}
+        </button>
+      </div>
+    );
+  }
+
+  // Shared styling for other buttons
+  const buttonClass = `shared-btn shared-btn-${variant} ${className}`;
+
+  // External links, such as View PDF
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        className={buttonClass}
+        style={style}
+      >
         {label}
-      </button>
-        </div>
-    
+      </a>
+    );
+  }
+
+  // Regular action buttons
+  return (
+    <button
+      type={type}
+      className={buttonClass}
+      style={style}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {label}
+    </button>
   );
 };
 

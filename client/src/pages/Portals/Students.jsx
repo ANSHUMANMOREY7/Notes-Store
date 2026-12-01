@@ -5,6 +5,7 @@ import PageHeader from "../../components/Layout/PageHeader";
 import { toast } from 'react-hot-toast';
 import { BookOpen } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
+import Button from "../../components/Buttons/Button";
 const API_URL = import.meta.env.VITE_API_URL;
 
 const getUnitLabel = (u) => (u === "QB" ? "Question Bank" : `Unit ${u}`);
@@ -153,24 +154,20 @@ return (
     <div className="w-full max-w-4xl mb-8 md:mb-10 flex flex-col md:flex-row gap-3">
   {/* Semester buttons */}
   <div className="grid grid-cols-4 gap-3 md:flex-1">
-    {["1", "2", "3", "4"].map((sem) => (
-      <button
-        key={sem}
-        onClick={() => {
-          setSelectedSemester(selectedSemester === sem ? "all" : sem);
-          setSelectedSubject("all");
-          setVisibleCount(3);
-          window.dispatchEvent(new Event("stars-shuffle"));
-        }}
-        className={`py-3 rounded-xl text-sm font-semibold text-white transition cursor-pointer ${
-          selectedSemester === sem
-            ? "bg-purple-600"
-            : "bg-white/10 hover:bg-white/20"
-        }`}
-      >
-        Sem {sem}
-      </button>
-    ))}
+  {["1", "2", "3", "4"].map((sem) => (
+  <Button
+    key={sem}
+    label={`Sem ${sem}`}
+    variant="filter"
+    className={selectedSemester === sem ? "is-active" : ""}
+    onClick={() => {
+      setSelectedSemester(selectedSemester === sem ? "all" : sem);
+      setSelectedSubject("all");
+      setVisibleCount(3);
+      window.dispatchEvent(new Event("stars-shuffle"));
+    }}
+  />
+))}
   </div>
 
   {/* Subject dropdown */}
@@ -269,26 +266,26 @@ return (
       </p>
     )}
 
-    {/* View and Download */}
-    <div className="flex gap-4 w-full mt-auto pt-4">
-      <a
-        href={note.path}
-        target="_blank"
-        rel="noreferrer"
-        className="flex-1 bg-white text-black py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm shadow-lg flex items-center justify-center"
-      >
-        View
-      </a>
+{/* View and Download */}
+<div className="flex gap-4 w-full mt-auto pt-4">
+  <Button
+    label="View"
+    variant="primary"
+    className="flex-1"
+    href={note.path}
+    target="_blank"
+    rel="noreferrer"
+  />
 
-      <button
-        onClick={() =>
-          handleDownload(note.path, note.filename || "notes.pdf")
-        }
-        className="flex-1 border border-white/20 text-white py-3 rounded-xl font-bold hover:bg-white/10 transition text-sm cursor-pointer"
-      >
-        Download
-      </button>
-    </div>
+  <Button
+    label="Download"
+    variant="outline"
+    className="flex-1"
+    onClick={() =>
+      handleDownload(note.path, note.filename || "notes.pdf")
+    }
+  />
+</div>
   </div>
 ))}
 
@@ -332,37 +329,33 @@ return (
         </p>
       </div>
 
-      {/* View All Notes */}
-      {notes.length > 0 && (
-        <button
-          onClick={() => {
-            setSelectedSemester("all");
-            setSelectedSubject("all");
-            setVisibleCount(3);
-            window.dispatchEvent(new Event("stars-shuffle"));
-          }}
-          className="w-full mt-auto bg-white text-black py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm shadow-lg cursor-pointer"
-        >
-          View All Notes
-        </button>
-      )}
+{/* View All Notes */}
+{notes.length > 0 && (
+  <Button
+    label="View All Notes"
+    variant="primary"
+    className="w-full mt-auto"
+    onClick={() => {
+      setSelectedSemester("all");
+      setSelectedSubject("all");
+      setVisibleCount(3);
+      window.dispatchEvent(new Event("stars-shuffle"));
+    }}
+  />
+)}
     </div>
   </div>
 )}
+</div>
 
-
-          {/* Load More Button */}
-
-        </div> {/* Grid End */}
-        {/* Load More Button */}
+{/* Load More Button */}
 <div className="w-full flex justify-center items-center h-24 -mt-12">
   {!loading && visibleCount < filteredNotes.length && (
-    <button
+    <Button
+      label="Load More"
+      variant="purple"
       onClick={() => setVisibleCount(prev => prev + 3)}
-      className="px-12 py-4 rounded-xl font-bold text-white text-base tracking-wide bg-purple-600/80 border border-purple-400/40 shadow-2xl backdrop-blur-md hover:bg-purple-500 hover:scale-105 transition duration-300 cursor-pointer"
-    >
-      Load More
-    </button>
+    />
   )}
 </div>
            </div>

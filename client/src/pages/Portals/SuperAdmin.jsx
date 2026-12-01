@@ -6,6 +6,7 @@ import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import { ShieldCheck, ShieldAlert } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
+import Button from "../../components/Buttons/Button";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -140,27 +141,26 @@ const handleAuthorize = async (e) => {
 
         </div>
 
-        <div className="flex gap-3">
+<div className="flex gap-3">
 
-          <button
-            onClick={() => toast.remove(t.id)}
-            className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 py-3 rounded-xl font-bold text-sm cursor-pointer transition"
-          >
-            Cancel
-          </button>
+  <Button
+    label="Cancel"
+    variant="secondary-outline"
+    className="flex-1"
+    onClick={() => toast.remove(t.id)}
+  />
 
-          <button
-            onClick={() => {
-              toast.remove(t.id);
-              handleRevoke(id);
-            }}
-            className="flex-1 bg-red-600 hover:bg-red-700 py-3 rounded-xl font-bold text-sm cursor-pointer transition"
-          >
-            Revoke Access
-          </button>
+  <Button
+    label="Revoke Access"
+    variant="solid-red"
+    className="flex-1"
+    onClick={() => {
+      toast.remove(t.id);
+      handleRevoke(id);
+    }}
+  />
 
-        </div>
-
+</div>
       </div>
     ),
     {
@@ -290,13 +290,13 @@ return (
         className="flex-1 min-w-0 bg-white/5 border border-white/10 px-5 py-3 rounded-xl outline-none focus:border-amber-500 transition"
       />
 
-      <button
-        type="submit"
-        disabled={authorizing}
-        className="bg-amber-600 hover:bg-amber-700 px-8 py-3 rounded-xl font-bold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {authorizing ? "Authorizing..." : "Authorize Faculty"}
-      </button>
+<Button
+  label={authorizing ? "Authorizing..." : "Authorize Faculty"}
+  variant="solid-amber"
+  className="px-8"
+  type="submit"
+  disabled={authorizing}
+/>
 
     </form>
   </div>
@@ -317,16 +317,16 @@ return (
       ))}
     </div>
 
-    {/* Authorization Form Skeleton */}
-    <div className="bg-black/70 p-8 rounded-2xl border border-white/10 mb-10">
-      <div className="h-7 w-48 bg-white/10 rounded mb-3" />
-      <div className="h-4 w-3/4 bg-white/10 rounded mb-6" />
+{/* Authorization Form Skeleton */}
+<div className="bg-black/70 p-8 rounded-2xl border border-white/10 mb-10">
+  <div className="h-7 w-48 bg-white/10 rounded mb-3" />
+  <div className="h-4 w-3/4 bg-white/10 rounded mb-6" />
 
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="h-12 flex-1 bg-white/10 rounded-xl" />
-        <div className="h-12 w-full md:w-48 bg-white/10 rounded-xl" />
-      </div>
-    </div>
+  <div className="flex flex-col md:flex-row gap-4">
+    <div className="h-12 flex-1 bg-white/10 rounded-xl" />
+    <div className="h-12 w-full md:w-48 bg-white/10 rounded-2xl" />
+  </div>
+</div>
 
     {/* Faculty List Skeleton */}
     {[1, 2].map((item) => (
@@ -375,21 +375,22 @@ return (
 )}
     </div>
 
-    {staff.isSuperAdmin ? (
+{staff.isSuperAdmin ? (
   <div className="flex items-center justify-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-6 py-3 rounded-xl font-bold">
     <ShieldCheck className="w-5 h-5" />
     Protected
   </div>
 ) : (
-  <button
-    onClick={() => confirmRevoke(staff._id)}
+  <Button
+    label={
+      revokingId === staff._id
+        ? "Revoking..."
+        : "Revoke Access"
+    }
+    variant="revoke"
     disabled={revokingId !== null}
-    className="border border-red-500/50 text-red-400 hover:bg-red-500/10 px-6 py-3 rounded-xl font-bold transition cursor-pointer disabled:opacity-50"
-  >
-    {revokingId === staff._id
-      ? "Revoking..."
-      : "Revoke Access"}
-  </button>
+    onClick={() => confirmRevoke(staff._id)}
+  />
 )}
   </div>
 ))

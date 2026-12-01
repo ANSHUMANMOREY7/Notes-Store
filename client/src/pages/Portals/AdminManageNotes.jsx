@@ -6,6 +6,7 @@ import { toast } from 'react-hot-toast';
 const API_URL = import.meta.env.VITE_API_URL;
 import { BookOpen, Trash2, FileText } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
+import Button from "../../components/Buttons/Button";
 
 const AdminManageNotes = () => {
   
@@ -84,27 +85,26 @@ const AdminManageNotes = () => {
 
         </div>
 
-        <div className="flex gap-3">
+<div className="flex gap-3">
 
-          <button
-            onClick={() => toast.remove(t.id)}
-            className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 py-3 rounded-xl font-bold text-sm cursor-pointer transition"
-          >
-            Cancel
-          </button>
+  <Button
+    label="Cancel"
+    variant="secondary-outline"
+    className="flex-1"
+    onClick={() => toast.remove(t.id)}
+  />
 
-          <button
-            onClick={async () => {
-              toast.remove(t.id);
-              await executeDeletion(id);
-            }}
-            className="flex-1 bg-red-600 hover:bg-red-700 py-3 rounded-xl font-bold text-sm cursor-pointer transition"
-          >
-            Delete PDF
-          </button>
+  <Button
+    label="Delete PDF"
+    variant="solid-red"
+    className="flex-1"
+    onClick={async () => {
+      toast.remove(t.id);
+      await executeDeletion(id);
+    }}
+  />
 
-        </div>
-
+</div>
       </div>
     ),
     {
@@ -208,22 +208,19 @@ return (
         <div className="w-full max-w-4xl mb-8 md:mb-10 flex flex-col md:flex-row gap-3">
           {/* Semester buttons */}
           <div className="grid grid-cols-4 gap-3 md:flex-1">
-            {["1", "2", "3", "4"].map((sem) => (
-              <button
-                key={sem}
-                onClick={() => {
-                  setSelectedSemester(selectedSemester === sem ? "all" : sem);
-                  setSelectedSubject("all");
-                  window.dispatchEvent(new Event("stars-shuffle"));
-                }}
-                className={`py-3 rounded-xl text-sm font-semibold text-white transition cursor-pointer ${selectedSemester === sem
-                    ? "bg-purple-600"
-                    : "bg-white/10 hover:bg-white/20"
-                  }`}
-              >
-                Sem {sem}
-              </button>
-            ))}
+           {["1", "2", "3", "4"].map((sem) => (
+  <Button
+    key={sem}
+    label={`Sem ${sem}`}
+    variant="filter"
+    className={selectedSemester === sem ? "is-active" : ""}
+    onClick={() => {
+      setSelectedSemester(selectedSemester === sem ? "all" : sem);
+      setSelectedSubject("all");
+      window.dispatchEvent(new Event("stars-shuffle"));
+    }}
+  />
+))}
           </div>
 
           {/* Subject dropdown */}
@@ -312,20 +309,20 @@ return (
       </p>
     </div>
 
-    {/* Reset Filters */}
-    {notes.length > 0 && (
-      <button
-        onClick={() => {
-          setSelectedSemester("all");
-          setSelectedSubject("all");
-          setVisibleCount(3);
-          window.dispatchEvent(new Event("stars-shuffle"));
-        }}
-        className="w-full mt-auto bg-white text-black py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm shadow-lg cursor-pointer"
-      >
-        View All Notes
-      </button>
-    )}
+   {/* Reset Filters */}
+{notes.length > 0 && (
+  <Button
+    label="View All Notes"
+    variant="primary"
+    className="w-full mt-auto"
+    onClick={() => {
+      setSelectedSemester("all");
+      setSelectedSubject("all");
+      setVisibleCount(3);
+      window.dispatchEvent(new Event("stars-shuffle"));
+    }}
+  />
+)}
   </div>
 </div>
 
@@ -374,43 +371,44 @@ visibleNotes.map((note) => (
       </p>
     )}
 
-    {/* View + Delete Buttons */}
-    <div className="flex gap-4 w-full mt-auto pt-4">
-      <a
-        href={note.path}
-        target="_blank"
-        rel="noreferrer"
-        className="flex-1 bg-white text-black py-3 rounded-xl font-bold hover:bg-gray-200 transition text-sm shadow-lg flex items-center justify-center"
-      >
-        View
-      </a>
+{/* View + Delete Buttons */}
+<div className="flex gap-4 w-full mt-auto pt-4">
 
-      <button
-        type="button"
-        onClick={() => handleDelete(note._id)}
-        disabled={deletingId === note._id}
-        className="flex-1 border border-red-600 text-red-600 bg-transparent py-3 rounded-xl font-bold hover:bg-red-600/10 transition text-sm cursor-pointer disabled:opacity-50"
-      >
-        {deletingId === note._id ? "Deleting…" : "Delete"}
-      </button>
-    </div>
+  <Button
+    label="View"
+    variant="primary"
+    className="flex-1"
+    href={note.path}
+    target="_blank"
+    rel="noreferrer"
+  />
+
+  <Button
+    label={deletingId === note._id ? "Deleting…" : "Delete"}
+    variant="danger-outline"
+    className="flex-1"
+    type="button"
+    disabled={deletingId === note._id}
+    onClick={() => handleDelete(note._id)}
+  />
+
+</div>
   </div>
 ))
 
                     )}
         </div>
 
-        {/* Load More Button */}
-        <div className="w-full flex justify-center items-center h-24 -mt-12">
-          {!loading && visibleCount < filteredNotes.length && (
-            <button
-              onClick={() => setVisibleCount(prev => prev + 3)}
-              className="px-12 py-4 rounded-xl font-bold text-white text-base tracking-wide bg-purple-600/80 border border-purple-400/40 shadow-2xl backdrop-blur-md hover:bg-purple-500 hover:scale-105 transition duration-300 cursor-pointer"
-            >
-              Load More
-            </button>
-          )}
-        </div>
+{/* Load More Button */}
+<div className="w-full flex justify-center items-center h-24 -mt-12">
+  {!loading && visibleCount < filteredNotes.length && (
+    <Button
+      label="Load More"
+      variant="purple"
+      onClick={() => setVisibleCount(prev => prev + 3)}
+    />
+  )}
+</div>
             </div>
     </PageLayout>
   );

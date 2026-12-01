@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
 import { toast } from 'react-hot-toast';
+import Button from "../components/Buttons/Button";
 
 const ContactUs = () => {
   const form = useRef(null);
@@ -102,9 +103,12 @@ return (
                   className="contact-message w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 lg:rounded-2xl lg:px-6 lg:py-4 focus:outline-none focus:border-purple-500 focus:bg-black/60 transition-all resize-none font-[font1] placeholder:text-gray-500"
                 ></textarea>
 
-                <button type="submit" className="contact-submit w-full py-3 rounded-xl bg-black text-white font-bold transition text-sm shadow-lg cursor-pointer">
-                  Send Message
-                </button>
+<Button
+  label="Send Message"
+  variant="contact"
+  type="submit"
+  className="contact-submit"
+/>
               </form>
             </div>
           </div>

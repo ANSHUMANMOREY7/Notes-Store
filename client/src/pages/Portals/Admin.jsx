@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ShieldCheck, CloudUpload } from "lucide-react";
+import Button from "../../components/Buttons/Button";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -145,7 +146,12 @@ const Admin = () => {
                 <h2 className="text-2xl font-bold">Upload Notes</h2><p className="text-gray-400 text-center text-sm leading-relaxed">
                   upload your PDF study materials and notes to the repository with few clicks.
                 </p>
-                <button onClick={() => setShowModal(true)} className="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-lg font-bold w-full transition cursor-pointer">Start Upload</button>
+                <Button
+  label="Start Upload"
+  variant="solid-purple"
+  className="px-8 w-full"
+  onClick={() => setShowModal(true)}
+/>
               </div>
 
               <div className=" bg-black/70 backdrop-blur-md p-10 min-h-[340px] w-full rounded-2xl flex flex-col items-center text-center  border border-white/5 shadow-2xl hover:scale-105 transition hover:bg-blue-900 group gap-6">
@@ -154,7 +160,12 @@ const Admin = () => {
                 <p className="text-gray-400 text-center text-sm leading-relaxed">
                   Manage your existing library. You can permanently delete outdated files.
                 </p>
-                <button onClick={() => navigate('/Admin/manage-notes')} className="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-bold w-full transition cursor-pointer">View Library</button>
+                <Button
+  label="View Library"
+  variant="solid-blue"
+  className="px-8 w-full"
+  onClick={() => navigate("/Admin/manage-notes")}
+/>
 
               </div>
 
@@ -164,13 +175,12 @@ const Admin = () => {
                 <p className="text-gray-400 text-center text-sm leading-relaxed">
                   Track total storage and total number of active materials in your database.
                 </p>
-                <button
-                onClick={() => navigate("/admin/stats")}
-
-                  className="bg-green-600 hover:bg-green-700 px-8 py-3 rounded-lg font-bold w-full transition cursor-pointer"
-                >
-                  View Analytics
-                </button>
+<Button
+  label="View Analytics"
+  variant="solid-green"
+  className="px-8 w-full"
+  onClick={() => navigate("/admin/stats")}
+/>
               </div>
 
               {/* Super Admin Card */}
@@ -187,13 +197,12 @@ const Admin = () => {
                     Authorize faculty emails and manage their access permissions.
                   </p>
 
-                  <button
-                    onClick={() => navigate("/admin/super-admin")}
-                    className="bg-amber-600 hover:bg-amber-700 px-8 py-3 rounded-lg font-bold w-full transition cursor-pointer"
-                  >
-                    Manage Access
-                  </button>
-
+<Button
+  label="Manage Access"
+  variant="solid-amber"
+  className="px-8 w-full"
+  onClick={() => navigate("/admin/super-admin")}
+/>
                 </div>
               )}
 
@@ -325,10 +334,15 @@ const Admin = () => {
                       setFile(selectedFile);
                     }}
                   />
-                  <div className="flex gap-3 mt-4 h-12">
+                 
+
+<div className="flex gap-3 mt-4 h-12">
 
   {/* Cancel Button */}
-  <button
+  <Button
+    label="Cancel"
+    variant="secondary"
+    className="flex-1"
     type="button"
     disabled={uploading}
     onClick={() => {
@@ -340,13 +354,13 @@ const Admin = () => {
       setFile(null);
       setAddingNewSubject(false);
     }}
-    className="flex-1 bg-white/10 py-3 rounded-xl hover:bg-white/20 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-  >
-    Cancel
-  </button>
+  />
 
   {/* Upload Button */}
-  <button
+  <Button
+    label="Upload"
+    variant="solid-purple"
+    className="flex-1"
     type="submit"
     disabled={
       uploading ||
@@ -357,16 +371,12 @@ const Admin = () => {
       !unit ||
       !file
     }
-    className="flex-1 bg-purple-600 py-3 rounded-xl font-bold hover:bg-purple-700 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-  >
-    Upload
-  </button>
+  />
 
-</div>
-                    
-                </fieldset>
-              </form>
-              {/* Half Card Upload Animation */}
+</div>                    
+</fieldset>
+</form>
+{/* Half Card Upload Animation */}
 {uploading && (
   <div
     role="status"

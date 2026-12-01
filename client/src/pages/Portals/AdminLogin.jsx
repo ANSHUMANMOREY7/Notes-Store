@@ -190,16 +190,14 @@ return (
 </p>
 
 {otpSent && (
-  <button
-    type="button"
-    className="text-sm text-purple-300 hover:text-white"
+  <Button
+    label="Change Email"
+    variant="text"
     onClick={() => {
       setOtpSent(false);
       setOtp("");
     }}
-  >
-    Change Email
-  </button>
+  />
 )}
 
                 </div>

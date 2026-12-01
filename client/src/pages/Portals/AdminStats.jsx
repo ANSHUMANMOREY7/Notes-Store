@@ -9,6 +9,7 @@ import {
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import MobileLoader from "../../components/Loader/MobileLoader";
+import Button from "../../components/Buttons/Button";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const semesters = [1, 2, 3, 4];
@@ -173,12 +174,11 @@ return (
                 Please try again.
               </p>
 
-              <button
-                onClick={() => fetchStats()}
-                className="bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-xl cursor-pointer"
-              >
-                Try Again
-              </button>
+<Button
+  label="Try Again"
+  variant="retry"
+  onClick={() => fetchStats()}
+/>
             </div>
 
           ) : (
@@ -191,16 +191,21 @@ return (
                   Repository Overview
                 </h3>
 
-                <button
-                  onClick={() => fetchStats(false)}
-                  disabled={refreshing}
-                  className="flex items-center gap-2 bg-white/5 border border-white/10 hover:border-purple-500/50 px-4 py-2 rounded-xl cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} />
-                  <span className="text-sm">
-                    {refreshing ? "Refreshing..." : "Refresh"}
-                  </span>
-                </button>
+<Button
+  variant="refresh"
+  disabled={refreshing}
+  onClick={() => fetchStats(false)}
+  label={
+    <>
+      <RefreshCw
+        className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
+      />
+      <span className="text-sm">
+        {refreshing ? "Refreshing..." : "Refresh"}
+      </span>
+    </>
+  }
+/>
               </div>
 
               {/* Overview Cards */}
