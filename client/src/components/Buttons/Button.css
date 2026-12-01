@@ -212,3 +212,28 @@
     box-shadow: none;
     transform: none;
 }
+/* Homepage CTA subtle pulse */
+
+.button.explore-cta {
+    animation: explorePulse 3s ease-in-out infinite;
+}
+
+@keyframes explorePulse {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(168, 85, 247, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 16px 2px rgba(168, 85, 247, 0.4);
+    }
+}
+
+.button.explore-cta:hover {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.button.explore-cta {
+    animation: explorePulse 2s ease-in-out infinite;
+}
+}

@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef } from 'react';
 import Button from '../../components/Buttons/Button';
-import { BookOpen, FolderOpen, ShieldCheck } from 'lucide-react';
+import { BookOpen, FolderOpen, ShieldCheck, ArrowRight } from 'lucide-react';
 
 const HomeBottomText = () => {
   const sectionRef = useRef(null);
@@ -75,11 +75,18 @@ const HomeBottomText = () => {
 
   </div>
 
-  {/* CTA Button */}
-  <div className="px-0 md:px-10 mt-8">
-    <Button label="Explore Study Materials" />
-  </div>
-
+{/* CTA Button */}
+<div className="px-0 md:px-10 mt-8">
+  <Button
+    className="explore-cta"
+    label={
+      <span className="flex items-center justify-center gap-3">
+        Explore Study Materials
+        <ArrowRight size={20} />
+      </span>
+    }
+  />
+</div>
 </div>
 </>
 
