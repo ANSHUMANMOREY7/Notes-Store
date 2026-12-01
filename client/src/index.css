@@ -129,11 +129,13 @@ html {
 
 .home-mission {
     width: 100%;
-    min-height: auto;
+    min-height: 100svh;
     height: auto;
     padding: 6rem 1.25rem 2.5rem;
     align-items: flex-start;
+    justify-content: center;
 }
+
 .home-mission-lead {
     margin-bottom: 0.5rem;
 }
