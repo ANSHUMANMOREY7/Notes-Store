@@ -36,9 +36,9 @@ const HomeBottomText = () => {
   <div className="home-mission-content w-full">
 
     {/* Main Heading */}
-    <h2 className="home-mission-title font-[font1] text-white text-4xl sm:text-5xl lg:text-7xl px-0 md:px-10 pt-2 pb-5 md:py-10 leading-tight">
-      Study Smarter, Not Harder
-    </h2>
+<h2 className="home-mission-title font-[font1] text-white text-4xl sm:text-5xl lg:text-7xl px-0 md:px-10 pt-2 pb-5 md:pt-0 md:pb-6 leading-tight">
+  Study Smarter, Not Harder
+</h2>
 
     {/* Subtitle */}
     <div className="home-mission-lead font-[font1] px-0 md:px-10 text-xl sm:text-2xl md:text-3xl font-bold">
