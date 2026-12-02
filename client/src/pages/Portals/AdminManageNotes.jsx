@@ -4,10 +4,11 @@ import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import { toast } from 'react-hot-toast';
 const API_URL = import.meta.env.VITE_API_URL;
-import { BookOpen, Trash2, FileText } from "lucide-react";
+import { Trash2, FileText } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
 import NoteCard from "../../components/Cards/NoteCard";
+import NoteCardEmpty from "../../components/Cards/NoteCardEmpty";
 import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
 
 const AdminManageNotes = () => {
@@ -252,56 +253,19 @@ return (
       ))}
     </>
   ) : filteredNotes.length === 0 ? (
-            
-<div className="col-span-1 w-full h-full">
-  <div className="bg-black/70 text-white p-6 min-h-[340px] rounded-2xl flex flex-col gap-4 shadow-2xl border border-white/5 w-full h-full backdrop-blur-md">
 
-  {/* Badge + Book Icon */}
-<div className="flex items-center justify-between">
+    <NoteCardEmpty
+      hasNotes={notes.length > 0}
+      onReset={() => {
+        setSelectedSemester("all");
+        setSelectedSubject("all");
+        setVisibleCount(3);
+        window.dispatchEvent(new Event("stars-shuffle"));
+      }}
+    />
 
-  <span className="text-xs font-bold text-red-400 uppercase tracking-widest bg-red-500/15 px-4 py-2 rounded-full flex items-center gap-2">
-    <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-    Manage Resources
-  </span>
+  ) : (
 
-  <div className="w-12 h-12 rounded-full bg-red-500/15 flex items-center justify-center shadow-[0_0_25px_rgba(239,68,68,0.15)]">
-    <BookOpen className="w-6 h-6 text-red-400" />
-  </div>
-
-</div>
-
-    {/* Heading + Description */}
-    <div className="flex flex-col gap-2">
-      <h3 className="text-2xl font-bold tracking-tight">
-        {notes.length === 0 ? "No Notes Available" : "No Notes Found"}
-      </h3>
-
-      <p className="text-gray-400 text-sm leading-relaxed">
-        {notes.length === 0
-          ? "No study materials have been uploaded yet."
-          : "No notes match your selected filters. Try another semester or subject."}
-      </p>
-    </div>
-
-   {/* Reset Filters */}
-{notes.length > 0 && (
-  <Button
-    label="View All Notes"
-    variant="primary"
-    className="w-full mt-auto"
-    onClick={() => {
-      setSelectedSemester("all");
-      setSelectedSubject("all");
-      setVisibleCount(3);
-      window.dispatchEvent(new Event("stars-shuffle"));
-    }}
-  />
-)}
-  </div>
-</div>
-
-          ) : (
-            
     visibleNotes.map((note) => (
       <NoteCard
         key={note._id}
@@ -312,8 +276,9 @@ return (
       />
     ))
 
-                    )}
-        </div>
+  )}
+
+</div>
 
 {/* Load More Button */}
 <div className="w-full flex justify-center items-center h-24 -mt-12">
