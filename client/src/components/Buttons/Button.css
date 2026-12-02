@@ -264,3 +264,10 @@
         font-size: 15px;
     }
 }
+/* Authentication buttons */
+
+.button.auth-cta {
+    padding: 14px 20px;
+    min-height: 52px;
+    font-size: 15px;
+}
