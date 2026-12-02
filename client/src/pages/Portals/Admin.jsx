@@ -6,6 +6,7 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ShieldCheck, CloudUpload } from "lucide-react";
 import Button from "../../components/Buttons/Button";
+import PageCard from "../../components/Cards/PageCard";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -140,73 +141,116 @@ const Admin = () => {
         description="Manage your notes and uploads. Add, view, and delete study materials from a single secure dashboard."
       />
 
-           <div className="admin-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 w-full max-w-7xl px-0 md:px-10 font-[font1] text-white">
-              <div className="bg-black/70 backdrop-blur-md p-10 min-h-[340px] w-full rounded-2xl flex flex-col items-center text-center gap-6 border border-white/5 shadow-2xl hover:scale-105 transition hover:bg-purple-900 group ">
-                <div className="w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center text-4xl animate-pulse group-hover:animate-none">➕</div>
-                <h2 className="text-2xl font-bold">Upload Notes</h2><p className="text-gray-400 text-center text-sm leading-relaxed">
-                  upload your PDF study materials and notes to the repository with few clicks.
-                </p>
-                <Button
-  label="Start Upload"
-  variant="solid-purple"
-  className="px-8 w-full"
-  onClick={() => setShowModal(true)}
-/>
-              </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+      gap-5 md:gap-8 w-full max-w-7xl justify-items-center">
 
-              <div className=" bg-black/70 backdrop-blur-md p-10 min-h-[340px] w-full rounded-2xl flex flex-col items-center text-center  border border-white/5 shadow-2xl hover:scale-105 transition hover:bg-blue-900 group gap-6">
-                <div className="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center text-4xl animate-pulse group-hover:animate-none">📝</div>
-                <h2 className="text-2xl font-bold">Manage Notes</h2>
-                <p className="text-gray-400 text-center text-sm leading-relaxed">
-                  Manage your existing library. You can permanently delete outdated files.
-                </p>
-                <Button
-  label="View Library"
-  variant="solid-blue"
-  className="px-8 w-full"
-  onClick={() => navigate("/Admin/manage-notes")}
-/>
+      {/* Upload Notes Card */}
+      <PageCard>
 
-              </div>
+<div className="card-icon w-16 h-16 bg-purple-600/20 rounded-full
+  flex items-center justify-center text-4xl">
+  ➕
+</div>
 
-              <div className="bg-black/70 backdrop-blur-md p-10 min-h-[340px] w-full rounded-2xl flex flex-col items-center text-center gap-6 border border-white/5 shadow-2xl hover:scale-105 transition hover:bg-green-900 group">
-                <div className="w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center text-4xl animate-pulse group-hover:animate-none">📊</div>
-                <h2 className="text-2xl font-bold">View Stats</h2>
-                <p className="text-gray-400 text-center text-sm leading-relaxed">
-                  Track total storage and total number of active materials in your database.
-                </p>
-<Button
-  label="View Analytics"
-  variant="solid-green"
-  className="px-8 w-full"
-  onClick={() => navigate("/admin/stats")}
-/>
-              </div>
+        <h2 className="text-2xl font-bold">
+          Upload Notes
+        </h2>
 
-              {/* Super Admin Card */}
-              {isSuperAdmin && (
-                <div className="bg-black/70 backdrop-blur-md p-10 min-h-[340px] w-full rounded-2xl flex flex-col items-center text-center gap-6 border border-white/5 shadow-2xl hover:scale-105 transition hover:bg-amber-900 group">
+        <p className="text-gray-300 text-sm md:text-base">
+          Upload your PDF study materials and notes to the repository
+          with few clicks.
+        </p>
 
-                  <div className="w-16 h-16 bg-amber-600/20 rounded-full flex items-center justify-center animate-pulse group-hover:animate-none">
-                    <ShieldCheck className="w-9 h-9 text-amber-400" />
-                  </div>
+        <Button
+          label="Start Upload"
+          variant="solid-purple"
+          className="px-8 w-full mt-auto"
+          onClick={() => setShowModal(true)}
+        />
 
-                  <h2 className="text-2xl font-bold">Manage Faculty</h2>
+      </PageCard>
 
-                  <p className="text-gray-400 text-center text-sm leading-relaxed">
-                    Authorize faculty emails and manage their access permissions.
-                  </p>
+      {/* Manage Notes Card */}
+      <PageCard className="hover-blue">
 
-<Button
-  label="Manage Access"
-  variant="solid-amber"
-  className="px-8 w-full"
-  onClick={() => navigate("/admin/super-admin")}
-/>
-                </div>
-              )}
+<div className="card-icon w-16 h-16 bg-blue-600/20 rounded-full
+  flex items-center justify-center text-4xl">
+  📝
+</div>
 
-            </div>
+        <h2 className="text-2xl font-bold">
+          Manage Notes
+        </h2>
+
+        <p className="text-gray-300 text-sm md:text-base">
+          Manage your existing library. You can permanently
+          delete outdated files.
+        </p>
+
+        <Button
+          label="View Library"
+          variant="solid-blue"
+          className="px-8 w-full mt-auto"
+          onClick={() => navigate("/Admin/manage-notes")}
+        />
+
+      </PageCard>
+
+      {/* View Stats Card */}
+      <PageCard className="hover-green">
+
+<div className="card-icon w-16 h-16 bg-green-600/20 rounded-full
+  flex items-center justify-center text-4xl">
+  📊
+</div>
+
+        <h2 className="text-2xl font-bold">
+          View Stats
+        </h2>
+
+        <p className="text-gray-300 text-sm md:text-base">
+          Track total storage and total number of active
+          materials in your database.
+        </p>
+
+        <Button
+          label="View Analytics"
+          variant="solid-green"
+          className="px-8 w-full mt-auto"
+          onClick={() => navigate("/admin/stats")}
+        />
+
+      </PageCard>
+
+      {/* Super Admin Card */}
+      {isSuperAdmin && (
+        <PageCard className="hover-amber">
+
+<div className="card-icon w-16 h-16 bg-amber-600/20 rounded-full
+  flex items-center justify-center">
+  <ShieldCheck className="w-9 h-9 text-amber-400" />
+</div>
+
+          <h2 className="text-2xl font-bold">
+            Manage Faculty
+          </h2>
+
+          <p className="text-gray-300 text-sm md:text-base">
+            Authorize faculty emails and manage their
+            access permissions.
+          </p>
+
+          <Button
+            label="Manage Access"
+            variant="solid-amber"
+            className="px-8 w-full mt-auto"
+            onClick={() => navigate("/admin/super-admin")}
+          />
+
+        </PageCard>
+      )}
+
+    </div>
     </PageLayout>
 
     {showModal && (
