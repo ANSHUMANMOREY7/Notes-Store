@@ -37,7 +37,7 @@ const HomeBottomText = () => {
 
     {/* Main Heading */}
 <h2 className="home-mission-title font-[font1] text-white text-4xl sm:text-5xl lg:text-7xl px-0 md:px-10 pt-2 pb-5 md:pt-0 md:pb-6 leading-tight">
-  Study Smarter, Not Harder
+ Your Notes, Simplified.
 </h2>
 
     {/* Subtitle */}
@@ -46,7 +46,7 @@ const HomeBottomText = () => {
     </div>
 
     {/* Description */}
-    <div className="font-[font1] px-0 md:px-10 pt-2 pb-3 md:pt-4 md:pb-5 max-w-5xl">
+    <div className="font-sans lg:font-[font1] px-0 md:px-10 pt-2 pb-3 md:pt-4 md:pb-5 max-w-5xl">
       <p className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed">
         Access organized study materials for every semester,
         with resources arranged by subject and unit.
@@ -56,22 +56,22 @@ const HomeBottomText = () => {
   </div>
 
   {/* Features */}
-  <div className="px-0 md:px-10 flex flex-col gap-4 md:gap-5 mt-2 md:mt-3 text-base sm:text-lg text-gray-200 font-[font1]">
+<div className="px-0 md:px-10 flex flex-col gap-4 md:gap-5 mt-2 md:mt-3 text-base lg:text-lg text-gray-200 font-sans font-medium lg:font-[font1]">
 
     <div className="flex items-center gap-4">
-      <BookOpen size={22} className="text-purple-300 shrink-0" />
-      <p>Semester-wise Notes</p>
-    </div>
+  <BookOpen size={22} className="text-purple-300 shrink-0" />
+  <p className="leading-none lg:leading-normal">Semester-wise Notes</p>
+</div>
 
-    <div className="flex items-center gap-4">
-      <FolderOpen size={22} className="text-purple-300 shrink-0" />
-      <p>Subject & Unit-wise Organization</p>
-    </div>
+<div className="flex items-center gap-4">
+  <FolderOpen size={22} className="text-purple-300 shrink-0" />
+  <p className="leading-none lg:leading-normal">Subject & Unit-wise Organization</p>
+</div>
 
-    <div className="flex items-center gap-4">
-      <ShieldCheck size={22} className="text-purple-300 shrink-0" />
-      <p>Faculty-supervised Materials</p>
-    </div>
+<div className="flex items-center gap-4">
+  <ShieldCheck size={22} className="text-purple-300 shrink-0" />
+  <p className="leading-none lg:leading-normal">Faculty-supervised Materials</p>
+</div>
 
   </div>
 
