@@ -1,7 +1,7 @@
 import { useEffect } from "react";
+import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const MobileLoader = ({ title, description, icon }) => {
-  const Icon = icon;
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
 
@@ -44,9 +44,15 @@ const MobileLoader = ({ title, description, icon }) => {
         {/* Rotating Ring */}
         <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-purple-500 animate-spin" />
 
-        {/* Dynamic Icon */}
-        {Icon && <Icon className="w-9 h-9 text-purple-400" />}
-
+{/* Animated Dynamic Icon */}
+{icon && (
+  <AnimatedIcon
+    icon={icon}
+    size={36}
+    strokeWidth={2}
+    className="text-purple-400"
+  />
+)}
       </div>
 
       <h2 className="font-[font1] text-2xl font-bold tracking-wide text-center">
