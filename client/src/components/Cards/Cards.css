@@ -169,3 +169,20 @@
 
     box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
 }
+/* Shared Panel Card */
+.panel-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    @apply bg-black/70 text-white rounded-2xl
+    border border-white/10 shadow-xl
+    backdrop-blur-md transition duration-300;
+}
+
+/* Panel Card Hover Effects */
+@media (hover: hover) and (pointer: fine) {
+    .panel-card.panel-hover:hover {
+        @apply border-purple-500/40;
+    }
+}
