@@ -4,7 +4,8 @@ import PageHeader from "../../components/Layout/PageHeader";
 import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-hot-toast";
-import { ShieldCheck, CloudUpload } from "lucide-react";
+import {ShieldCheck,CloudUpload,FolderCog,ChartNoAxesCombined,} from "lucide-react";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 import Button from "../../components/Buttons/Button";
 import PageCard from "../../components/Cards/PageCard";
 
@@ -147,9 +148,13 @@ const Admin = () => {
       {/* Upload Notes Card */}
       <PageCard>
 
-<div className="card-icon w-16 h-16 bg-purple-600/20 rounded-full
-  flex items-center justify-center text-4xl">
-  ➕
+<div className="card-icon w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center">
+<AnimatedIcon
+  icon={CloudUpload}
+  size={36}
+  strokeWidth={1.5}
+  className="text-purple-400"
+/>
 </div>
 
         <h2 className="text-2xl font-bold">
@@ -173,9 +178,13 @@ const Admin = () => {
       {/* Manage Notes Card */}
       <PageCard className="hover-blue">
 
-<div className="card-icon w-16 h-16 bg-blue-600/20 rounded-full
-  flex items-center justify-center text-4xl">
-  📝
+<div className="card-icon w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center">
+  <AnimatedIcon
+    icon={FolderCog}
+    size={36}
+    strokeWidth={1.5}
+    className="text-blue-400"
+  />
 </div>
 
         <h2 className="text-2xl font-bold">
@@ -199,9 +208,13 @@ const Admin = () => {
       {/* View Stats Card */}
       <PageCard className="hover-green">
 
-<div className="card-icon w-16 h-16 bg-green-600/20 rounded-full
-  flex items-center justify-center text-4xl">
-  📊
+<div className="card-icon w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center">
+  <AnimatedIcon
+    icon={ChartNoAxesCombined}
+    size={36}
+    strokeWidth={1.5}
+    className="text-green-400"
+  />
 </div>
 
         <h2 className="text-2xl font-bold">
@@ -226,11 +239,14 @@ const Admin = () => {
       {isSuperAdmin && (
         <PageCard className="hover-amber">
 
-<div className="card-icon w-16 h-16 bg-amber-600/20 rounded-full
-  flex items-center justify-center">
-  <ShieldCheck className="w-9 h-9 text-amber-400" />
+<div className="card-icon w-16 h-16 bg-amber-600/20 rounded-full flex items-center justify-center">
+  <AnimatedIcon
+    icon={ShieldCheck}
+    size={36}
+    strokeWidth={1.5}
+    className="text-amber-400"
+  />
 </div>
-
           <h2 className="text-2xl font-bold">
             Manage Faculty
           </h2>
@@ -362,7 +378,7 @@ const Admin = () => {
                   />
                   <input
                     type="file" accept="application/pdf" required
-                    className="text-sm text-gray-400 file:bg-purple-600 file:text-white file:border-0 file:px-4 file:py-3 file:rounded-xl"
+className="text-sm text-gray-400 file:bg-purple-600 file:text-white file:border-0 file:px-4 file:py-3 file:rounded-xl file:cursor-pointer file:hover:bg-purple-500 file:transition-colors file:duration-200 file:mr-3 disabled:opacity-50 disabled:file:cursor-not-allowed"
                     onChange={(e) => {
                       const selectedFile = e.target.files[0];
 
