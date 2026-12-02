@@ -5,6 +5,7 @@ import PageHeader from "../components/Layout/PageHeader";
 import { toast } from "react-hot-toast";
 import Button from "../components/Buttons/Button";
 import PanelCard from "../components/Cards/PanelCard";
+import AnimatedIcon from "../components/Icons/AnimatedIcon";
 import {
   ShieldCheck,
   GraduationCap,
@@ -65,7 +66,12 @@ const ContactUs = () => {
             {/* Faculty Registration & Access */}
             <PanelCard className="p-6 lg:p-6 flex-1">
 
-              <ShieldCheck className="w-8 h-8 text-purple-400 mb-3" />
+              <AnimatedIcon
+  icon={ShieldCheck}
+  size={32}
+  strokeWidth={2}
+  className="text-purple-400 mb-3"
+/>
 
               <h3 className="text-xl font-bold mb-3">
                 Faculty Registration & Access
@@ -87,7 +93,12 @@ const ContactUs = () => {
             {/* Academic Support */}
             <PanelCard className="p-6 lg:p-6 flex-1">
 
-              <GraduationCap className="w-8 h-8 text-purple-400 mb-3" />
+              <AnimatedIcon
+  icon={GraduationCap}
+  size={32}
+  strokeWidth={2}
+  className="text-purple-400 mb-3"
+/>
 
               <h3 className="text-xl font-bold mb-3">
                 Academic Support
