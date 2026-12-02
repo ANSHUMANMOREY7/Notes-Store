@@ -6,6 +6,7 @@ import Button from "../../components/Buttons/Button";
 import { toast } from 'react-hot-toast';
 import { ShieldCheck } from "lucide-react";
 import PageCard from "../../components/Cards/PageCard";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -116,12 +117,12 @@ const AdminLogin = () => {
       {/* Admin Login Card */}
      <PageCard variant="auth">
 
-        <ShieldCheck
-          size={49}
-          strokeWidth={1.5}
-          className="text-purple-300 self-center"
-        />
-
+<AnimatedIcon
+  icon={ShieldCheck}
+  size={49}
+  strokeWidth={1.5}
+  className="text-purple-300 self-center"
+/>
         <h2 className="text-2xl font-bold text-center">
           Admin Login
         </h2>
