@@ -1,7 +1,8 @@
+import "./Cards.css";
 import { memo } from "react";
 import { BookOpen } from "lucide-react";
 import Button from "../Buttons/Button";
-import "./Cards.css";
+import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const NoteCard = ({
   note,
@@ -29,9 +30,14 @@ const NoteCard = ({
           {unitLabel}
         </span>
 
-        <div className="note-icon">
-          <BookOpen className="w-6 h-6 text-purple-400" />
-        </div>
+<div className="note-icon">
+  <AnimatedIcon
+    icon={BookOpen}
+    size={24}
+    strokeWidth={2}
+    className="text-purple-400"
+  />
+</div>
 
       </div>
 
