@@ -2,6 +2,7 @@ import { memo } from "react";
 import { BookOpen } from "lucide-react";
 import Button from "../Buttons/Button";
 import "./Cards.css";
+import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const NoteCardEmpty = ({ hasNotes, onReset }) => {
   return (
@@ -15,9 +16,14 @@ const NoteCardEmpty = ({ hasNotes, onReset }) => {
           Study Materials
         </span>
 
-        <div className="note-icon-empty">
-          <BookOpen className="w-6 h-6 text-red-400" />
-        </div>
+<div className="note-icon-empty">
+  <AnimatedIcon
+    icon={BookOpen}
+    size={24}
+    strokeWidth={2}
+    className="text-red-400"
+  />
+</div>
 
       </div>
 
