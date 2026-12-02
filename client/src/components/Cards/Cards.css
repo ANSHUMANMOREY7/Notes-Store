@@ -55,10 +55,6 @@
         padding: 1.5rem;
     }
 }
-/* Card icon pulse animation */
-.card-icon {
-    animation: cardPulse 2s ease-in-out infinite;
-}
 
 @keyframes cardPulse {
     0%, 100% {
