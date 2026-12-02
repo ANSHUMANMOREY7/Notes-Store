@@ -98,7 +98,7 @@ const HomeBottomText = () => {
 </div>
 
 {/* CTA Button */}
-<div className="w-full md:w-auto px-0 md:px-10 mt-5 md:mt-8">
+<div className="relative z-10 w-full md:w-auto px-0 md:px-10 mt-5 md:mt-8">
   <Button
     className="explore-cta"
     label={
