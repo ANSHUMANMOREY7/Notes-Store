@@ -10,12 +10,11 @@ import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
+import PanelCard from "../../components/Cards/PanelCard";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const semesters = [1, 2, 3, 4];
 const units = ["1", "2", "3", "4", "5", "QB"];
-
-const panel = "min-w-0 bg-black/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 sm:p-8";
 
 const AdminStats = () => {
   const [stats, setStats] = useState(null);
@@ -141,24 +140,24 @@ return (
 
           {loading ? (
 
-            /* Desktop Skeleton */
-            <div className="hidden md:block animate-pulse">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-                {cards.map(([title]) => (
-                  <div key={title} className={panel}>
-                    <div className="h-4 w-24 bg-purple-500/20 rounded mb-5" />
-                    <div className="h-10 w-20 bg-white/10 rounded-lg" />
-                  </div>
-                ))}
-              </div>
+/* Desktop Skeleton */
+<div className="hidden md:block animate-pulse">
+  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+    {cards.map(([title]) => (
+      <PanelCard key={title} className="p-4 sm:p-6">
+        <div className="h-4 w-24 bg-purple-500/20 rounded mb-5" />
+        <div className="h-10 w-20 bg-white/10 rounded-lg" />
+      </PanelCard>
+    ))}
+  </div>
 
-              <div className={`${panel} h-40 mt-6`} />
+  <PanelCard className="h-40 mt-6" />
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-                <div className={`${panel} h-80`} />
-                <div className={`${panel} h-80`} />
-              </div>
-            </div>
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+    <PanelCard className="h-80" />
+    <PanelCard className="h-80" />
+  </div>
+</div>
 
           ) : error || !stats ? (
 
@@ -208,31 +207,31 @@ return (
 />
               </div>
 
-              {/* Overview Cards */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-                {cards.map(([title, value, Icon, color]) => (
-                  <div
-                    key={title}
-                    className="min-w-0 bg-black/60 border border-white/10 rounded-3xl p-4 sm:p-6 hover:border-purple-500/40 transition"
-                  >
-                    <div className={`flex items-center justify-between gap-2 mb-5 ${color}`}>
-                      <p className="text-[10px] sm:text-xs font-bold uppercase">
-                        {title}
-                      </p>
-                      {createElement(Icon, {
-  className: "w-5 h-5 shrink-0",
-})}
-                    </div>
+{/* Overview Cards */}
+<div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+  {cards.map(([title, value, Icon, color]) => (
+    <PanelCard
+      key={title}
+      className="p-4 sm:p-6 panel-hover"
+    >
+      <div className={`flex items-center justify-between gap-2 mb-5 ${color}`}>
+        <p className="text-[10px] sm:text-xs font-bold uppercase">
+          {title}
+        </p>
 
-                    <h3 className="text-xl sm:text-3xl font-black break-words">
-                      {value}
-                    </h3>
-                  </div>
-                ))}
-              </div>
+        {createElement(Icon, {
+          className: "w-5 h-5 shrink-0",
+        })}
+      </div>
 
+      <h3 className="text-xl sm:text-3xl font-black break-words">
+        {value}
+      </h3>
+    </PanelCard>
+  ))}
+</div>
               {/* Storage Overview */}
-              <div className={`${panel} mt-6`}>
+              <PanelCard className="p-5 sm:p-8 mt-6">
                 <div className="flex justify-between items-center gap-3 mb-5">
                   <h3 className="text-xl font-bold">Storage Overview</h3>
 
@@ -267,12 +266,12 @@ return (
                 <p className="text-gray-500 text-[11px] mt-4">
                   Based on recorded PDF sizes and the configured repository limit.
                 </p>
-              </div>
+              </PanelCard>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 items-stretch">
 
                 {/* Notes by Semester */}
-                <div className={panel}>
+                <PanelCard className="p-5 sm:p-8">
                   <h3 className="text-xl font-bold mb-2">
                     Notes by Semester
                   </h3>
@@ -312,10 +311,10 @@ return (
                       {stats.totalNotes}
                     </span>
                   </div>
-                </div>
+               </PanelCard>
 
 {/* Subject Coverage */}
-<div className={`${panel} lg:h-[500px] flex flex-col`}>
+<PanelCard className="p-5 sm:p-8 lg:h-[500px] flex flex-col">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
                       <h3 className="text-xl font-bold mb-2">
@@ -407,7 +406,7 @@ return (
                       <XCircle className="w-4 h-4" /> Missing
                     </span>
                   </div>
-                </div>
+               </PanelCard>
 
               </div>
 
