@@ -1,0 +1,147 @@
+@reference "../../index.css";
+
+/* Common card design */
+.page-card {
+    width: 100%;
+    max-width: 24rem;
+    padding: 2rem;
+    box-sizing: border-box;
+
+    @apply bg-black/70 text-white rounded-2xl
+    flex flex-col gap-4 shadow-xl
+    backdrop-blur-md transition duration-300;
+}
+
+/* Hover effects only on devices with mouse or trackpad */
+@media (hover: hover) and (pointer: fine) {
+    .page-card:hover {
+        @apply bg-purple-900;
+        transform: scale(1.02);
+    }
+
+    .page-card.hover-blue:hover {
+        @apply bg-blue-900;
+    }
+
+    .page-card.hover-green:hover {
+        @apply bg-green-900;
+    }
+
+    .page-card.hover-amber:hover {
+        @apply bg-amber-900;
+    }
+}
+
+/* Default card alignment */
+.page-card-default {
+    @apply items-center text-center;
+}
+
+/* Authentication card alignment */
+.page-card-auth {
+    @apply items-stretch;
+}
+
+/* Authentication inputs */
+.auth-input {
+    @apply p-3 h-12 rounded-xl bg-gray-800
+    outline-none w-full border border-transparent
+    focus:border-purple-500 transition-all text-white;
+}
+
+/* Mobile cards */
+@media (max-width: 767px) {
+    .page-card {
+        padding: 1.5rem;
+    }
+}
+/* Card icon pulse animation */
+.card-icon {
+    animation: cardPulse 2s ease-in-out infinite;
+}
+
+@keyframes cardPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* Stop pulsing when hovering over the card */
+@media (hover: hover) and (pointer: fine) {
+    .page-card:hover .card-icon {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .card-icon {
+        animation: none;
+    }
+}
+
+/*   Shared Note Cards    */
+
+.note-card {
+    width: 100%;
+    max-width: 24rem;
+    min-width: 0;
+    min-height: 340px;
+    box-sizing: border-box;
+
+    @apply bg-black/70 text-white p-6 rounded-2xl
+    flex flex-col gap-4 shadow-xl
+    backdrop-blur-md transition duration-300
+    font-[font1];
+}
+
+.note-badge {
+    @apply text-xs font-bold text-purple-400
+    uppercase tracking-widest bg-purple-400/10
+    px-4 py-2 rounded-full;
+}
+
+.note-icon {
+    @apply w-12 h-12 shrink-0 rounded-full
+    bg-purple-500/10 flex items-center justify-center;
+}
+
+.note-title {
+    @apply text-2xl font-bold tracking-tight break-words;
+}
+
+.note-description {
+    @apply text-gray-400 text-sm leading-relaxed break-words;
+}
+
+.note-file-info {
+    @apply text-xs text-gray-500 font-semibold tracking-wide;
+}
+
+.note-actions {
+    @apply flex gap-4 w-full mt-auto pt-4;
+}
+
+/* Desktop hover only */
+@media (hover: hover) and (pointer: fine) {
+    .note-card:hover {
+        @apply bg-purple-900/50;
+        transform: scale(1.02);
+    }
+}
+/* Note Card Skeleton */
+.note-card-skeleton {
+    @apply animate-pulse;
+    pointer-events: none;
+}
+
+@media (max-width: 767px) {
+    .note-card-skeleton {
+        display: none;
+    }
+}
