@@ -1,119 +1,218 @@
-import { useRef } from 'react';
-import emailjs from '@emailjs/browser';
-import PageLayout from '../components/Layout/PageLayout';
-import PageHeader from '../components/Layout/PageHeader';
-import { toast } from 'react-hot-toast';
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import PageLayout from "../components/Layout/PageLayout";
+import PageHeader from "../components/Layout/PageHeader";
+import { toast } from "react-hot-toast";
 import Button from "../components/Buttons/Button";
+import PanelCard from "../components/Cards/PanelCard";
+import {
+  ShieldCheck,
+  GraduationCap,
+  MapPin,
+} from "lucide-react";
 
 const ContactUs = () => {
   const form = useRef(null);
+  const [sending, setSending] = useState(false);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
-    emailjs.init('WyWS68ennaUOloT8W');
 
-    emailjs
-      .sendForm('Anshumanmorey', 'template_6i9ugya', form.current, 'WyWS68ennaUOloT8W')
-      .then(() => {
-        toast.success('Message sent successfully!');
-        e.target.reset();
-      })
-      .catch(() => {
-        toast.error('Failed to send message. Please try again later.');
-      });
+    if (sending) return;
+
+    setSending(true);
+
+    try {
+      await emailjs.sendForm(
+        "Anshumanmorey",
+        "template_6i9ugya",
+        form.current,
+        "WyWS68ennaUOloT8W"
+      );
+
+      toast.success("Message sent successfully!");
+      form.current?.reset();
+
+    } catch {
+      toast.error(
+        "Failed to send message. Please try again later."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
-return (
-  <PageLayout centered={false}>
-      {/* Signature Background Glows */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-purple-900/20 rounded-full blur-[120px]"></div>
+  return (
+    <PageLayout centered={false}>
+
+      {/* Background Glow */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-purple-900/20 rounded-full blur-[120px]" />
       </div>
-      
 
-<div className="contact-content relative z-10 w-full max-w-6xl text-white font-[font1]">
+      <div className="contact-content relative z-10 w-full max-w-6xl text-white font-[font1]">
 
-  <PageHeader
-    title="Contact Us"
-    description="Have questions, feedback, or need support? We're here to help!"
-  />
+        <PageHeader
+          title="Contact Us"
+          description="Need assistance with study materials, faculty access, or the platform?"
+        />
 
-   <div className="contact-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 md:gap-10 items-stretch">
-          {/* Left Side: Faculty Info Card */}
-<div className="lg:col-span-2">
-  <div className="contact-card h-full bg-black/70 p-10 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden flex flex-col justify-center">
-    {/* Subtle inner glow */}
-    <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-600/10 rounded-full blur-3xl"></div>
-    
-    <h3 className="text-2xl font-bold mb-6 text-white leading-tight">
-      Academic & <br />
-      <span className="text-purple-400">Faculty Support</span>
-    </h3>
-    
-    <div className="space-y-6 text-gray-300 leading-relaxed">
-      <p>
-        Have a specific question regarding the <span className="text-white font-medium">MCA notes</span> or encountered an issue with the materials? 
-      </p>
-      
-    
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 md:gap-8 items-stretch">
 
-      {/* New In-Person Location Section */}
-      <div className="pt-4 border-t border-white/5">
-        <p className="flex items-start gap-3">
-          <span className="text-purple-400 text-xl">📍</span>
-          <span>
-            For urgent matters, you can <span className="text-white font-medium">directly reach the faculty</span> at <br />
-            <span className="text-purple-400">Floor 1, Block A, MCA Department.</span>
-          </span>
-        </p>
-      </div>
-    </div>
+          {/* Support Information */}
+          <div className="order-2 lg:order-1 lg:col-span-2 flex flex-col gap-5">
 
-    {/* Verified Badge */}
-    
-  </div>
-</div>
+            {/* Faculty Registration & Access */}
+            <PanelCard className="p-6 lg:p-6 flex-1">
 
-          {/* Right Side: Contact Form Card */}
-          <div className="lg:col-span-3">
-            <div className="contact-card bg-black/70 p-10 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden">
-              <form ref={form} onSubmit={sendEmail} className="contact-form space-y-4 lg:space-y-6 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
-                  <input 
-                    name="name" 
-                    type="text" 
-                    placeholder="Full Name"
-                    required
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 lg:rounded-2xl lg:px-6 lg:py-4 focus:outline-none focus:border-purple-500 focus:bg-black/60 transition-all font-[font1] placeholder:text-gray-500"
-                  />
-                  <input 
-                    name="subject" 
-                    type="text" 
-                    placeholder="Subject"
-                    required
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 lg:rounded-2xl lg:px-6 lg:py-4 focus:outline-none focus:border-purple-500 focus:bg-black/60 transition-all font-[font1] placeholder:text-gray-500"
-                  />
-                </div>
+              <ShieldCheck className="w-8 h-8 text-purple-400 mb-3" />
 
-                <textarea 
-                  name="message" 
-                  rows="6"
-                  placeholder="Your detailed message regarding notes or system improvement..."
-                  required
-                  className="contact-message w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 lg:rounded-2xl lg:px-6 lg:py-4 focus:outline-none focus:border-purple-500 focus:bg-black/60 transition-all resize-none font-[font1] placeholder:text-gray-500"
-                ></textarea>
+              <h3 className="text-xl font-bold mb-3">
+                Faculty Registration & Access
+              </h3>
 
-<Button
-  label="Send Message"
-  variant="contact"
-  type="submit"
-  className="contact-submit"
-/>
-              </form>
-            </div>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                Faculty members who wish to register must
+                have their email address authorized before
+                creating an account.
+              </p>
+
+              <p className="text-sm text-gray-400 leading-relaxed mt-3">
+                Contact the platform administrator to request
+                registration access.
+              </p>
+
+            </PanelCard>
+
+            {/* Academic Support */}
+            <PanelCard className="p-6 lg:p-6 flex-1">
+
+              <GraduationCap className="w-8 h-8 text-purple-400 mb-3" />
+
+              <h3 className="text-xl font-bold mb-3">
+                Academic Support
+              </h3>
+
+              <p className="text-sm text-gray-300 leading-relaxed">
+                For questions regarding study materials,
+                missing notes or academic content, please
+                contact the respective faculty.
+              </p>
+
+              <div className="flex items-start gap-3 mt-5 pt-4 border-t border-white/10">
+
+                <MapPin className="w-5 h-5 text-purple-400 shrink-0" />
+
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Floor 1, Block A, MCA Department.
+                </p>
+
+              </div>
+
+            </PanelCard>
+
           </div>
 
-               </div>
+          {/* Contact Form */}
+          <div className="order-1 lg:order-2 lg:col-span-3">
+
+           <PanelCard className="p-5 lg:p-6 h-full flex flex-col">
+
+              <h3 className="text-2xl font-bold mb-2">
+                Get in Touch
+              </h3>
+
+              <p className="text-sm text-gray-400 leading-relaxed mb-4">
+                Registration requests, technical issues,
+                feedback or suggestions.
+              </p>
+
+              <form
+                ref={form}
+                onSubmit={sendEmail}
+               className="flex flex-col gap-3 md:gap-4 flex-1"
+              >
+
+                <input
+                  name="name"
+                  type="text"
+                  placeholder="Full Name"
+                  aria-label="Full Name"
+                  autoComplete="name"
+                  required
+                  className="auth-input"
+                />
+
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="Email Address"
+                  aria-label="Email Address"
+                  autoComplete="email"
+                  required
+                  className="auth-input"
+                />
+
+                <select
+                  name="subject"
+                  aria-label="Select Subject"
+                  defaultValue=""
+                  required
+                  className="auth-input cursor-pointer"
+                >
+                  <option value="" disabled>
+                    Select Subject
+                  </option>
+
+                  <option value="Faculty Registration Request">
+                    Faculty Registration Request
+                  </option>
+
+                  <option value="Login or Access Issue">
+                    Login or Access Issue
+                  </option>
+
+                  <option value="Study Material Issue">
+                    Study Material Issue
+                  </option>
+
+                  <option value="Technical Support">
+                    Technical Support
+                  </option>
+
+                  <option value="Feedback & Suggestions">
+                    Feedback & Suggestions
+                  </option>
+
+                  <option value="Other">
+                    Other
+                  </option>
+                </select>
+
+                <textarea
+                  name="message"
+                  rows="6"
+                  placeholder="Your message..."
+                  aria-label="Your message"
+                  required
+                  className="auth-input min-h-[100px] md:min-h-[140px] md:flex-1 resize-none"
+                />
+
+                <Button
+                  label={sending ? "Sending..." : "Send Message"}
+                  variant="contact"
+                  type="submit"
+                  disabled={sending}
+                  className="contact-submit"
+                />
+
+              </form>
+
+            </PanelCard>
+
+          </div>
+
+        </div>
       </div>
     </PageLayout>
   );
