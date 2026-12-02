@@ -3,6 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ShieldCheck } from "lucide-react";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -68,7 +69,12 @@ if (status === "loading") {
 
         <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-purple-500 animate-spin" />
 
-        <ShieldCheck className="w-9 h-9 text-purple-400" />
+        <AnimatedIcon
+  icon={ShieldCheck}
+  size={36}
+  strokeWidth={2}
+  className="text-purple-400"
+/>
 
       </div>
 
