@@ -127,10 +127,18 @@
     @apply flex gap-4 w-full mt-auto pt-4;
 }
 
-/* Desktop hover only */
+/* Note card hover effects */
 @media (hover: hover) and (pointer: fine) {
-    .note-card:hover {
+
+    /* Regular PDF cards */
+    .note-card:not(.note-card-empty):not(.note-card-skeleton):hover {
         @apply bg-purple-900/50;
+        transform: scale(1.02);
+    }
+
+    /* Empty-state cards */
+    .note-card-empty:hover {
+        @apply bg-red-900/40;
         transform: scale(1.02);
     }
 }
@@ -144,4 +152,20 @@
     .note-card-skeleton {
         display: none;
     }
+}
+/* =========================
+   Empty Note Card
+========================= */
+
+.note-badge-empty {
+    @apply text-xs font-bold text-red-400 uppercase
+    tracking-widest bg-red-500/15 px-4 py-2
+    rounded-full flex items-center gap-2;
+}
+
+.note-icon-empty {
+    @apply w-12 h-12 shrink-0 rounded-full
+    bg-red-500/15 flex items-center justify-center;
+
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
 }
