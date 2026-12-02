@@ -7,6 +7,7 @@ import { BookOpen } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
 import NoteCard from "../../components/Cards/NoteCard";
+import NoteCardEmpty from "../../components/Cards/NoteCardEmpty";
 import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -218,54 +219,15 @@ return (
           
 
 {!loading && filteredNotes.length === 0 && (
-  <div className="col-span-1 w-full h-full">
-    <div className="bg-black/70 text-white p-6 rounded-2xl flex flex-col gap-4 shadow-2xl border border-white/5 w-full h-full min-h-[340px] backdrop-blur-md">
-
-    {/* Badge + Book Icon */}
-<div className="flex items-center justify-between">
-
-  <span className="text-xs font-bold text-red-400 uppercase tracking-widest bg-red-500/15 px-4 py-2 rounded-full flex items-center gap-2">
-    <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-    Study Materials
-  </span>
-
-  <div className="w-12 h-12 rounded-full bg-red-500/15 flex items-center justify-center shadow-[0_0_25px_rgba(239,68,68,0.15)]">
-    <BookOpen className="w-6 h-6 text-red-400" />
-  </div>
-
-</div>
-
-      {/* Heading + Description */}
-      <div className="flex flex-col gap-3">
-        <h3 className="text-2xl font-bold tracking-tight">
-          {notes.length === 0
-            ? "No Notes Available"
-            : "Nothing Here Yet!"}
-        </h3>
-
-        <p className="text-gray-400 text-sm leading-relaxed">
-          {notes.length === 0
-            ? "Study materials haven't been uploaded yet. Check back soon!"
-            : "No study materials match your selected filters. Try another semester or subject."}
-        </p>
-      </div>
-
-{/* View All Notes */}
-{notes.length > 0 && (
-  <Button
-    label="View All Notes"
-    variant="primary"
-    className="w-full mt-auto"
-    onClick={() => {
+  <NoteCardEmpty
+    hasNotes={notes.length > 0}
+    onReset={() => {
       setSelectedSemester("all");
       setSelectedSubject("all");
       setVisibleCount(3);
       window.dispatchEvent(new Event("stars-shuffle"));
     }}
   />
-)}
-    </div>
-  </div>
 )}
 </div>
 
