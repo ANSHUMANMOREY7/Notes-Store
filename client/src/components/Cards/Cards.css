@@ -186,3 +186,15 @@
         @apply border-purple-500/40;
     }
 }
+/* Panel Card Color Accents */
+.panel-card.panel-purple {
+    @apply border-purple-500/20;
+}
+
+.panel-card.panel-green {
+    @apply border-green-500/20;
+}
+
+.panel-card.panel-amber {
+    @apply border-amber-500/20;
+}

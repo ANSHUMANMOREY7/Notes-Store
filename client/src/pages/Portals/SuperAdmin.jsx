@@ -7,6 +7,7 @@ import PageHeader from "../../components/Layout/PageHeader";
 import { ShieldCheck, ShieldAlert } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
+import PanelCard from "../../components/Cards/PanelCard";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -227,11 +228,12 @@ return (
   />
 
             {/* Faculty Statistics */}
+{/* Faculty Statistics */}
 {!loading && !fetchError && !accessDenied && (
   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
 
     {/* Total Faculty */}
-    <div className="bg-black/60 backdrop-blur-md p-8 rounded-3xl border border-purple-500/20 shadow-2xl">
+    <PanelCard className="p-8 panel-purple">
       <p className="text-purple-400 text-sm font-bold uppercase tracking-widest mb-2">
         Total Faculty
       </p>
@@ -239,10 +241,10 @@ return (
       <h3 className="text-5xl font-black">
         {faculty.length}
       </h3>
-    </div>
+    </PanelCard>
 
     {/* Registered Faculty */}
-    <div className="bg-black/60 backdrop-blur-md p-8 rounded-3xl border border-green-500/20 shadow-2xl">
+    <PanelCard className="p-8 panel-green">
       <p className="text-green-400 text-sm font-bold uppercase tracking-widest mb-2">
         Registered Faculty
       </p>
@@ -250,10 +252,10 @@ return (
       <h3 className="text-5xl font-black">
         {faculty.filter((staff) => staff.registered).length}
       </h3>
-    </div>
+    </PanelCard>
 
     {/* Pending Faculty */}
-    <div className="bg-black/60 backdrop-blur-md p-8 rounded-3xl border border-amber-500/20 shadow-2xl">
+    <PanelCard className="p-8 panel-amber">
       <p className="text-amber-400 text-sm font-bold uppercase tracking-widest mb-2">
         Pending Faculty
       </p>
@@ -261,13 +263,13 @@ return (
       <h3 className="text-5xl font-black">
         {faculty.filter((staff) => !staff.registered).length}
       </h3>
-    </div>
+    </PanelCard>
 
   </div>
 )}
 {/* Authorize Faculty */}
 {!loading && !fetchError && !accessDenied && (
-  <div className="bg-black/70 backdrop-blur-md p-8 rounded-2xl border border-white/10 mb-10">
+  <PanelCard className="p-8 mb-10">
 
     <h2 className="text-2xl font-bold mb-2">
       Authorize Faculty
@@ -299,61 +301,58 @@ return (
 />
 
     </form>
-  </div>
+  </PanelCard>
 )}
 {loading ? (
-  <div className="hidden md:block animate-pulse">
+<div className="hidden md:block animate-pulse">
 
-    {/* Statistics Skeleton */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-      {[1, 2, 3].map((item) => (
-        <div
-          key={item}
-          className="bg-black/60 p-8 rounded-3xl border border-white/10"
-        >
-          <div className="h-4 w-36 bg-white/10 rounded mb-4" />
-          <div className="h-12 w-16 bg-white/10 rounded-lg" />
-        </div>
-      ))}
-    </div>
-
-{/* Authorization Form Skeleton */}
-<div className="bg-black/70 p-8 rounded-2xl border border-white/10 mb-10">
-  <div className="h-7 w-48 bg-white/10 rounded mb-3" />
-  <div className="h-4 w-3/4 bg-white/10 rounded mb-6" />
-
-  <div className="flex flex-col md:flex-row gap-4">
-    <div className="h-12 flex-1 bg-white/10 rounded-xl" />
-    <div className="h-12 w-full md:w-48 bg-white/10 rounded-2xl" />
-  </div>
-</div>
-
-    {/* Faculty List Skeleton */}
-    {[1, 2].map((item) => (
-      <div
-        key={item}
-        className="bg-black/70 border border-white/10 rounded-2xl p-6 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
-      >
-        <div className="flex-1">
-          <div className="h-5 w-full max-w-xs bg-white/10 rounded mb-3" />
-          <div className="h-6 w-24 bg-white/10 rounded-full" />
-        </div>
-
-        <div className="h-12 w-full md:w-40 bg-white/10 rounded-xl" />
-      </div>
+  {/* Statistics Skeleton */}
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    {[1, 2, 3].map((item) => (
+      <PanelCard key={item} className="p-8">
+        <div className="h-4 w-36 bg-white/10 rounded mb-4" />
+        <div className="h-12 w-16 bg-white/10 rounded-lg" />
+      </PanelCard>
     ))}
-
   </div>
+
+  {/* Authorization Form Skeleton */}
+  <PanelCard className="p-8 mb-10">
+    <div className="h-7 w-48 bg-white/10 rounded mb-3" />
+    <div className="h-4 w-3/4 bg-white/10 rounded mb-6" />
+
+    <div className="flex flex-col md:flex-row gap-4">
+      <div className="h-12 flex-1 bg-white/10 rounded-xl" />
+      <div className="h-12 w-full md:w-48 bg-white/10 rounded-2xl" />
+    </div>
+  </PanelCard>
+
+  {/* Faculty List Skeleton */}
+  {[1, 2].map((item) => (
+    <PanelCard
+      key={item}
+      className="p-6 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
+    >
+      <div className="flex-1">
+        <div className="h-5 w-full max-w-xs bg-white/10 rounded mb-3" />
+        <div className="h-6 w-24 bg-white/10 rounded-full" />
+      </div>
+
+      <div className="h-12 w-full md:w-40 bg-white/10 rounded-xl" />
+    </PanelCard>
+  ))}
+
+</div>
 ) : fetchError ? (
             <p>Unable to load faculty. Please refresh the page.</p>
           ) : faculty.length === 0 ? (
             <p>No authorized faculty found.</p>
           ) : (
            faculty.map((staff) => (
-  <div
-    key={staff._id}
-    className="bg-black/70 backdrop-blur-md border border-white/10 rounded-2xl p-6 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
-  >
+<PanelCard
+  key={staff._id}
+  className="p-6 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
+>
     <div className="min-w-0">
       <p className="text-lg font-bold break-all">
         {staff.email}
@@ -392,7 +391,7 @@ return (
     onClick={() => confirmRevoke(staff._id)}
   />
 )}
-  </div>
+  </PanelCard>
 ))
                    )}
         </div>
