@@ -2,7 +2,7 @@ import { GraduationCap, ShieldCheck } from "lucide-react";
 import Button from "../../components/Buttons/Button";
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
-import PageCard from "../../components/Layout/PageCard";
+import PageCard from "../../components/Cards/PageCard";
 
 const Path = () => {
   return (
@@ -17,7 +17,7 @@ const Path = () => {
       <div className="flex flex-col md:flex-row items-stretch justify-center gap-5 md:gap-12 w-full">
 
         {/* Student Card */}
-        <PageCard className="path-card max-w-96 w-full mx-auto md:mx-0 hover:bg-purple-900">
+       <PageCard className="mx-auto md:mx-0">
 
           <GraduationCap
             size={48}
@@ -45,7 +45,7 @@ const Path = () => {
         </PageCard>
 
         {/* Admin Card */}
-        <PageCard className="path-card max-w-96 w-full mx-auto md:mx-0 hover:bg-purple-900">
+        <PageCard className="mx-auto md:mx-0">
 
           <ShieldCheck
             size={48}
@@ -53,7 +53,7 @@ const Path = () => {
             className="text-purple-300"
           />
 
-          <h2 className="text-2xl md:text-3xl font-bold text-white">
+          <h2 className="text-2xl font-bold text-white">
             Admin
           </h2>
 
