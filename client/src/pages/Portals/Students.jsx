@@ -6,9 +6,10 @@ import { toast } from 'react-hot-toast';
 import { BookOpen } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
-const API_URL = import.meta.env.VITE_API_URL;
+import NoteCard from "../../components/Cards/NoteCard";
+import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
 
-const getUnitLabel = (u) => (u === "QB" ? "Question Bank" : `Unit ${u}`);
+const API_URL = import.meta.env.VITE_API_URL;
 
 const sortNotes = (notes, order) => {
   return [...notes].sort((a, b) => {
@@ -192,106 +193,26 @@ return (
 
 
         {/* Grid Container */}
-    <div className="study-resource-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 w-full max-w-7xl px-0 md:px-10 pb-24 min-h-[400px] content-start">
-          {/* Note Cards */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 w-full max-w-7xl justify-items-center pb-24 min-h-[400px] content-start">
 
-          {loading ? (
-            <>
-              {[1, 2, 3].map((item) => (
-                <div
-                  key={item}
-                  className="hidden md:flex bg-black/70 p-10 rounded-2xl flex-col items-center gap-6 shadow-2xl border border-white/5 animate-pulse min-h-[300px]"
-                >
-                  {/* Subject placeholder */}
-                  <div className="w-28 h-5 bg-purple-400/20 rounded-full"></div>
-
-                  {/* Title placeholder */}
-                  <div className="w-3/4 h-7 bg-white/10 rounded-lg"></div>
-
-                  {/* Description placeholder */}
-                  <div className="w-full flex flex-col items-center gap-3">
-                    <div className="w-full h-3 bg-white/10 rounded"></div>
-                    <div className="w-4/5 h-3 bg-white/10 rounded"></div>
-                  </div>
-
-                  {/* Button placeholders */}
-                  <div className="flex gap-4 w-full mt-auto pt-4">
-                    <div className="flex-1 h-12 bg-white/10 rounded-xl"></div>
-                    <div className="flex-1 h-12 bg-purple-400/20 rounded-xl"></div>
-                  </div>
-                </div>
-              ))}
-            </>
-          ) : (
-
-            <>
-              {/* Note Cards */}
-
-              
-{visibleNotes.map((note, index) => (
-  <div
-    key={note._id || index}
-    className="bg-black/70 min-h-[340px] text-white p-6 rounded-2xl flex flex-col gap-4 shadow-2xl border border-white/5 md:hover:scale-105 hover:bg-purple-900/50 transition duration-300"
-  >
-    {/* Badge + Book Icon */}
-    <div className="flex items-center justify-between">
-      <span className="text-xs font-bold text-purple-400 uppercase tracking-widest bg-purple-400/10 px-4 py-2 rounded-full">
-        {note.unit ? getUnitLabel(note.unit) : "N/A"}
-      </span>
-
-      <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center">
-        <BookOpen className="w-6 h-6 text-purple-400" />
-      </div>
-    </div>
-
-    {/* Subject and Description */}
-    <div className="flex flex-col gap-2">
-      <h3 className="text-2xl font-bold tracking-tight">
-        {note.subject || "General"}
-      </h3>
-
-      <p className="text-gray-400 text-sm leading-relaxed">
-        {note.description?.trim() ||
-          "Access and download this verified study material for your preparation."}
-      </p>
-    </div>
-
-    {/* PDF Information */}
-    {note.pages && (
-      <p className="text-xs text-gray-500 font-semibold tracking-wide">
-        📄 {note.pages} {note.pages === 1 ? "page" : "pages"}
-        {note.fileSize
-          ? ` · ${(note.fileSize / (1024 * 1024)).toFixed(1)} MB`
-          : ""}
-      </p>
-    )}
-
-{/* View and Download */}
-<div className="flex gap-4 w-full mt-auto pt-4">
-  <Button
-    label="View"
-    variant="primary"
-    className="flex-1"
-    href={note.path}
-    target="_blank"
-    rel="noreferrer"
-  />
-
-  <Button
-    label="Download"
-    variant="outline"
-    className="flex-1"
-    onClick={() =>
-      handleDownload(note.path, note.filename || "notes.pdf")
-    }
-  />
-</div>
-  </div>
-))}
-
-
-            </>
-          )}
+{loading ? (
+  <>
+    {[1, 2, 3].map((item) => (
+      <NoteCardSkeleton key={item} />
+    ))}
+  </>
+) : (
+  <>
+    {/* Note Cards */}
+    {visibleNotes.map((note, index) => (
+      <NoteCard
+        key={note._id || index}
+        note={note}
+        onDownload={handleDownload}
+      />
+    ))}
+  </>
+)}
 
           {/* Centered No-Results Card - Moved INSIDE the Grid Div */}
           
