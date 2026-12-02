@@ -7,6 +7,8 @@ const API_URL = import.meta.env.VITE_API_URL;
 import { BookOpen, Trash2, FileText } from "lucide-react";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
+import NoteCard from "../../components/Cards/NoteCard";
+import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
 
 const AdminManageNotes = () => {
   
@@ -194,9 +196,8 @@ return (
     icon={FileText}
   />
 )}
-
 <div
-  className={`flex flex-col items-center w-full ${
+  className={`flex flex-col items-center w-full font-[font1] ${
     loading ? "invisible md:visible" : ""
   }`}
 >
@@ -241,43 +242,16 @@ return (
           </select>
         </div>
 
-       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 w-full max-w-7xl px-0 md:px-10 pb-24 min-h-[400px] content-start">
-          {loading ? (
-            <>
-              
-{[1, 2, 3].map((item) => (
-  <div
-    key={item}
-   className="hidden md:flex bg-black/70 text-white p-6 min-h-[340px] rounded-2xl flex-col gap-4 shadow-2xl border border-white/5 animate-pulse"
-  >
-    {/* Badge + Book Icon */}
-    <div className="flex items-center justify-between">
-      <div className="w-28 h-8 bg-purple-400/20 rounded-full" />
-      <div className="w-12 h-12 bg-purple-400/10 rounded-full" />
-    </div>
 
-    {/* Subject */}
-    <div className="w-3/4 h-7 bg-white/10 rounded-lg" />
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 w-full max-w-7xl justify-items-center pb-24 min-h-[400px] content-start">
 
-    {/* Description */}
-    <div className="flex flex-col gap-3">
-      <div className="w-full h-3 bg-white/10 rounded" />
-      <div className="w-4/5 h-3 bg-white/10 rounded" />
-    </div>
-
-    {/* PDF Information */}
-    <div className="w-1/2 h-3 bg-white/10 rounded mt-auto" />
-
-    {/* Buttons */}
-    <div className="flex gap-4 w-full pt-4">
-      <div className="flex-1 h-12 bg-white/10 rounded-xl" />
-      <div className="flex-1 h-12 bg-red-500/10 rounded-xl" />
-    </div>
-  </div>
-))}
-
-            </>
-          ) : filteredNotes.length === 0 ? (
+  {loading ? (
+    <>
+      {[1, 2, 3].map((item) => (
+        <NoteCardSkeleton key={item} />
+      ))}
+    </>
+  ) : filteredNotes.length === 0 ? (
             
 <div className="col-span-1 w-full h-full">
   <div className="bg-black/70 text-white p-6 min-h-[340px] rounded-2xl flex flex-col gap-4 shadow-2xl border border-white/5 w-full h-full backdrop-blur-md">
@@ -328,73 +302,15 @@ return (
 
           ) : (
             
-visibleNotes.map((note) => (
-  <div
-    key={note._id}
-    className="bg-black/70 text-white p-6 min-h-[340px] rounded-2xl flex flex-col gap-4 shadow-2xl border border-white/5 md:hover:scale-105 hover:bg-purple-900/50 transition duration-300"
-  >
-    {/* Unit Badge + Book Icon */}
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-xs font-bold text-purple-400 uppercase tracking-widest bg-purple-400/10 px-4 py-2 rounded-full">
-        {String(note.unit).toUpperCase() === "QB"
-          ? "QUESTION BANK"
-          : note.unit
-          ? `UNIT ${note.unit}`
-          : "NO UNIT"}
-      </span>
-
-      <div className="w-12 h-12 shrink-0 rounded-full bg-purple-500/10 flex items-center justify-center">
-        <BookOpen className="w-6 h-6 text-purple-400" />
-      </div>
-    </div>
-
-    {/* Subject + Description */}
-    <div className="flex flex-col gap-2">
-      <h3 className="text-2xl font-bold tracking-tight break-words">
-        {note.title || note.subject || "Untitled Note"}
-      </h3>
-
-      <p className="text-gray-400 text-sm leading-relaxed break-words">
-        {note.description?.trim() || "No description provided."}
-      </p>
-    </div>
-
-    {/* PDF Information */}
-    {(note.pages || note.fileSize) && (
-      <p className=" text-xs text-gray-500 font-semibold tracking-wide">
-        📄 {note.pages
-          ? `${note.pages} ${note.pages === 1 ? "page" : "pages"}`
-          : "PDF"}
-        {note.fileSize
-          ? ` · ${(note.fileSize / (1024 * 1024)).toFixed(1)} MB`
-          : ""}
-      </p>
-    )}
-
-{/* View + Delete Buttons */}
-<div className="flex gap-4 w-full mt-auto pt-4">
-
-  <Button
-    label="View"
-    variant="primary"
-    className="flex-1"
-    href={note.path}
-    target="_blank"
-    rel="noreferrer"
-  />
-
-  <Button
-    label={deletingId === note._id ? "Deleting…" : "Delete"}
-    variant="danger-outline"
-    className="flex-1"
-    type="button"
-    disabled={deletingId === note._id}
-    onClick={() => handleDelete(note._id)}
-  />
-
-</div>
-  </div>
-))
+    visibleNotes.map((note) => (
+      <NoteCard
+        key={note._id}
+        note={note}
+        mode="admin"
+        onDelete={handleDelete}
+        deleting={deletingId === note._id}
+      />
+    ))
 
                     )}
         </div>
