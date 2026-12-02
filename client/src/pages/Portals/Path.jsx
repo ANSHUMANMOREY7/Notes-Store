@@ -3,6 +3,7 @@ import Button from "../../components/Buttons/Button";
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import PageCard from "../../components/Cards/PageCard";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 
 const Path = () => {
   return (
@@ -19,11 +20,12 @@ const Path = () => {
         {/* Student Card */}
        <PageCard className="mx-auto md:mx-0">
 
-          <GraduationCap
-            size={48}
-            strokeWidth={1.5}
-            className="text-purple-300"
-          />
+<AnimatedIcon
+  icon={GraduationCap}
+  size={48}
+  strokeWidth={1.5}
+  className="text-purple-300"
+/>
 
           <h2 className="text-2xl md:text-3xl font-bold text-white">
             Student
@@ -47,11 +49,12 @@ const Path = () => {
         {/* Admin Card */}
         <PageCard className="mx-auto md:mx-0">
 
-          <ShieldCheck
-            size={48}
-            strokeWidth={1.5}
-            className="text-purple-300"
-          />
+<AnimatedIcon
+  icon={ShieldCheck}
+  size={48}
+  strokeWidth={1.5}
+  className="text-purple-300"
+/>
 
           <h2 className="text-2xl font-bold text-white">
             Admin
