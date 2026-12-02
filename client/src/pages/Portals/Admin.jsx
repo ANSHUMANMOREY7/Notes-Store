@@ -254,13 +254,13 @@ const Admin = () => {
     </PageLayout>
 
     {showModal && (
-  <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-2">
-                <div className="relative bg-[#121212] border border-white/10 p-8 rounded-3xl w-full max-w-md shadow-2xl">
+  <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-2">
+                <div className="relative bg-[#121212] border border-white/10 p-5 md:p-8 rounded-3xl w-full max-w-md shadow-2xl max-md:max-h-[calc(100dvh-2rem)] max-md:overflow-y-auto">
               <h2 className="text-2xl font-bold mb-2 text-purple-400">Add New Note</h2>
               <form onSubmit={handleUpload}>
                 <fieldset
                   disabled={uploading}
-                  className="flex flex-col gap-3 disabled:cursor-not-allowed"
+                  className="flex flex-col gap-2.5 md:gap-3 disabled:cursor-not-allowed"
                 >
                   {/* Semester */}
                   <select
@@ -356,7 +356,7 @@ const Admin = () => {
                   <textarea
                     placeholder="About these notes (optional)"
                     rows="3"
-                    className="bg-white/5 border border-white/10 p-3 rounded-xl outline-none focus:border-purple-500 text-white resize-none"
+                    className="bg-white/5 border border-white/10 p-3 rounded-xl outline-none focus:border-purple-500 text-white resize-none h-20 md:h-auto"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
@@ -380,7 +380,7 @@ const Admin = () => {
                   />
                  
 
-<div className="flex gap-3 mt-4 h-12">
+<div className="flex gap-3 mt-2 md:mt-4 h-12">
 
   {/* Cancel Button */}
   <Button
@@ -440,10 +440,9 @@ const Admin = () => {
       <CloudUpload className="w-8 h-8 sm:w-10 sm:h-10 text-purple-400 animate-[uploadFloat_1.5s_ease-in-out_infinite]" />
 
     </div>
-
-    <h2 className="font-[font1] text-xl sm:text-2xl font-bold tracking-wide">
-      Uploading Notes
-    </h2>
+<h2 className="font-[font1] text-xl sm:text-2xl font-bold tracking-wide text-white">
+  Uploading Notes
+</h2>
 
     <p className="text-gray-400 text-xs sm:text-sm">
       Securely uploading your PDF...
