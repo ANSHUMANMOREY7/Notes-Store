@@ -4,7 +4,8 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
-import { ShieldCheck, ShieldAlert } from "lucide-react";
+import {ShieldCheck,ShieldAlert,Users,UserCheck,UserRoundClock,UserPlus,UserRoundX} from "lucide-react";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
 import PanelCard from "../../components/Cards/PanelCard";
@@ -227,7 +228,6 @@ return (
     description="Manage faculty authorization and access permissions."
   />
 
-            {/* Faculty Statistics */}
 {/* Faculty Statistics */}
 {!loading && !fetchError && !accessDenied && (
   <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
@@ -238,9 +238,20 @@ return (
         Total Faculty
       </p>
 
-      <h3 className="text-5xl font-black">
-        {faculty.length}
-      </h3>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-5xl font-black">
+          {faculty.length}
+        </h3>
+
+        <div className="w-14 h-14 shrink-0 rounded-full bg-purple-500/10 flex items-center justify-center">
+          <AnimatedIcon
+            icon={Users}
+            size={28}
+            strokeWidth={1.5}
+            className="text-purple-400"
+          />
+        </div>
+      </div>
     </PanelCard>
 
     {/* Registered Faculty */}
@@ -249,9 +260,20 @@ return (
         Registered Faculty
       </p>
 
-      <h3 className="text-5xl font-black">
-        {faculty.filter((staff) => staff.registered).length}
-      </h3>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-5xl font-black">
+          {faculty.filter((staff) => staff.registered).length}
+        </h3>
+
+        <div className="w-14 h-14 shrink-0 rounded-full bg-green-500/10 flex items-center justify-center">
+          <AnimatedIcon
+            icon={UserCheck}
+            size={28}
+            strokeWidth={1.5}
+            className="text-green-400"
+          />
+        </div>
+      </div>
     </PanelCard>
 
     {/* Pending Faculty */}
@@ -260,9 +282,20 @@ return (
         Pending Faculty
       </p>
 
-      <h3 className="text-5xl font-black">
-        {faculty.filter((staff) => !staff.registered).length}
-      </h3>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-5xl font-black">
+          {faculty.filter((staff) => !staff.registered).length}
+        </h3>
+
+        <div className="w-14 h-14 shrink-0 rounded-full bg-amber-500/10 flex items-center justify-center">
+          <AnimatedIcon
+            icon={UserRoundClock}
+            size={28}
+            strokeWidth={1.5}
+            className="text-amber-400"
+          />
+        </div>
+      </div>
     </PanelCard>
 
   </div>
@@ -271,9 +304,22 @@ return (
 {!loading && !fetchError && !accessDenied && (
   <PanelCard className="p-8 mb-10">
 
-    <h2 className="text-2xl font-bold mb-2">
-      Authorize Faculty
-    </h2>
+<div className="flex items-center gap-3 mb-2">
+
+  <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 flex items-center justify-center">
+    <AnimatedIcon
+      icon={UserPlus}
+      size={24}
+      strokeWidth={1.5}
+      className="text-amber-400"
+    />
+  </div>
+
+  <h2 className="text-2xl font-bold">
+    Authorize Faculty
+  </h2>
+
+</div>
 
     <p className="text-gray-400 text-sm mb-6">
       Add a faculty email address to grant registration access.
@@ -375,21 +421,33 @@ return (
     </div>
 
 {staff.isSuperAdmin ? (
-  <div className="flex items-center justify-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-6 py-3 rounded-xl font-bold">
-    <ShieldCheck className="w-5 h-5" />
+<div className="w-full md:w-[200px] h-[50px] shrink-0 flex items-center justify-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-xl font-bold">
+    <AnimatedIcon
+  icon={ShieldCheck}
+  size={20}
+  strokeWidth={2}
+/>
     Protected
   </div>
 ) : (
-  <Button
-    label={
-      revokingId === staff._id
+<Button
+  label={
+    <span className="flex items-center justify-center gap-2">
+      <AnimatedIcon
+  icon={UserRoundX}
+  size={20}
+  strokeWidth={2}
+/>
+      {revokingId === staff._id
         ? "Revoking..."
-        : "Revoke Access"
-    }
-    variant="revoke"
-    disabled={revokingId !== null}
-    onClick={() => confirmRevoke(staff._id)}
-  />
+        : "Revoke Access"}
+    </span>
+  }
+  variant="revoke"
+  className="w-full md:w-[200px] h-[50px] shrink-0"
+  disabled={revokingId !== null}
+  onClick={() => confirmRevoke(staff._id)}
+/>
 )}
   </PanelCard>
 ))
