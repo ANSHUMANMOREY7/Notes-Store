@@ -370,3 +370,40 @@ html {
         font-size: 15px;
     }
 }
+/* Animated Icon Travelling Light */
+
+.animated-icon-light {
+    position: absolute;
+    inset: 0;
+    color: #ffffff;
+    pointer-events: none;
+    filter: drop-shadow(0 0 3px currentColor);
+}
+
+.animated-icon-light svg,
+.animated-icon-light path,
+.animated-icon-light line,
+.animated-icon-light polyline,
+.animated-icon-light polygon,
+.animated-icon-light circle,
+.animated-icon-light rect,
+.animated-icon-light ellipse {
+    stroke-dasharray: 4 60;
+    animation: iconLightTravel 3s linear infinite;
+}
+
+@keyframes iconLightTravel {
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -64;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-icon-light {
+        display: none;
+    }
+}
