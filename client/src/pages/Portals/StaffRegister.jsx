@@ -4,7 +4,8 @@ import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import Button from "../../components/Buttons/Button";
 import { toast } from "react-hot-toast";
-import { ShieldCheck } from "lucide-react";
+import { UserRoundPlus } from "lucide-react";
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 import PageCard from "../../components/Cards/PageCard";
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -106,12 +107,12 @@ const StaffRegister = () => {
       {/* Registration Card */}
       <PageCard variant="auth">
 
-        <ShieldCheck
-          size={49}
-          strokeWidth={1.5}
-          className="text-purple-300 self-center"
-        />
-
+<AnimatedIcon
+  icon={UserRoundPlus}
+  size={49}
+  strokeWidth={1.5}
+  className="text-purple-300 self-center"
+/>
         <h2 className="text-2xl font-bold text-center">
           Create Staff Account
         </h2>
