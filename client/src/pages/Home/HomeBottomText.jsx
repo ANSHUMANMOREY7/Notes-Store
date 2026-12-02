@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef } from 'react';
 import Button from '../../components/Buttons/Button';
 import { BookOpen, FolderOpen, ShieldCheck, ArrowRight } from 'lucide-react';
+import AnimatedIcon from '../../components/Icons/AnimatedIcon';
 
 const HomeBottomText = () => {
   const sectionRef = useRef(null);
@@ -58,22 +59,43 @@ const HomeBottomText = () => {
   {/* Features */}
 <div className="px-0 md:px-10 flex flex-col gap-4 md:gap-5 mt-2 md:mt-3 text-base lg:text-lg text-gray-200 font-sans font-medium lg:font-[font1]">
 
-    <div className="flex items-center gap-4">
-  <BookOpen size={22} className="text-purple-300 shrink-0" />
-  <p className="leading-none lg:leading-normal">Semester-wise Notes</p>
-</div>
-
-<div className="flex items-center gap-4">
-  <FolderOpen size={22} className="text-purple-300 shrink-0" />
-  <p className="leading-none lg:leading-normal">Subject & Unit-wise Organization</p>
-</div>
-
-<div className="flex items-center gap-4">
-  <ShieldCheck size={22} className="text-purple-300 shrink-0" />
-  <p className="leading-none lg:leading-normal">Faculty-supervised Materials</p>
-</div>
-
+  <div className="flex items-center gap-4">
+    <AnimatedIcon
+      icon={BookOpen}
+      size={22}
+      strokeWidth={2}
+      className="text-purple-300"
+    />
+    <p className="leading-none lg:leading-normal">
+      Semester-wise Notes
+    </p>
   </div>
+
+  <div className="flex items-center gap-4">
+    <AnimatedIcon
+      icon={FolderOpen}
+      size={22}
+      strokeWidth={2}
+      className="text-purple-300"
+    />
+    <p className="leading-none lg:leading-normal">
+      Subject & Unit-wise Organization
+    </p>
+  </div>
+
+  <div className="flex items-center gap-4">
+    <AnimatedIcon
+      icon={ShieldCheck}
+      size={22}
+      strokeWidth={2}
+      className="text-purple-300"
+    />
+    <p className="leading-none lg:leading-normal">
+      Faculty-supervised Materials
+    </p>
+  </div>
+
+</div>
 
 {/* CTA Button */}
 <div className="w-full md:w-auto px-0 md:px-10 mt-5 md:mt-8">
