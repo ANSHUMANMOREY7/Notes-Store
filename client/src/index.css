@@ -149,7 +149,8 @@ html {
 .home-mission-title {
     margin-bottom: 1rem;
     padding: 0;
-    font-size: 1.875rem;
+    font-size: clamp(1.25rem, 6.5vw, 1.75rem);
+    white-space: nowrap;
     line-height: 1.2;
     text-align: left;
 }
