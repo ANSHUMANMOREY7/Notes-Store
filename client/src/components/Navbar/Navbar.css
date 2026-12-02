@@ -35,6 +35,13 @@
 
 /* Logo */
 
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
 .navbar > a:first-child {
     margin-right: auto;
     flex-shrink: 0;
@@ -182,6 +189,14 @@
 
         border-radius: 16px;
     }
+    .navbar-brand {
+    gap: 8px;
+}
+
+.navbar-brand svg {
+    width: 26px;
+    height: 26px;
+}
 
     .navbar .icon-text {
         font-size: 27px;

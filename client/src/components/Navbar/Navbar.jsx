@@ -3,6 +3,8 @@ import "./Navbar.css";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { LibraryBig } from "lucide-react";
+import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -60,10 +62,16 @@ useEffect(() => {
 
   return (
     <div className="navbar font-[font1]">
-      <Link to="/" onClick={closeMenu}>
-        <span className="icon-text">Notes Store</span>
-      </Link>
+ <Link to="/" onClick={closeMenu} className="navbar-brand">
+  <AnimatedIcon
+    icon={LibraryBig}
+    size={30}
+    strokeWidth={1.5}
+    className="text-purple-300"
+  />
 
+  <span className="icon-text">Notes Store</span>
+</Link>
       <button
         type="button"
         className="nav-toggle"
