@@ -1,11 +1,11 @@
-import { memo, useState, useEffect, useRef, createElement  } from "react";
+import { memo, useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import {
   ChartNoAxesCombined, Files, BookOpen, FileQuestion,
   Database, RefreshCw, CheckCircle2, XCircle
 } from "lucide-react";
-
+import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import MobileLoader from "../../components/Loader/MobileLoader";
@@ -163,7 +163,14 @@ return (
 
             /* Error State */
             <div className="text-center py-20">
-              <ChartNoAxesCombined className="w-12 h-12 text-gray-500 mx-auto mb-5" />
+              <div className="flex justify-center mb-5">
+  <AnimatedIcon
+    icon={ChartNoAxesCombined}
+    size={48}
+    strokeWidth={2}
+    className="text-gray-500"
+  />
+</div>
 
               <h3 className="text-2xl font-bold mb-3">
                 Unable to Load Statistics
@@ -219,9 +226,11 @@ return (
           {title}
         </p>
 
-        {createElement(Icon, {
-          className: "w-5 h-5 shrink-0",
-        })}
+<AnimatedIcon
+  icon={Icon}
+  size={20}
+  strokeWidth={2}
+/>
       </div>
 
       <h3 className="text-xl sm:text-3xl font-black break-words">
@@ -341,7 +350,12 @@ return (
 
                   {coverage.length === 0 ? (
                 <div className="py-12 text-center flex-1 flex flex-col items-center justify-center">
-                      <BookOpen className="w-10 h-10 mx-auto text-gray-600 mb-3" />
+                      <AnimatedIcon
+  icon={BookOpen}
+  size={40}
+  strokeWidth={2}
+  className="text-gray-600 mb-3"
+/>
                       <p className="text-gray-400 text-sm">
                         No subjects available for this semester.
                       </p>
