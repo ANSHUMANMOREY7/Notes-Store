@@ -5,6 +5,7 @@ const Staff = require("../models/Staff");
 const AllowedStaff = require("../models/AllowedStaff");
 const jwt = require("jsonwebtoken");
 const LoginOtp = require('../models/loginOtp');
+const OTP_EXPIRY_MS = 60 * 1000; // 1 minute
 
 const registerStaff = async (req, res) => {
   try {
@@ -73,13 +74,14 @@ const registerStaff = async (req, res) => {
         ],
       },
       {
-        $set: {
-          name: name.trim(),
-          otpHash,
-          expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
-          attempts: 0,
-          lastOtpSentAt: now,
-        },
+$set: {
+  name: name.trim(),
+  approvalId: allowed._id,
+  otpHash,
+  expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+  attempts: 0,
+  lastOtpSentAt: now,
+},
       },
       {
         returnDocument: "after",
@@ -100,14 +102,15 @@ const registerStaff = async (req, res) => {
       }
 
       try {
-        await PendingStaff.create({
-          name: name.trim(),
-          email: normalizedEmail,
-          otpHash,
-          expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
-          attempts: 0,
-          lastOtpSentAt: now,
-        });
+await PendingStaff.create({
+  name: name.trim(),
+  email: normalizedEmail,
+  approvalId: allowed._id,
+  otpHash,
+  expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+  attempts: 0,
+  lastOtpSentAt: now,
+});
       } catch (error) {
         if (error.code === 11000) {
           return res.status(429).json({
@@ -137,8 +140,8 @@ const registerStaff = async (req, res) => {
           email: normalizedEmail,
         },
       ],
-      subject: "Notes Store - Verify Your Email",
-      textContent: `Your Notes Store verification code is ${otp}. It expires in 10 minutes. If you didn't request this, ignore this email.`,
+subject: "Notes Store | Registration OTP",
+textContent: `Your Registration code:\n\n${otp}\n\nValid for 1 minute.\nDo not share this code.`,
     }),
   }
 );
@@ -146,12 +149,14 @@ const registerStaff = async (req, res) => {
 if (!emailResponse.ok) {
   const errorData = await emailResponse.text();
   console.error("Brevo email error:", emailResponse.status, errorData);
-  throw new Error("Failed to send verification email");
+  throw new Error("Failed to send Registration email");
 }
 
     return res.status(200).json({
-      message: "Verification code sent to your email",
-    });
+  message: "Registration code sent to your email",
+  expiresAt: now.getTime() + OTP_EXPIRY_MS,
+  serverTime: Date.now(),
+});
 
   } catch (error) {
     console.error("Registration error:", error);
@@ -192,7 +197,11 @@ const verifyStaffOtp = async (req, res) => {
 
     // Check OTP expiration
     if (pendingStaff.expiresAt.getTime() <= Date.now()) {
-      await PendingStaff.deleteOne({ _id: pendingStaff._id });
+      await PendingStaff.deleteOne({
+  _id: pendingStaff._id,
+  otpHash: pendingStaff.otpHash,
+  expiresAt: { $lte: new Date() },
+});
 
       return res.status(400).json({
         message: "OTP expired. Please register again",
@@ -222,6 +231,7 @@ if (!isValidOtp) {
   const result = await PendingStaff.updateOne(
     {
       _id: pendingStaff._id,
+      otpHash: pendingStaff.otpHash,
       attempts: { $lt: 5 },
       expiresAt: { $gt: new Date() },
     },
@@ -254,14 +264,7 @@ if (!claimedRegistration) {
     message: "OTP expired, already used, or too many attempts",
   });
 }
-
-if (!claimedRegistration) {
-  return res.status(400).json({
-    message: "OTP expired, already used, or too many attempts",
-  });
-}
-
-  
+ 
     // Complete staff registration using MongoDB transaction
     await mongoose.connection.transaction(async (session) => {
 
@@ -277,20 +280,24 @@ const pending = await PendingStaff.findOneAndDelete({
         throw new Error("INVALID_REGISTRATION");
       }
 
-      // Confirm the email is approved
-      const allowed = await AllowedStaff.findOneAndUpdate(
-        {
-          email: normalizedEmail,
-          registered: false,
-        },
-        {
-          $set: { registered: true },
-        },
-        {
-          session,
-          returnDocument: "after",
-        }
-      );
+// Confirm the original faculty approval is still valid
+const allowed = await AllowedStaff.findOneAndUpdate(
+  {
+    _id: pending.approvalId,
+    email: normalizedEmail,
+    registered: false,
+  },
+  {
+    $set: { registered: true },
+  },
+  {
+    session,
+    returnDocument: "after",
+  }
+);
+if (!pending.approvalId) {
+  throw new Error("INVALID_REGISTRATION");
+}
 
       if (!allowed) {
         throw new Error("NOT_APPROVED");
@@ -310,7 +317,7 @@ const pending = await PendingStaff.findOneAndDelete({
     });
 
     return res.status(201).json({
-      message: "Email verified. Staff account created successfully",
+      message: "Email Registered. Staff account created successfully",
     });
 
   
@@ -323,7 +330,7 @@ const pending = await PendingStaff.findOneAndDelete({
 
     if (error.message === "NOT_APPROVED") {
       return res.status(403).json({
-        message: "Email not approved or already registered",
+        message: "This email is not approved for registration or is already registered",
       });
     }
 
@@ -396,12 +403,13 @@ const requestLoginOtp = async (req, res) => {
         ],
       },
       {
-        $set: {
-          otpHash,
-          expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
-          attempts: 0,
-          lastOtpSentAt: now,
-        },
+$set: {
+  approvalId: allowed._id,
+  otpHash,
+  expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+  attempts: 0,
+  lastOtpSentAt: now,
+},
       },
       { returnDocument: "after", runValidators: true }
     );
@@ -418,13 +426,14 @@ const requestLoginOtp = async (req, res) => {
       }
 
       try {
-        await LoginOtp.create({
-          email: normalizedEmail,
-          otpHash,
-          expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
-          attempts: 0,
-          lastOtpSentAt: now,
-        });
+await LoginOtp.create({
+  email: normalizedEmail,
+  approvalId: allowed._id,
+  otpHash,
+  expiresAt: new Date(now.getTime() + OTP_EXPIRY_MS),
+  attempts: 0,
+  lastOtpSentAt: now,
+});
       } catch (error) {
         if (error.code === 11000) {
           return res.status(429).json({
@@ -452,8 +461,8 @@ const emailResponse = await fetch(
         email: process.env.BREVO_SENDER_EMAIL,
       },
       to: [{ email: normalizedEmail }],
-      subject: "Notes Store - Login OTP",
-      textContent: `Your Notes Store login OTP is ${otp}. It expires in 10 minutes. If you didn't request this, ignore this email.`,
+subject: "Notes Store | Login OTP",
+textContent: `Your login code:\n\n${otp}\n\nValid for 1 minute.\nDo not share this code.`,
     }),
   }
 );
@@ -471,9 +480,11 @@ if (!emailResponse.ok) {
 }
 
 
-    return res.status(200).json({
-      message: "Login OTP sent to your email",
-    });
+return res.status(200).json({
+  message: "Login OTP sent to your email",
+  expiresAt: now.getTime() + OTP_EXPIRY_MS,
+  serverTime: Date.now(),
+});
   } catch (error) {
     console.error("Login OTP error:", error);
 
@@ -515,7 +526,11 @@ const verifyLoginOtp = async (req, res) => {
 
     // Check expiration
     if (loginOtp.expiresAt.getTime() <= Date.now()) {
-      await LoginOtp.deleteOne({ _id: loginOtp._id });
+      await LoginOtp.deleteOne({
+  _id: loginOtp._id,
+  otpHash: loginOtp.otpHash,
+  expiresAt: { $lte: new Date() },
+});
 
       return res.status(400).json({
         message: "OTP expired. Request a new one",
@@ -541,20 +556,21 @@ const verifyLoginOtp = async (req, res) => {
       Buffer.from(loginOtp.otpHash, "hex")
     );
 
-    if (!isValidOtp) {
-      await LoginOtp.updateOne(
-        {
-          _id: loginOtp._id,
-          attempts: { $lt: 5 },
-          expiresAt: { $gt: new Date() },
-        },
-        { $inc: { attempts: 1 } }
-      );
+if (!isValidOtp) {
+  await LoginOtp.updateOne(
+    {
+      _id: loginOtp._id,
+      otpHash: loginOtp.otpHash,
+      attempts: { $lt: 5 },
+      expiresAt: { $gt: new Date() },
+    },
+    { $inc: { attempts: 1 } }
+  );
 
-      return res.status(400).json({
-        message: "Incorrect OTP",
-      });
-    }
+  return res.status(400).json({
+    message: "Incorrect OTP",
+  });
+}
 
     // Consume the OTP so it cannot be reused
     const usedOtp = await LoginOtp.findOneAndDelete({
@@ -576,11 +592,14 @@ const verifyLoginOtp = async (req, res) => {
       isVerified: true,
     });
 
-    // Confirm that the email is still approved
-    const allowed = await AllowedStaff.findOne({
+// Confirm the original faculty approval is still valid
+const allowed = usedOtp.approvalId
+  ? await AllowedStaff.findOne({
+      _id: usedOtp.approvalId,
       email: normalizedEmail,
       registered: true,
-    });
+    })
+  : null;
 
     if (!staff || !allowed) {
       return res.status(403).json({
