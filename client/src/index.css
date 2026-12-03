@@ -28,7 +28,8 @@ html {
 }
 @font-face {
     font-family: Font1;
-    src: url("/Fonts/Poppins-SemiBold.ttf");
+    src: url("/Fonts/Poppins-SemiBold.woff2") format("woff2");
+    font-display: swap;
 }
 
 .admin-card-grid,
