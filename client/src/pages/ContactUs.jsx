@@ -66,14 +66,15 @@ const ContactUs = () => {
             {/* Faculty Registration & Access */}
             <PanelCard className="p-6 lg:p-6 flex-1">
 
-              <AnimatedIcon
-  icon={ShieldCheck}
-  size={32}
-  strokeWidth={2}
-  className="text-purple-400 mb-3"
-/>
-
-              <h3 className="text-xl font-bold mb-3">
+             <div className="flex justify-center md:justify-start mb-3">
+  <AnimatedIcon
+    icon={ShieldCheck}
+    size={32}
+    strokeWidth={2}
+    className="text-purple-400"
+  />
+</div>
+              <h3 className="text-xl font-bold mb-3 text-center md:text-left">
                 Faculty Registration & Access
               </h3>
 
@@ -93,18 +94,19 @@ const ContactUs = () => {
             {/* Academic Support */}
             <PanelCard className="p-6 lg:p-6 flex-1">
 
-              <AnimatedIcon
-  icon={GraduationCap}
-  size={32}
-  strokeWidth={2}
-  className="text-purple-400 mb-3"
-/>
-
-              <h3 className="text-xl font-bold mb-3">
+<div className="flex justify-center md:justify-start mb-3">
+  <AnimatedIcon
+    icon={GraduationCap}
+    size={36}
+    strokeWidth={2}
+    className="text-purple-400"
+  />
+</div>
+              <h3 className="text-xl font-bold mb-3 text-center md:text-left ">
                 Academic Support
               </h3>
 
-              <p className="text-sm text-gray-300 leading-relaxed">
+              <p className="text-sm text-gray-300 leading-relaxed ">
                 For questions regarding study materials,
                 missing notes or academic content, please
                 contact the respective faculty.
@@ -129,11 +131,11 @@ const ContactUs = () => {
 
            <PanelCard className="p-5 lg:p-6 h-full flex flex-col">
 
-              <h3 className="text-2xl font-bold mb-2">
+              <h3 className="text-2xl font-bold mb-2 text-center md:text-left">
                 Get in Touch
               </h3>
 
-              <p className="text-sm text-gray-400 leading-relaxed mb-4">
+              <p className="text-sm text-gray-400 leading-relaxed mb-4 text-center md:text-left">
                 Registration requests, technical issues,
                 feedback or suggestions.
               </p>
