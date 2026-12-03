@@ -31,28 +31,31 @@ const Admin = () => {
   const [uploading, setUploading] = useState(false);
 
   const navigate = useNavigate();
-  useEffect(() => {
-    const checkSuperAdmin = async () => {
-      try {
-        const token = sessionStorage.getItem("adminToken");
+useEffect(() => {
+  const checkSuperAdmin = async () => {
+    try {
+      const token = sessionStorage.getItem("adminToken");
 
-        if (!token) return;
+      if (!token) return;
 
-        await axios.get(`${API_URL}/api/super-admin/faculty`, {
+      const res = await axios.get(
+        `${API_URL}/api/auth/session`,
+        {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        });
+        }
+      );
 
-        setIsSuperAdmin(true);
+      setIsSuperAdmin(res.data.isSuperAdmin === true);
 
-      } catch {
-        setIsSuperAdmin(false);
-      }
-    };
-
-    checkSuperAdmin();
-  }, []);
+    } catch {
+      setIsSuperAdmin(false);
+    }
+  };
+  
+  checkSuperAdmin();
+}, []);
   // Fetch existing subjects when upload modal opens
   useEffect(() => {
     if (!showModal) return;

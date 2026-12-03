@@ -28,10 +28,17 @@ router.post("/verify-login-otp", verifyOtpLimiter, verifyLoginOtp);
 
 // Validate current staff session
 router.get("/session", authMiddleware, (req, res) => {
+  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL
+    ?.trim()
+    .toLowerCase();
+
   res.status(200).json({
     message: "Session is valid",
     staff: req.staff,
+    isSuperAdmin: Boolean(
+      superAdminEmail &&
+      req.staff.email.toLowerCase() === superAdminEmail
+    ),
   });
 });
-
 module.exports = router;
