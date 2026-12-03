@@ -1,5 +1,8 @@
+const mongoose = require("mongoose");
 const AllowedStaff = require("../models/AllowedStaff");
 const Staff = require("../models/Staff");
+const PendingStaff = require("../models/PendingStaff");
+const LoginOtp = require("../models/loginOtp");
 // Get all authorized faculty
 exports.getFaculty = async (req, res) => {
   try {
@@ -89,38 +92,63 @@ const faculty = await AllowedStaff.create({
   }
 };
 
-// Revoke faculty access
+// Revoke faculty access and reset registration
 exports.revokeFaculty = async (req, res) => {
+  const session = await mongoose.startSession();
+
   try {
-    const faculty = await AllowedStaff.findById(
-      req.params.id
-    );
+    await session.withTransaction(async () => {
+      const faculty = await AllowedStaff.findById(
+        req.params.id
+      ).session(session);
 
-    if (!faculty) {
-      return res.status(404).json({
-        message: "Faculty not found",
-      });
-    }
+      if (!faculty) {
+        const error = new Error("Faculty not found");
+        error.status = 404;
+        throw error;
+      }
 
-    // Prevent Super Admin from revoking own access
-    if (
-      faculty.email ===
-      process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase()
-    ) {
-      return res.status(403).json({
-        message: "Cannot revoke Super Admin access",
-      });
-    }
+      // Prevent Super Admin from revoking own access
+      if (
+        faculty.email ===
+        process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase()
+      ) {
+        const error = new Error(
+          "Cannot revoke Super Admin access"
+        );
+        error.status = 403;
+        throw error;
+      }
 
-    await faculty.deleteOne();
+      const email = faculty.email;
+
+      // Remove existing staff account
+      await Staff.deleteOne({ email }, { session });
+
+      // Remove pending registration OTP
+      await PendingStaff.deleteOne({ email }, { session });
+
+      // Remove pending login OTP
+      await LoginOtp.deleteOne({ email }, { session });
+
+      // Remove faculty authorization
+      await faculty.deleteOne({ session });
+    });
 
     res.status(200).json({
       message: "Faculty access revoked successfully",
     });
 
   } catch (error) {
-    res.status(500).json({
-      message: "Failed to revoke faculty access",
+    console.error("Revoke faculty error:", error);
+
+    res.status(error.status || 500).json({
+      message: error.status
+        ? error.message
+        : "Failed to revoke faculty access",
     });
+
+  } finally {
+    await session.endSession();
   }
 };
