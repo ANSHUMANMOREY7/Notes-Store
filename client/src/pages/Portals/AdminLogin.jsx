@@ -4,7 +4,8 @@ import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
 import Button from "../../components/Buttons/Button";
 import { toast } from 'react-hot-toast';
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Clock } from "lucide-react";
+import useOtpTimer from "../../components/hooks/useOtpTimer";
 import PageCard from "../../components/Cards/PageCard";
 import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 
@@ -16,6 +17,7 @@ const AdminLogin = () => {
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const {timeLeft,formattedTime,isExpired,startTimer,resetTimer,} = useOtpTimer();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -28,6 +30,7 @@ const AdminLogin = () => {
 
 
   const handleSendOtp = async () => {
+    if (loading) return;
     if (!email.trim()) {
       return toast.error("Please enter your email");
     }
@@ -54,8 +57,10 @@ const AdminLogin = () => {
         throw new Error(data.message || "Failed to send OTP");
       }
 
-      toast.success("OTP sent to your email!");
-      setOtpSent(true);
+startTimer(data.expiresAt, data.serverTime);
+setOtp("");
+setOtpSent(true);
+toast.success("OTP sent to your email!");
 
     } catch (error) {
       toast.error(error.message);
@@ -66,6 +71,11 @@ const AdminLogin = () => {
 
 
   const handleVerifyOtp = async () => {
+    if (loading) return;
+
+if (isExpired) {
+  return toast.error("OTP expired. Request a new OTP");
+}
     if (!/^\d{6}$/.test(otp)) {
       return toast.error("Enter a valid 6-digit OTP");
     }
@@ -144,43 +154,65 @@ const AdminLogin = () => {
           />
 
 
-          {/* OTP Input - appears after OTP is sent */}
-
-          <input
-            type="text"
-            inputMode="numeric"
-            maxLength={6}
-            placeholder="Enter 6-digit OTP"
-className={`auth-input ${
-    !otpSent
+{/* OTP Input */}
+<input
+  type="text"
+  inputMode="numeric"
+  maxLength={6}
+  placeholder="Enter 6-digit OTP"
+  className={`auth-input ${
+    !otpSent || isExpired
       ? "opacity-40 cursor-not-allowed"
       : "opacity-100"
-}`}
-            value={otp}
-            onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-            disabled={!otpSent || loading}
-          />
+  }`}
+  value={otp}
+  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+  disabled={!otpSent || loading || isExpired}
+/>
 
+{/* OTP Countdown Timer */}
+<div
+ className={`flex items-center justify-center gap-2 text-sm h-5 shrink-0 -mb-2 ${
+    !otpSent
+      ? "invisible"
+      : timeLeft <= 10
+        ? "text-red-400"
+        : "text-purple-300"
+  }`}
+>
+  <Clock size={16} className="shrink-0" />
 
-
-
-          <Button
-            label={
-              loading
-                ? "Please wait..."
-                : otpSent
-                  ? "Verify & Login"
-                  : "Send OTP"
-            }
-            onClick={
-              loading
-                ? () => { }
-                : otpSent
-                  ? handleVerifyOtp
-                  : handleSendOtp
-            }
-            className="full-width auth-cta"
-          />
+  {isExpired ? (
+    <span>OTP expired. Request a new OTP.</span>
+  ) : (
+    <span>
+      OTP expires in{" "}
+      <span className="font-semibold tabular-nums">
+        {formattedTime}
+      </span>
+    </span>
+  )}
+</div>
+<Button
+  label={
+    loading
+      ? "Please wait..."
+      : !otpSent
+        ? "Send OTP"
+        : isExpired
+          ? "Resend OTP"
+          : "Verify & Login"
+  }
+  onClick={
+    loading
+      ? () => {}
+      : !otpSent || isExpired
+        ? handleSendOtp
+        : handleVerifyOtp
+  }
+  disabled={loading}
+  className="full-width auth-cta"
+/>
 
           <p className="text-center text-sm text-gray-400 mt-1">
             New faculty member?{" "}
@@ -192,16 +224,20 @@ className={`auth-input ${
             </span>
           </p>
 
-          {otpSent && (
-            <Button
-              label="Change Email"
-              variant="text"
-              onClick={() => {
-                setOtpSent(false);
-                setOtp("");
-              }}
-            />
-          )}
+{otpSent && (
+  <Button
+    label="Change Email"
+    variant="text"
+    disabled={loading}
+    onClick={() => {
+      if (loading) return;
+
+      setOtpSent(false);
+      setOtp("");
+      resetTimer();
+    }}
+  />
+)}
 
         </div>
 
