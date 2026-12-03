@@ -127,7 +127,12 @@ const handleAuthorize = async (e) => {
         <div className="flex items-start gap-3 mb-5">
 
           <div className="bg-red-500/10 p-3 rounded-full">
-            <ShieldAlert className="w-6 h-6 text-red-400" />
+            <AnimatedIcon
+  icon={ShieldAlert}
+  size={24}
+  strokeWidth={2}
+  className="text-red-400"
+/>
           </div>
 
           <div>
@@ -422,22 +427,14 @@ return (
 
 {staff.isSuperAdmin ? (
 <div className="w-full md:w-[200px] h-[50px] shrink-0 flex items-center justify-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-xl font-bold">
-    <AnimatedIcon
-  icon={ShieldCheck}
-  size={20}
-  strokeWidth={2}
-/>
+<ShieldCheck className="w-5 h-5 shrink-0" />
     Protected
   </div>
 ) : (
 <Button
   label={
     <span className="flex items-center justify-center gap-2">
-      <AnimatedIcon
-  icon={UserRoundX}
-  size={20}
-  strokeWidth={2}
-/>
+<UserRoundX className="w-5 h-5 shrink-0" />
       {revokingId === staff._id
         ? "Revoking..."
         : "Revoke Access"}
