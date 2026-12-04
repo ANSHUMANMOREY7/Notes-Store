@@ -3,7 +3,15 @@ import "./Navbar.css";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { LibraryBig } from "lucide-react";
+import {
+  LibraryBig,
+  BookOpen,
+  Info,
+  Mail,
+  ShieldCheck,
+  LogOut,
+  ChevronRight
+} from "lucide-react";
 import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const Navbar = () => {
@@ -114,7 +122,13 @@ useEffect(() => {
           onMouseEnter={(e) => moveIndicator(e.currentTarget)}
           onFocus={(e) => moveIndicator(e.currentTarget)}
         >
-          Notes
+          <AnimatedIcon
+  icon={BookOpen}
+  size={20}
+  strokeWidth={1.5}
+  className="nav-link-icon"
+/>
+Notes
         </NavLink>
 
         <NavLink
@@ -124,7 +138,13 @@ useEffect(() => {
           onMouseEnter={(e) => moveIndicator(e.currentTarget)}
           onFocus={(e) => moveIndicator(e.currentTarget)}
         >
-          About Us
+        <AnimatedIcon
+  icon={Info}
+  size={20}
+  strokeWidth={1.5}
+  className="nav-link-icon"
+/>
+About Us
         </NavLink>
 
         <NavLink
@@ -134,31 +154,57 @@ useEffect(() => {
           onMouseEnter={(e) => moveIndicator(e.currentTarget)}
           onFocus={(e) => moveIndicator(e.currentTarget)}
         >
-          Contact Us
+          <AnimatedIcon
+  icon={Mail}
+  size={20}
+  strokeWidth={1.5}
+  className="nav-link-icon"
+/>
+Contact Us
         </NavLink>
 
 
-        {isAdmin ? (
-          <button
-            type="button"
-            className="bb logout-btn"
-            onClick={handleLogout}
-            onMouseEnter={() => moveIndicator(null)}
-            onFocus={() => moveIndicator(null)}
-          >
-            Logout
-          </button>
-        ) : (
-          <NavLink
-            to="/admin-login"
-            className="bb"
-            onClick={closeMenu}
-            onMouseEnter={(e) => moveIndicator(e.currentTarget)}
-            onFocus={(e) => moveIndicator(e.currentTarget)}
-          >
-            Admin Login
-          </NavLink>
-        )}
+{/* Faculty Portal Divider */}
+<div className="nav-divider" aria-hidden="true" />
+
+{/* Faculty Portal */}
+<NavLink
+  to={isAdmin ? "/admin" : "/admin-login"}
+  className={({ isActive }) =>
+    `bb${isActive || location.pathname.toLowerCase() === "/staff-register" ? " active" : ""}`
+  }
+  onClick={closeMenu}
+  onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+  onFocus={(e) => moveIndicator(e.currentTarget)}
+>
+  <AnimatedIcon
+  icon={ShieldCheck}
+  size={20}
+  strokeWidth={1.5}
+  className="nav-link-icon"
+/>
+  Faculty Portal
+  <ChevronRight className="nav-link-arrow" size={18} />
+</NavLink>
+
+{/* Logout */}
+{isAdmin && (
+  <button
+    type="button"
+    className="bb logout-btn"
+    onClick={handleLogout}
+    onMouseEnter={() => moveIndicator(null)}
+    onFocus={() => moveIndicator(null)}
+  >
+    <AnimatedIcon
+  icon={LogOut}
+  size={18}
+  strokeWidth={1.5}
+  className="nav-link-icon"
+/>
+    Logout
+  </button>
+)}
       </div>
     </div>
   );
