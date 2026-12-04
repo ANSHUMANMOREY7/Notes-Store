@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
@@ -63,6 +63,8 @@ const Students = () => {
   const [visibleCount, setVisibleCount] = useState(3);
   const [selectedSemester, setSelectedSemester] = useState("all");
   const [selectedSubject, setSelectedSubject] = useState("all");
+  const hasManualFilterSelection = useRef(false);
+  const hasInitializedSemester = useRef(false);
 
    const unitOrder = "asc"; // "asc" = 1 to 5
 
@@ -85,6 +87,28 @@ useEffect(() => {
       }
 
       setNotes(res.data);
+
+      if (!hasInitializedSemester.current) {
+        hasInitializedSemester.current = true;
+
+        if (!hasManualFilterSelection.current) {
+          const availableSemesters = [
+            ...new Set(
+              res.data
+                .map((note) => String(note.semester))
+                .filter((semester) => ["1", "2", "3", "4"].includes(semester))
+            ),
+          ];
+          const initialSemester = availableSemesters.length
+            ? availableSemesters[
+                Math.floor(Math.random() * availableSemesters.length)
+              ]
+            : "1";
+
+          setSelectedSemester(initialSemester);
+          setSelectedSubject("all");
+        }
+      }
 
     } catch (err) {
       console.error("Notes fetch error:", err);
@@ -157,12 +181,14 @@ return (
       selectedSubject={selectedSubject}
       availableSubjects={availableSubjects}
       onSemesterChange={(semester) => {
+        hasManualFilterSelection.current = true;
         setSelectedSemester(selectedSemester === semester ? "all" : semester);
         setSelectedSubject("all");
         setVisibleCount(3);
         window.dispatchEvent(new Event("stars-shuffle"));
       }}
       onSubjectChange={(subject) => {
+        hasManualFilterSelection.current = true;
         setSelectedSubject(subject);
         setVisibleCount(3);
       }}
