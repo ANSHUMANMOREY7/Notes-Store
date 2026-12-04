@@ -5,7 +5,7 @@ import "./Button.css";
 const Button = ({
   label,
   onClick,
-  to = "/Path",
+  to = "/Student",
   param,
   className = "",
   style = {},
