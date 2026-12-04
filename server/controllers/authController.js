@@ -167,7 +167,6 @@ if (!emailResponse.ok) {
   }
 };
 
-
 const verifyStaffOtp = async (req, res) => {
   try {
     const { email, otp } = req.body;
@@ -226,7 +225,6 @@ const verifyStaffOtp = async (req, res) => {
       Buffer.from(pendingStaff.otpHash, "hex")
     );
 
-    
 if (!isValidOtp) {
   const result = await PendingStaff.updateOne(
     {
@@ -251,20 +249,6 @@ if (!isValidOtp) {
   });
 }
 
-
-const claimedRegistration = await PendingStaff.findOne({
-  _id: pendingStaff._id,
-  otpHash: submittedOtpHash,
-  attempts: { $lt: 5 },
-  expiresAt: { $gt: new Date() },
-});
-
-if (!claimedRegistration) {
-  return res.status(400).json({
-    message: "OTP expired, already used, or too many attempts",
-  });
-}
- 
     // Complete staff registration using MongoDB transaction
     await mongoose.connection.transaction(async (session) => {
 
@@ -320,7 +304,6 @@ if (!pending.approvalId) {
       message: "Email Registered. Staff account created successfully",
     });
 
-  
   } catch (error) {
     if (error.message === "INVALID_REGISTRATION") {
       return res.status(400).json({
@@ -444,8 +427,7 @@ await LoginOtp.create({
       }
     }
 
-    // Send OTP to registered staff email
-   
+
 // Send Login OTP using Brevo HTTPS API
 const emailResponse = await fetch(
   "https://api.brevo.com/v3/smtp/email",
@@ -493,7 +475,6 @@ return res.status(200).json({
     });
   }
 };
-
 
 const verifyLoginOtp = async (req, res) => {
   try {
@@ -637,7 +618,6 @@ const allowed = usedOtp.approvalId
     });
   }
 };
-
 
 module.exports = {
   registerStaff,
