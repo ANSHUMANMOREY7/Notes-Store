@@ -1,7 +1,6 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
 import StarsBackground from './components/StarBackground'
 import Home from './pages/Home/Home'
-import Path from './pages/Portals/Path'
 import Students from "./pages/Portals/Students"
 import AdminLogin from "./pages/Portals/AdminLogin"
 import Admin from "./pages/Portals/Admin"
@@ -29,7 +28,6 @@ function App() {
     <Routes>
       <Route path='/Contact' element={<ContactUs />} />
       <Route path="/" element={<Home />} />
-     <Route path='/Path' element={<Path/>} />
      <Route path="/Student" element={<Students/>} />
      <Route path="/Admin-login" element={<AdminLogin/>} />
      <Route path="/Staff-register" element={<StaffRegister/>} />
