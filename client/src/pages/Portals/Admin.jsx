@@ -31,6 +31,63 @@ const Admin = () => {
   const [uploading, setUploading] = useState(false);
 
   const navigate = useNavigate();
+
+  const dashboardCards = [
+    {
+      title: "Upload Notes",
+      description:
+        "Upload your PDF study materials and notes to the repository with few clicks.",
+      icon: CloudUpload,
+      iconContainerClass:
+        "card-icon w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center",
+      iconClass: "text-purple-400",
+      cardClass: "",
+      buttonLabel: "Start Upload",
+      buttonVariant: "solid-purple",
+      onClick: () => setShowModal(true),
+    },
+    {
+      title: "Manage Notes",
+      description:
+        "Manage your existing library. You can permanently delete outdated files.",
+      icon: FolderCog,
+      iconContainerClass:
+        "card-icon w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center",
+      iconClass: "text-blue-400",
+      cardClass: "hover-blue",
+      buttonLabel: "View Library",
+      buttonVariant: "solid-blue",
+      onClick: () => navigate("/Admin/manage-notes"),
+    },
+    {
+      title: "View Stats",
+      description:
+        "Track total storage and total number of active materials in your database.",
+      icon: ChartNoAxesCombined,
+      iconContainerClass:
+        "card-icon w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center",
+      iconClass: "text-green-400",
+      cardClass: "hover-green",
+      buttonLabel: "View Analytics",
+      buttonVariant: "solid-green",
+      onClick: () => navigate("/admin/stats"),
+    },
+    {
+      title: "Manage Faculty",
+      description:
+        "Authorize faculty emails and manage their access permissions.",
+      icon: ShieldCheck,
+      iconContainerClass:
+        "card-icon w-16 h-16 bg-amber-600/20 rounded-full flex items-center justify-center",
+      iconClass: "text-amber-400",
+      cardClass: "hover-amber",
+      buttonLabel: "Manage Access",
+      buttonVariant: "solid-amber",
+      onClick: () => navigate("/admin/super-admin"),
+      superAdminOnly: true,
+    },
+  ].filter((card) => !card.superAdminOnly || isSuperAdmin);
+
 useEffect(() => {
   const checkSuperAdmin = async () => {
     try {
@@ -147,126 +204,30 @@ useEffect(() => {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
       gap-5 md:gap-8 w-full max-w-7xl justify-items-center">
 
-      {/* Upload Notes Card */}
-      <PageCard>
+      {dashboardCards.map((card) => (
+        <PageCard key={card.title} className={card.cardClass}>
+          <div className={card.iconContainerClass}>
+            <AnimatedIcon
+              icon={card.icon}
+              size={36}
+              strokeWidth={1.5}
+              className={card.iconClass}
+            />
+          </div>
 
-<div className="card-icon w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center">
-<AnimatedIcon
-  icon={CloudUpload}
-  size={36}
-  strokeWidth={1.5}
-  className="text-purple-400"
-/>
-</div>
-
-        <h2 className="text-2xl font-bold">
-          Upload Notes
-        </h2>
-
-        <p className="text-gray-300 text-sm md:text-base">
-          Upload your PDF study materials and notes to the repository
-          with few clicks.
-        </p>
-
-        <Button
-          label="Start Upload"
-          variant="solid-purple"
-          className="px-8 w-full mt-auto"
-          onClick={() => setShowModal(true)}
-        />
-
-      </PageCard>
-
-      {/* Manage Notes Card */}
-      <PageCard className="hover-blue">
-
-<div className="card-icon w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center">
-  <AnimatedIcon
-    icon={FolderCog}
-    size={36}
-    strokeWidth={1.5}
-    className="text-blue-400"
-  />
-</div>
-
-        <h2 className="text-2xl font-bold">
-          Manage Notes
-        </h2>
-
-        <p className="text-gray-300 text-sm md:text-base">
-          Manage your existing library. You can permanently
-          delete outdated files.
-        </p>
-
-        <Button
-          label="View Library"
-          variant="solid-blue"
-          className="px-8 w-full mt-auto"
-          onClick={() => navigate("/Admin/manage-notes")}
-        />
-
-      </PageCard>
-
-      {/* View Stats Card */}
-      <PageCard className="hover-green">
-
-<div className="card-icon w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center">
-  <AnimatedIcon
-    icon={ChartNoAxesCombined}
-    size={36}
-    strokeWidth={1.5}
-    className="text-green-400"
-  />
-</div>
-
-        <h2 className="text-2xl font-bold">
-          View Stats
-        </h2>
-
-        <p className="text-gray-300 text-sm md:text-base">
-          Track total storage and total number of active
-          materials in your database.
-        </p>
-
-        <Button
-          label="View Analytics"
-          variant="solid-green"
-          className="px-8 w-full mt-auto"
-          onClick={() => navigate("/admin/stats")}
-        />
-
-      </PageCard>
-
-      {/* Super Admin Card */}
-      {isSuperAdmin && (
-        <PageCard className="hover-amber">
-
-<div className="card-icon w-16 h-16 bg-amber-600/20 rounded-full flex items-center justify-center">
-  <AnimatedIcon
-    icon={ShieldCheck}
-    size={36}
-    strokeWidth={1.5}
-    className="text-amber-400"
-  />
-</div>
-          <h2 className="text-2xl font-bold">
-            Manage Faculty
-          </h2>
-
+          <h2 className="text-2xl font-bold">{card.title}</h2>
           <p className="text-gray-300 text-sm md:text-base">
-            Authorize faculty emails and manage their
-            access permissions.
+            {card.description}
           </p>
 
           <Button
-            label="Manage Access"
-            variant="solid-amber"
+            label={card.buttonLabel}
+            variant={card.buttonVariant}
             className="px-8 w-full mt-auto"
-            onClick={() => navigate("/admin/super-admin")}
+            onClick={card.onClick}
           />
-
         </PageCard>
-      )}
+      ))}
 
     </div>
     </PageLayout>
