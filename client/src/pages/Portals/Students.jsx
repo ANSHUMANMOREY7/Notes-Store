@@ -9,6 +9,7 @@ import Button from "../../components/Buttons/Button";
 import NoteCard from "../../components/Cards/NoteCard";
 import NoteCardEmpty from "../../components/Cards/NoteCardEmpty";
 import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
+import NoteFilters from "../../components/Filters/NoteFilters";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -151,43 +152,21 @@ return (
     description="Find verified materials by Semester and Subject"
   />
 
-    <div className="w-full max-w-4xl mb-8 md:mb-10 flex flex-col md:flex-row gap-3">
-  {/* Semester buttons */}
-  <div className="grid grid-cols-4 gap-3 md:flex-1">
-  {["1", "2", "3", "4"].map((sem) => (
-  <Button
-    key={sem}
-    label={`Sem ${sem}`}
-    variant="filter"
-    className={selectedSemester === sem ? "is-active" : ""}
-    onClick={() => {
-      setSelectedSemester(selectedSemester === sem ? "all" : sem);
-      setSelectedSubject("all");
-      setVisibleCount(3);
-      window.dispatchEvent(new Event("stars-shuffle"));
-    }}
-  />
-))}
-  </div>
-
-  {/* Subject dropdown */}
-  <select
-    value={selectedSubject}
-    onChange={(e) => {
-      setSelectedSubject(e.target.value);
-      setVisibleCount(3);
-    }}
-    className="md:w-72 px-4 py-3 rounded-xl text-sm font-semibold bg-black/60 border border-purple-500/30 text-white outline-none focus:border-purple-400 transition backdrop-blur-md cursor-pointer"
-  >
-    <option value="all" className="bg-black text-white">All Subjects</option>
-    {availableSubjects.map((subject) => (
-      <option key={subject} value={subject} className="bg-black text-white">
-        {subject}
-      </option>
-    ))}
-  </select>
-  
-</div>
+    <NoteFilters
+      selectedSemester={selectedSemester}
+      selectedSubject={selectedSubject}
+      availableSubjects={availableSubjects}
+      onSemesterChange={(semester) => {
+        setSelectedSemester(selectedSemester === semester ? "all" : semester);
+        setSelectedSubject("all");
+        setVisibleCount(3);
+        window.dispatchEvent(new Event("stars-shuffle"));
+      }}
+      onSubjectChange={(subject) => {
+        setSelectedSubject(subject);
+        setVisibleCount(3);
+      }}
+    />
 
 
         {/* Grid Container */}

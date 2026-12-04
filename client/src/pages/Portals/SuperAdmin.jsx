@@ -9,6 +9,7 @@ import AnimatedIcon from "../../components/Icons/AnimatedIcon";
 import MobileLoader from "../../components/Loader/MobileLoader";
 import Button from "../../components/Buttons/Button";
 import PanelCard from "../../components/Cards/PanelCard";
+import ConfirmActionToast from "../../components/Toasts/ConfirmActionToast";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -120,63 +121,34 @@ const handleAuthorize = async (e) => {
   if (!token) return <Navigate to="/admin-login" replace />;
 
   const confirmRevoke = (id) => {
-  toast.custom(
-    (t) => (
-      <div className="bg-[#1a1717] text-white border border-white/10 rounded-2xl p-5 shadow-2xl w-[360px] max-w-[90vw]">
-
-        <div className="flex items-start gap-3 mb-5">
-
-          <div className="bg-red-500/10 p-3 rounded-full">
+    toast.custom(
+      (t) => (
+        <ConfirmActionToast
+          icon={
             <AnimatedIcon
-  icon={ShieldAlert}
-  size={24}
-  strokeWidth={2}
-  className="text-red-400"
-/>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-base mb-1">
-              Revoke Faculty Access?
-            </h3>
-
-            <p className="text-gray-400 text-sm leading-relaxed">
-              This faculty member will no longer be able
-              to access the Admin Portal.
-            </p>
-          </div>
-
-        </div>
-
-<div className="flex gap-3">
-
-  <Button
-    label="Cancel"
-    variant="secondary-outline"
-    className="flex-1"
-    onClick={() => toast.remove(t.id)}
-  />
-
-  <Button
-    label="Revoke Access"
-    variant="solid-red"
-    className="flex-1"
-    onClick={() => {
-      toast.remove(t.id);
-      handleRevoke(id);
-    }}
-  />
-
-</div>
-      </div>
-    ),
-    {
-      id: "revoke-confirmation",
-      duration: Infinity,
-      position: "top-center",
-    }
-  );
-};
+              icon={ShieldAlert}
+              size={24}
+              strokeWidth={2}
+              className="text-red-400"
+            />
+          }
+          title="Revoke Faculty Access?"
+          description="This faculty member will no longer be able to access the Admin Portal."
+          actionLabel="Revoke Access"
+          onCancel={() => toast.remove(t.id)}
+          onConfirm={() => {
+            toast.remove(t.id);
+            handleRevoke(id);
+          }}
+        />
+      ),
+      {
+        id: "revoke-confirmation",
+        duration: Infinity,
+        position: "top-center",
+      }
+    );
+  };
   // Revoke faculty access
 const handleRevoke = async (id) => {
   if (revokingId) return;

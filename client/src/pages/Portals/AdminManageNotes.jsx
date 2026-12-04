@@ -10,6 +10,8 @@ import Button from "../../components/Buttons/Button";
 import NoteCard from "../../components/Cards/NoteCard";
 import NoteCardEmpty from "../../components/Cards/NoteCardEmpty";
 import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
+import ConfirmActionToast from "../../components/Toasts/ConfirmActionToast";
+import NoteFilters from "../../components/Filters/NoteFilters";
 
 const AdminManageNotes = () => {
   
@@ -64,59 +66,28 @@ const AdminManageNotes = () => {
     fetchNotes();
   }, []);
 
- const handleDelete = (id) => {
-  toast.custom(
-    (t) => (
-      <div className="bg-[#1a1717] text-white border border-white/10 rounded-2xl p-5 shadow-2xl w-[360px] max-w-[90vw]">
-
-        <div className="flex items-start gap-3 mb-5">
-
-          <div className="bg-red-500/10 p-3 rounded-full">
-            <Trash2 className="w-6 h-6 text-red-400" />
-          </div>
-
-          <div>
-            <h3 className="font-bold text-base mb-1">
-              Delete PDF Permanently?
-            </h3>
-
-            <p className="text-gray-400 text-sm leading-relaxed">
-              This PDF will be permanently deleted.
-              This action cannot be undone.
-            </p>
-          </div>
-
-        </div>
-
-<div className="flex gap-3">
-
-  <Button
-    label="Cancel"
-    variant="secondary-outline"
-    className="flex-1"
-    onClick={() => toast.remove(t.id)}
-  />
-
-  <Button
-    label="Delete PDF"
-    variant="solid-red"
-    className="flex-1"
-    onClick={async () => {
-      toast.remove(t.id);
-      await executeDeletion(id);
-    }}
-  />
-
-</div>
-      </div>
-    ),
-    {
-      id: "delete-confirmation",
-      duration: Infinity,
-      position: "top-center",
-    }
-  );
-};
+  const handleDelete = (id) => {
+    toast.custom(
+      (t) => (
+        <ConfirmActionToast
+          icon={<Trash2 className="w-6 h-6 text-red-400" />}
+          title="Delete PDF Permanently?"
+          description="This PDF will be permanently deleted. This action cannot be undone."
+          actionLabel="Delete PDF"
+          onCancel={() => toast.remove(t.id)}
+          onConfirm={async () => {
+            toast.remove(t.id);
+            await executeDeletion(id);
+          }}
+        />
+      ),
+      {
+        id: "delete-confirmation",
+        duration: Infinity,
+        position: "top-center",
+      }
+    );
+  };
 
   // Separated Deletion Logic
   const executeDeletion = async (id) => {
@@ -207,41 +178,20 @@ return (
     description="Review all uploaded notes, open them for inspection, or remove outdated content."
   />
 
-        <div className="w-full max-w-4xl mb-8 md:mb-10 flex flex-col md:flex-row gap-3">
-          {/* Semester buttons */}
-          <div className="grid grid-cols-4 gap-3 md:flex-1">
-           {["1", "2", "3", "4"].map((sem) => (
-  <Button
-    key={sem}
-    label={`Sem ${sem}`}
-    variant="filter"
-    className={selectedSemester === sem ? "is-active" : ""}
-    onClick={() => {
-      setSelectedSemester(selectedSemester === sem ? "all" : sem);
-      setSelectedSubject("all");
-      window.dispatchEvent(new Event("stars-shuffle"));
-    }}
-  />
-))}
-          </div>
-
-          {/* Subject dropdown */}
-          <select
-            value={selectedSubject}
-            onChange={(e) => {
-              setSelectedSubject(e.target.value);
-              setVisibleCount(3);
-            }}
-            className="md:w-72 px-4 py-3 rounded-xl text-sm font-semibold bg-black/60 border border-purple-500/30 text-white outline-none focus:border-purple-400 transition backdrop-blur-md cursor-pointer"
-          >
-            <option value="all" className="bg-black text-white">All Subjects</option>
-            {availableSubjects.map((subject) => (
-              <option key={subject} value={subject} className="bg-black text-white">
-                {subject}
-              </option>
-            ))}
-          </select>
-        </div>
+        <NoteFilters
+          selectedSemester={selectedSemester}
+          selectedSubject={selectedSubject}
+          availableSubjects={availableSubjects}
+          onSemesterChange={(semester) => {
+            setSelectedSemester(selectedSemester === semester ? "all" : semester);
+            setSelectedSubject("all");
+            window.dispatchEvent(new Event("stars-shuffle"));
+          }}
+          onSubjectChange={(subject) => {
+            setSelectedSubject(subject);
+            setVisibleCount(3);
+          }}
+        />
 
 
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 w-full max-w-7xl justify-items-center pb-24 min-h-[400px] content-start">
