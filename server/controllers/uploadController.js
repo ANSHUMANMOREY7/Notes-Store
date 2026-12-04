@@ -152,7 +152,6 @@ const deleteNote = async (req, res) => {
   }
 };
 
-// Get Statistics
 // Get Repository Statistics
 const getStats = async (req, res) => {
   try {

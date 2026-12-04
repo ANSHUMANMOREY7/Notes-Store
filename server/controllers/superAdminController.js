@@ -36,7 +36,6 @@ if (!email) {
 }
 
 // Validate email format
-// Check email format
 const parts = email.split("@");
 
 if (
