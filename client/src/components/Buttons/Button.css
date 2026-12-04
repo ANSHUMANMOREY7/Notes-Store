@@ -38,12 +38,6 @@
     transform: translateY(-1px);
 }
 
-.button.admin-hover:hover {
-    background-color: rgba(79, 70, 229, 0.9);
-    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
-}
-
-
 /* ==============================
    Shared Button Base
 ================================ */

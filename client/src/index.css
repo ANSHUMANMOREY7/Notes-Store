@@ -32,11 +32,6 @@ html {
     font-display: swap;
 }
 
-.admin-card-grid,
-.study-resource-grid {
-    grid-auto-rows: minmax(21.25rem, 1fr);
-}
-
 .home-mission-content {
     display: contents;
 }
@@ -82,21 +77,6 @@ html {
     text-align: left;
 }
 
-    .home-mission-description {
-        max-width: 68ch;
-        margin: 0;
-        padding: 0;
-        color: #e5e7eb;
-        font-size: clamp(1rem, 1.35vw, 1.125rem);
-        line-height: 1.8;
-        text-align: justify;
-    }
-
-    .admin-card-grid > div {
-        min-height: 21.25rem;
-        padding: 1.5rem;
-    }
-
     .home-mission-content,
     .home-mission > .main-btn {
         position: relative;
@@ -121,11 +101,6 @@ html {
 }
 
 @media (max-width: 767px) {
-    .admin-card-grid {
-        padding-right: 1.5rem;
-        padding-left: 1.5rem;
-    }
-
     .home-screen {
         width: 100%;
     }
@@ -170,43 +145,9 @@ letter-spacing: -0.02em;
     padding: 7rem 2rem 3rem;
 }
 
-    .portal-option {
-        width: min(100%, 24rem);
-        padding: 1.5rem;
-    }
-
-
-
-.contact-card-grid {
-    padding-inline: 0;
-}
-
-    .contact-card {
-        padding: 1rem;
-        border-radius: 1rem;
-    }
-
-    .contact-message {
-        height: 6.5rem;
-    }
-
-    .admin-content {
-        padding: 6rem 1rem 2rem;
-    }
-
-.admin-login-card {
-    width: 100%;
-    max-width: 24rem;
-    padding: 1.5rem;
-}
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-    .admin-card-grid {
-        padding-right: 0.5rem;
-        padding-left: 0.5rem;
-    }
-
     .portal-options {
         min-height: 100svh;
         height: auto;
@@ -214,29 +155,6 @@ letter-spacing: -0.02em;
         padding: 7rem 2rem 3rem;
     }
 
-    .portal-option {
-        width: min(42vw, 24rem);
-        padding: 2rem;
-    }
-
-
-    .contact-card-grid {
-        padding-right: 0.5rem;
-        padding-left: 0.5rem;
-    }
-
-    .contact-card {
-        padding: 1rem;
-        border-radius: 1rem;
-    }
-
-    .contact-message {
-        height: 6.5rem;
-    }
-
-    .admin-content {
-        padding: 7rem 2rem 3rem;
-    }
 }
 @keyframes uploadSlide {
   0% {
