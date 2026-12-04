@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
+const getSuperAdminEmail = require("../config/superAdmin");
 const {
   registerStaff,
   verifyStaffOtp,
@@ -28,17 +29,16 @@ router.post("/verify-login-otp", verifyOtpLimiter, verifyLoginOtp);
 
 // Validate current staff session
 router.get("/session", authMiddleware, (req, res) => {
-  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL
-    ?.trim()
-    .toLowerCase();
+  const superAdminEmail = getSuperAdminEmail();
 
   res.status(200).json({
     message: "Session is valid",
     staff: req.staff,
     isSuperAdmin: Boolean(
       superAdminEmail &&
-      req.staff.email.toLowerCase() === superAdminEmail
+        req.staff.email.toLowerCase() === superAdminEmail
     ),
   });
 });
+
 module.exports = router;

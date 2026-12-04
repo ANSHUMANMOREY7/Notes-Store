@@ -3,19 +3,21 @@ const AllowedStaff = require("../models/AllowedStaff");
 const Staff = require("../models/Staff");
 const PendingStaff = require("../models/PendingStaff");
 const LoginOtp = require("../models/loginOtp");
+const getSuperAdminEmail = require("../config/superAdmin");
+
 // Get all authorized faculty
 exports.getFaculty = async (req, res) => {
   try {
     const faculty = await AllowedStaff.find()
-  .sort({ createdAt: -1 })
-  .lean();
+      .sort({ createdAt: -1 })
+      .lean();
 
-const facultyList = faculty.map((staff) => ({
-  ...staff,
-  isSuperAdmin: staff.email === req.staff.email,
-}));
+    const facultyList = faculty.map((staff) => ({
+      ...staff,
+      isSuperAdmin: staff.email === req.staff.email,
+    }));
 
-res.status(200).json(facultyList);
+    res.status(200).json(facultyList);
   } catch (error) {
     res.status(500).json({
       message: "Failed to fetch faculty",
@@ -29,28 +31,27 @@ exports.authorizeFaculty = async (req, res) => {
     const email = req.body.email?.trim().toLowerCase();
 
     // Check if email is provided
-if (!email) {
-  return res.status(400).json({
-    message: "Email is required",
-  });
-}
+    if (!email) {
+      return res.status(400).json({
+        message: "Email is required",
+      });
+    }
 
-// Validate email format
-const parts = email.split("@");
+    // Validate email format
+    const parts = email.split("@");
 
-if (
-  parts.length !== 2 ||
-  parts[0] === "" ||
-  !parts[1].includes(".") ||
-  parts[1].startsWith(".") ||
-  parts[1].endsWith(".") ||
-  email.includes(" ")
-) {
-  return res.status(400).json({
-    message: "Invalid email format",
-  });
-}
-
+    if (
+      parts.length !== 2 ||
+      parts[0] === "" ||
+      !parts[1].includes(".") ||
+      parts[1].startsWith(".") ||
+      parts[1].endsWith(".") ||
+      email.includes(" ")
+    ) {
+      return res.status(400).json({
+        message: "Invalid email format",
+      });
+    }
 
     const existing = await AllowedStaff.findOne({ email });
 
@@ -61,22 +62,21 @@ if (
     }
 
     // Check if faculty has already registered
-const existingStaff = await Staff.findOne({
-  email,
-  isVerified: true,
-});
+    const existingStaff = await Staff.findOne({
+      email,
+      isVerified: true,
+    });
 
-// Authorize faculty email
-const faculty = await AllowedStaff.create({
-  email,
-  registered: existingStaff ? true : false,
-});
+    // Authorize faculty email
+    const faculty = await AllowedStaff.create({
+      email,
+      registered: existingStaff ? true : false,
+    });
 
     res.status(201).json({
       message: "Faculty authorized successfully",
       faculty,
     });
-
   } catch (error) {
     console.error("Authorize faculty error:", error);
     if (error.code === 11000) {
@@ -108,10 +108,7 @@ exports.revokeFaculty = async (req, res) => {
       }
 
       // Prevent Super Admin from revoking own access
-      if (
-        faculty.email ===
-        process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase()
-      ) {
+      if (faculty.email === getSuperAdminEmail()) {
         const error = new Error(
           "Cannot revoke Super Admin access"
         );

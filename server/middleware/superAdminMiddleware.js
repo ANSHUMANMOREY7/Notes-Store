@@ -1,7 +1,7 @@
+const getSuperAdminEmail = require("../config/superAdmin");
+
 const superAdminMiddleware = (req, res, next) => {
-  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL
-    ?.trim()
-    .toLowerCase();
+  const superAdminEmail = getSuperAdminEmail();
 
   if (
     !superAdminEmail ||
