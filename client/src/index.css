@@ -53,36 +53,29 @@ html {
         margin: 0 auto;
     }
 
-    .home-mission-title {
-        margin: 0 0 1.25rem;
-        padding: 1rem 0;
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        line-height: 1.1;
-        text-align: left;
-    }
+.home-mission-title {
+    margin: 0 0 1.25rem;
+    padding: 1rem 0;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    text-align: center;
+}
 
 .home-mission-lead {
     max-width: 48rem;
-    margin: 0 0 0.5rem;
+    margin: 0 auto 0.5rem;
     padding: 0;
     font-family: inherit;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
     color: #d1d5db;
-    text-align: left;
+    text-align: center;
 }
-
-    .home-mission-content,
-    .home-mission > .main-btn {
-        position: relative;
-        z-index: 1;
-    }
-
-    .home-mission > .main-btn {
-        margin-top: 2rem;
-    }
-
+.home-mission-content {
+    position: relative;
+    z-index: 1;
+}
 .home-hero-title {
     font-size: clamp(3rem, 13vw, 7rem) !important;
     line-height: 1.1 !important;
@@ -105,9 +98,10 @@ html {
     width: 100%;
     min-height: 100svh;
     height: auto;
-    padding: 9rem 1.5rem 12rem;
-    align-items: flex-start;
+    padding: 7rem 1.5rem 7rem;
+    align-items: center;
     justify-content: center;
+    text-align: center;
 }
 
 .home-mission-lead {
@@ -121,11 +115,11 @@ html {
 .home-mission-title {
     margin-bottom: 1rem;
     padding: 0;
-font-size: clamp(1.5rem, 7.5vw, 2rem);
-white-space: nowrap;
-letter-spacing: -0.02em;
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
+    white-space: nowrap;
+    letter-spacing: -0.02em;
     line-height: 1.2;
-    text-align: left;
+    text-align: center;
 }
     .portal-options {
         min-height: 100svh;
