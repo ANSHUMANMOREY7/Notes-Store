@@ -165,8 +165,6 @@ const getStats = async (req, res) => {
     let totalQuestionBanks = 0;
     let totalUnitNotes = 0;
 
-    const uniqueSubjects = new Set();
-
     const categoryBreakdown = Object.create(null);
 
     const semesterBreakdown = {
@@ -185,14 +183,13 @@ const getStats = async (req, res) => {
 
     const subjectNames = new Map();
     const subjectCoverage = {
-  1: Object.create(null),
-  2: Object.create(null),
-  3: Object.create(null),
-  4: Object.create(null),
-};
+      1: Object.create(null),
+      2: Object.create(null),
+      3: Object.create(null),
+      4: Object.create(null),
+    };
 
     notes.forEach((note) => {
-
       // Calculate storage
       totalSizeBytes += Number(note.fileSize) || 0;
 
@@ -216,8 +213,6 @@ const getStats = async (req, res) => {
 
       const subject = subjectNames.get(subjectKey);
 
-      uniqueSubjects.add(subjectKey);
-
       // Overall subject breakdown
       categoryBreakdown[subject] =
         (categoryBreakdown[subject] || 0) + 1;
@@ -225,32 +220,32 @@ const getStats = async (req, res) => {
       // Semester-wise breakdown
       const semester = Number(note.semester);
 
-if ([1, 2, 3, 4].includes(semester)) {
-  semesterBreakdown[semester]++;
+      if ([1, 2, 3, 4].includes(semester)) {
+        semesterBreakdown[semester]++;
 
-  semesterSubjects[semester][subject] =
-    (semesterSubjects[semester][subject] || 0) + 1;
+        semesterSubjects[semester][subject] =
+          (semesterSubjects[semester][subject] || 0) + 1;
 
-  // Initialize subject coverage
-  if (!subjectCoverage[semester][subject]) {
-    subjectCoverage[semester][subject] = {
-      1: false,
-      2: false,
-      3: false,
-      4: false,
-      5: false,
-      QB: false,
-    };
-  }
+        // Initialize subject coverage
+        if (!subjectCoverage[semester][subject]) {
+          subjectCoverage[semester][subject] = {
+            1: false,
+            2: false,
+            3: false,
+            4: false,
+            5: false,
+            QB: false,
+          };
+        }
 
-  // Normalize unit value
-  const unit = String(note.unit).trim().toUpperCase();
+        // Normalize unit value
+        const unit = String(note.unit).trim().toUpperCase();
 
-  // Mark available study material
-  if (["1", "2", "3", "4", "5", "QB"].includes(unit)) {
-    subjectCoverage[semester][subject][unit] = true;
-  }
-}
+        // Mark available study material
+        if (["1", "2", "3", "4", "5", "QB"].includes(unit)) {
+          subjectCoverage[semester][subject][unit] = true;
+        }
+      }
     });
 
     // Storage calculations
@@ -271,7 +266,7 @@ if ([1, 2, 3, 4].includes(semester)) {
     // Send statistics
     res.status(200).json({
       totalNotes,
-      totalSubjects: uniqueSubjects.size,
+      totalSubjects: subjectNames.size,
       totalQuestionBanks,
       totalUnitNotes,
       totalDownloads: 0,
@@ -281,10 +276,10 @@ if ([1, 2, 3, 4].includes(semester)) {
       storageRemaining,
       storagePercentage,
 
-categoryBreakdown,
-semesterBreakdown,
-semesterSubjects,
-subjectCoverage,
+      categoryBreakdown,
+      semesterBreakdown,
+      semesterSubjects,
+      subjectCoverage,
       lastUpdated: new Date().toISOString(),
     });
 
