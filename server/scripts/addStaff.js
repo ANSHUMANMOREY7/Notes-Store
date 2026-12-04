@@ -1,7 +1,8 @@
 require("dotenv").config();
 
 const mongoose = require("mongoose");
-const AllowedStaff = require('../models/AllowedStaff');
+const AllowedStaff = require("../models/AllowedStaff");
+
 async function addStaff() {
   try {
     if (!process.env.MONGO_URI) {
@@ -18,8 +19,8 @@ async function addStaff() {
 
     await mongoose.connect(process.env.MONGO_URI);
 
-const staff = await AllowedStaff.findOneAndUpdate(
-        { email },
+    const staff = await AllowedStaff.findOneAndUpdate(
+      { email },
       {
         $setOnInsert: {
           email,

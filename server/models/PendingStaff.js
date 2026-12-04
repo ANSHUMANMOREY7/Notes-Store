@@ -15,9 +15,9 @@ const pendingStaffSchema = new mongoose.Schema({
     trim: true,
   },
   approvalId: {
-  type: mongoose.Schema.Types.ObjectId,
-  ref: "AllowedStaff",
-  required: true,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "AllowedStaff",
+    required: true,
   },
   otpHash: {
     type: String,
@@ -34,10 +34,10 @@ const pendingStaffSchema = new mongoose.Schema({
     type: Number,
     default: 0,
   },
-  
+
   lastOtpSentAt: {
-  type: Date,
-  default: null,
+    type: Date,
+    default: null,
   },
 
   createdAt: {

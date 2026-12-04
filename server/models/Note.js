@@ -11,14 +11,14 @@ const NoteSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 
   cloudinaryPublicId: {
-  type: String,
-},
+    type: String,
+  },
 
-fileSize: {
-  type: Number,
-  default: 0,
-},
-pages: { type: Number },
+  fileSize: {
+    type: Number,
+    default: 0,
+  },
+  pages: { type: Number },
 });
 
 module.exports = mongoose.model("Note", NoteSchema);

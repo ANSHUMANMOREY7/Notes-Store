@@ -9,9 +9,9 @@ const loginOtpSchema = new mongoose.Schema({
     trim: true,
   },
   approvalId: {
-  type: mongoose.Schema.Types.ObjectId,
-  ref: "AllowedStaff",
-  required: true,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "AllowedStaff",
+    required: true,
   },
 
   otpHash: {

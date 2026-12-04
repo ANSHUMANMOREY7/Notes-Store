@@ -7,9 +7,7 @@ app.use(express.json());
 
 const uploadRoutes = require("./routes/uploadRoutes");
 const authRoutes = require("./routes/authRoutes");
-
 const superAdminRoutes = require("./routes/superAdminRoutes");
-
 
 // Trust Render's reverse proxy
 app.set("trust proxy", 1);
@@ -51,7 +49,7 @@ mongoose
     console.log("MongoDB Connected Successfully ✅");
 
     app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on port ${PORT}`);
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
