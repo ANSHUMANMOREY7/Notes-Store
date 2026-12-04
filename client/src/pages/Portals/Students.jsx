@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import PageLayout from "../../components/Layout/PageLayout";
 import PageHeader from "../../components/Layout/PageHeader";
@@ -12,6 +13,7 @@ import NoteCardSkeleton from "../../components/Cards/NoteCardSkeleton";
 import NoteFilters from "../../components/Filters/NoteFilters";
 
 const API_URL = import.meta.env.VITE_API_URL;
+const validSemesters = ["1", "2", "3", "4"];
 
 const sortNotes = (notes, order) => {
   return [...notes].sort((a, b) => {
@@ -29,6 +31,9 @@ const sortNotes = (notes, order) => {
 };
 
 const Students = () => {
+  const [searchParams] = useSearchParams();
+  const initialRequestedSemester = useRef(searchParams.get("semester"));
+
   const handleDownload = async (fileUrl, fileName) => {
     try {
       const response = await fetch(fileUrl);
@@ -61,7 +66,10 @@ const Students = () => {
 
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(3);
-  const [selectedSemester, setSelectedSemester] = useState("all");
+  const [selectedSemester, setSelectedSemester] = useState(() => {
+    const semester = searchParams.get("semester");
+    return validSemesters.includes(semester) ? semester : "all";
+  });
   const [selectedSubject, setSelectedSubject] = useState("all");
   const hasManualFilterSelection = useRef(false);
   const hasInitializedSemester = useRef(false);
@@ -91,12 +99,15 @@ useEffect(() => {
       if (!hasInitializedSemester.current) {
         hasInitializedSemester.current = true;
 
-        if (!hasManualFilterSelection.current) {
+        if (
+          !hasManualFilterSelection.current &&
+          !validSemesters.includes(initialRequestedSemester.current)
+        ) {
           const availableSemesters = [
             ...new Set(
               res.data
                 .map((note) => String(note.semester))
-                .filter((semester) => ["1", "2", "3", "4"].includes(semester))
+                .filter((semester) => validSemesters.includes(semester))
             ),
           ];
           const initialSemester = availableSemesters.length
