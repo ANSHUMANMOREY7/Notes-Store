@@ -200,11 +200,9 @@ const handleVerifyOtp = async () => {
           : "Verify & Register"
   }
   onClick={
-    loading
-      ? () => {}
-      : !otpSent || isExpired
-        ? handleSendOtp
-        : handleVerifyOtp
+    !otpSent || isExpired
+      ? handleSendOtp
+      : handleVerifyOtp
   }
   disabled={loading}
   className="full-width auth-cta"

@@ -64,7 +64,7 @@ const ContactUs = () => {
           <div className="order-2 lg:order-1 lg:col-span-2 flex flex-col gap-5">
 
             {/* Faculty Registration & Access */}
-            <PanelCard className="p-6 lg:p-6 flex-1">
+            <PanelCard className="p-6 flex-1">
 
              <div className="flex justify-center md:justify-start mb-3">
   <AnimatedIcon
@@ -92,7 +92,7 @@ const ContactUs = () => {
             </PanelCard>
 
             {/* Academic Support */}
-            <PanelCard className="p-6 lg:p-6 flex-1">
+            <PanelCard className="p-6 flex-1">
 
 <div className="flex justify-center md:justify-start mb-3">
   <AnimatedIcon

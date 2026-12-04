@@ -97,7 +97,6 @@ useEffect(() => {
     setUploading(true);
     const formData = new FormData();
 
-    formData.append("title", subject);
     formData.append("subject", subject);
     formData.append("semester", semester);
     formData.append("unit", unit);

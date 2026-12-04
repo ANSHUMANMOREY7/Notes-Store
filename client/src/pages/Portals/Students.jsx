@@ -115,18 +115,16 @@ if (isMobile) {
 
 
   // Subjects that exist in the selected semester (taken from the database notes)
-const safeNotes = Array.isArray(notes) ? notes : [];
-
 const availableSubjects = [
   ...new Set(
-    safeNotes
+    notes
   .filter(note => selectedSemester === "all" || String(note.semester) === selectedSemester)
       .map(note => note.subject?.trim())
       .filter(Boolean)
   ),
 ].sort();
 
-const filteredNotes = safeNotes.filter(note =>
+const filteredNotes = notes.filter(note =>
   (selectedSemester === "all" || String(note.semester) === selectedSemester) &&
   (selectedSubject === "all" || note.subject?.trim() === selectedSubject)
 );
@@ -188,7 +186,6 @@ return (
       </option>
     ))}
   </select>
-    {/* Unit order dropdown */}
   
 </div>
 
@@ -214,9 +211,6 @@ return (
     ))}
   </>
 )}
-
-          {/* Centered No-Results Card - Moved INSIDE the Grid Div */}
-          
 
 {!loading && filteredNotes.length === 0 && (
   <NoteCardEmpty

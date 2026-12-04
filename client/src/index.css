@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 html {
   scroll-behavior:smooth;
 }
@@ -135,15 +131,9 @@ letter-spacing: -0.02em;
         min-height: 100svh;
         height: auto;
         flex-direction: column;
-        gap: 1.5rem;
-        padding: 6.5rem 1rem 2rem;
+        gap: 2rem;
+        padding: 7rem 2rem 3rem;
     }
-    .portal-options {
-    min-height: 100svh;
-    height: auto;
-    gap: 2rem;
-    padding: 7rem 2rem 3rem;
-}
 
 }
 

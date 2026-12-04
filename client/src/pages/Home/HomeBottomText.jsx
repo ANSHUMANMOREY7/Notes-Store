@@ -25,10 +25,6 @@ const HomeBottomText = () => {
   }, []);
 
   return (
-<>
-
-
-
 <div
   ref={sectionRef}
  className="home-mission w-full min-h-screen md:h-screen bg-gradient-to-b from-black to-purple-900 text-white p-5 sm:p-8 md:p-10 flex flex-col justify-start md:justify-center items-start relative overflow-hidden"
@@ -110,7 +106,6 @@ const HomeBottomText = () => {
   />
 </div>
 </div>
-</>
 
   );
 };
