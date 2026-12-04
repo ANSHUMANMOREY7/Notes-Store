@@ -131,19 +131,18 @@
 /* ==============================
    Semester Filter Buttons
 ================================ */
-
 .shared-btn-filter {
     @apply py-3 text-sm font-semibold text-white;
-}
-
-.shared-btn-filter.is-active {
-    @apply bg-purple-600;
 }
 
 .shared-btn-filter:not(.is-active) {
     @apply bg-white/10 hover:bg-white/20;
 }
 
+.shared-btn-filter.is-active,
+.shared-btn-filter.home-semester-btn:hover {
+    @apply bg-purple-600;
+}
 
 /* ==============================
    Load More Button
