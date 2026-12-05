@@ -61,16 +61,25 @@ return (
         {/* Text Content */}
   <div className="space-y-8 md:space-y-12 lg:space-y-16">
           
-          {/* Section 1: Concept */}
-          <section className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-            <h2 className="text-sm font-bold text-purple-400 uppercase tracking-[0.3em] mb-4 lg:mb-6">The Concept</h2>
-            <p className="text-xl md:text-2xl lg:text-3xl font-normal leading-relaxed text-gray-200">
-              Notes Store was created to be a <span className="text-white font-bold">centralized repository</span>. 
-              One destination to eliminate the struggle of finding study materials.
-            </p>
-          </section>
+         {/* Our Purpose */}
+<section className="text-left space-y-4 md:space-y-6">
 
-          
+  <h2 className="text-xs md:text-sm font-semibold text-purple-400 uppercase tracking-widest">
+    Our Purpose
+  </h2>
+
+  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+    Learning shouldn't be complicated.
+  </h3>
+
+  <p className="text-base md:text-lg text-gray-400 leading-relaxed max-w-3xl">
+    Notes Store was created to solve a simple problem — scattered
+    study materials. We bring academic resources together in one
+    structured and accessible platform, so students can spend less
+    time searching and more time learning.
+  </p>
+
+</section>          
           <div className="flex justify-center items-center gap-4">
             <div className="h-[1px] w-12 bg-white/10"></div>
             <div className="w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_10px_#a855f7]"></div>
