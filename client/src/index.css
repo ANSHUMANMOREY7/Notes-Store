@@ -111,14 +111,32 @@ html {
 .home-mission .main-btn {
     margin-top: 5px;
 }
-
 .home-mission-title {
-    margin-bottom: 1rem;
+    margin: 10px 0 14px;
     padding: 0;
-    font-size: clamp(1.5rem, 7.5vw, 2rem);
-    white-space: nowrap;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-size: 36px;
+    font-weight: 800;
+    white-space: normal;
+    letter-spacing: -1.4px;
+    line-height: 1.13;
+    text-align: center;
+}
+
+.home-mobile-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.1px;
+    color: #c4a1ec;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.home-mobile-description {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #cfc3dc;
+    margin: 0 0 24px;
     text-align: center;
 }
     .portal-options {

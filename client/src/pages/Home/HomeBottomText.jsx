@@ -31,29 +31,39 @@ const HomeBottomText = () => {
   return (
     <div
       ref={sectionRef}
-      className="home-mission w-full min-h-screen bg-gradient-to-b from-black to-purple-900 text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden"
-    >
-      <div className="home-mission-content w-full">
+      className="home-mission w-full min-h-screen bg-gradient-to-b from-black to-purple-900 text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden">
+<div className="home-mission-content w-full">
 
-        {/* Main Heading */}
-        <h2 className="home-mission-title font-[font1] text-white text-4xl sm:text-5xl lg:text-7xl pt-2 pb-5 md:pt-0 md:pb-6 leading-tight text-center">
-          Your Notes, Simplified.
-        </h2>
-
-        {/* Subtitle */}
-        <div className="home-mission-lead font-[font1] text-xl sm:text-2xl md:text-3xl font-bold text-center">
-          <h2>Your MCA Study Materials, All in One Place.</h2>
-        </div>
-
-        {/* Description */}
-<div className="font-sans pt-2 pb-3 md:pt-4 md:pb-5 max-w-3xl mx-auto text-center">
-  <p className="text-sm md:text-base font-normal text-gray-300 leading-relaxed">
-    Access organized study materials for every semester,
-    with resources arranged by subject and unit.
+  {/* Mobile Eyebrow */}
+  <p className="home-mobile-eyebrow md:hidden">
+    YOUR MCA STUDY HUB
   </p>
-</div>
 
-      </div>
+  {/* Main Heading */}
+  <h2 className="home-mission-title font-[font1] text-white text-4xl sm:text-5xl lg:text-7xl pt-2 pb-5 md:pt-0 md:pb-6 leading-tight text-center">
+    Your Notes,<br className="md:hidden" />{" "}Simplified.
+  </h2>
+
+  {/* Desktop Subtitle */}
+  <div className="home-mission-lead hidden md:block font-[font1] text-xl sm:text-2xl md:text-3xl font-bold text-center">
+    <h2>Your MCA Study Materials, All in One Place.</h2>
+  </div>
+
+  {/* Desktop Description */}
+  <div className="hidden md:block font-sans pt-2 pb-3 md:pt-4 md:pb-5 max-w-3xl mx-auto text-center">
+    <p className="text-sm md:text-base font-normal text-gray-300 leading-relaxed">
+      Access organized study materials for every semester,
+      with resources arranged by subject and unit.
+    </p>
+  </div>
+
+  {/* Mobile Description */}
+  <p className="home-mobile-description md:hidden font-sans">
+    Find notes by semester,<br />
+    subject and unit.
+  </p>
+
+</div>
 
       {/* Features */}
       <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 mt-4 md:mt-6 text-sm md:text-base text-gray-200 font-sans font-medium">
