@@ -27,7 +27,37 @@ return (
   </p>
 
 </section>
+{/* Platform Statistics */}
+<section className="grid grid-cols-3 gap-4 py-8 md:py-10 mb-12 md:mb-16 border-y border-white/10">
 
+  <div className="flex flex-col gap-2">
+    <h3 className="text-3xl md:text-5xl font-bold text-purple-400">
+      4
+    </h3>
+    <p className="text-sm md:text-base text-gray-400">
+      Semesters
+    </p>
+  </div>
+
+  <div className="flex flex-col gap-2 border-x border-white/10">
+    <h3 className="text-3xl md:text-5xl font-bold text-purple-400">
+      1
+    </h3>
+    <p className="text-sm md:text-base text-gray-400">
+      Platform
+    </p>
+  </div>
+
+  <div className="flex flex-col gap-2">
+    <h3 className="text-3xl md:text-5xl font-bold text-purple-400">
+      MCA
+    </h3>
+    <p className="text-sm md:text-base text-gray-400">
+      Focused
+    </p>
+  </div>
+
+</section>
         {/* Text Content */}
   <div className="space-y-8 md:space-y-12 lg:space-y-16">
           
