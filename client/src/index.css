@@ -3,9 +3,10 @@
 html {
   scroll-behavior:smooth;
 }
-
 html, body {
     overflow-x: hidden;
+    background-color: #000000;
+    color-scheme: dark;
 }
 html {
   scrollbar-width: thin;
