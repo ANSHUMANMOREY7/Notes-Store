@@ -26,11 +26,7 @@ const [revokingId, setRevokingId] = useState(null);
 useEffect(() => {
   const fetchFaculty = async () => {
     if (!token) return;
-
-    const startTime = Date.now();
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const minimumLoadingTime = isMobile ? 1500 : 0;
-
+const isMobile = window.matchMedia("(max-width: 767px)").matches;
     try {
       const res = await axios.get(
         `${API_URL}/api/super-admin/faculty`,
@@ -58,25 +54,13 @@ useEffect(() => {
         setFetchError(true);
         toast.error("Failed to fetch faculty");
       }
+} finally {
+  setLoading(false);
 
-    } finally {
-      const elapsedTime = Date.now() - startTime;
-
-      const remainingTime = Math.max(
-        0,
-        minimumLoadingTime - elapsedTime
-      );
-
-      await new Promise(resolve =>
-        setTimeout(resolve, remainingTime)
-      );
-
-      setLoading(false);
-
-      if (isMobile) {
-        window.dispatchEvent(new Event("stars-shuffle"));
-      }
-    }
+  if (isMobile) {
+    window.dispatchEvent(new Event("stars-shuffle"));
+  }
+}
   };
 
   fetchFaculty();

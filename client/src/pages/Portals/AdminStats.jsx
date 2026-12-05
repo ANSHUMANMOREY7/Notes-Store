@@ -32,8 +32,7 @@ const AdminStats = () => {
     const controller = new AbortController();
     request.current = controller;
 
-    const start = Date.now();
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
+const mobile = window.matchMedia("(max-width: 767px)").matches;
 
     initial ? setLoading(true) : setRefreshing(true);
     setError(false);
@@ -64,22 +63,16 @@ const AdminStats = () => {
 
       toast.error("Unable to load statistics");
 
-    } finally {
-      if (initial && mobile && !controller.signal.aborted) {
-        await new Promise(resolve =>
-          setTimeout(resolve, Math.max(0, 1500 - (Date.now() - start)))
-        );
-      }
+} finally {
+  if (!controller.signal.aborted) {
+    setLoading(false);
+    setRefreshing(false);
 
-      if (!controller.signal.aborted) {
-        setLoading(false);
-        setRefreshing(false);
-
-        if (initial && mobile) {
-          window.dispatchEvent(new Event("stars-shuffle"));
-        }
-      }
+    if (initial && mobile) {
+      window.dispatchEvent(new Event("stars-shuffle"));
     }
+  }
+}
   };
 
   useEffect(() => {

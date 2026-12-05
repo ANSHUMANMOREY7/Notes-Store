@@ -22,10 +22,8 @@ const AdminManageNotes = () => {
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
 
-  const fetchNotes = async () => {
-  const startTime = Date.now();
+const fetchNotes = async () => {
   const isMobile = window.matchMedia("(max-width: 767px)").matches;
-  const minimumLoadingTime = isMobile ? 1500 : 0;
 
   try {
     setLoading(true);
@@ -43,17 +41,6 @@ const AdminManageNotes = () => {
     toast.error("Unable to load notes. Please check your connection.");
 
   } finally {
-    const elapsedTime = Date.now() - startTime;
-
-    const remainingTime = Math.max(
-      0,
-      minimumLoadingTime - elapsedTime
-    );
-
-    await new Promise(resolve =>
-      setTimeout(resolve, remainingTime)
-    );
-
     setLoading(false);
 
     if (isMobile) {
