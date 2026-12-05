@@ -33,11 +33,14 @@ const Navbar = () => {
   const closeMenu = () => setIsMenuOpen(false);
 
   const moveIndicator = useCallback((element) => {
-  if (!element) {
+  if (window.matchMedia("(max-width: 767px)").matches) {
+  return;
+}
+    if (!element) {
     setIndicator((prev) => ({ ...prev, opacity: 0 }));
     return;
   }
-
+  
   setIndicator({
     left: element.offsetLeft,
     width: element.offsetWidth,

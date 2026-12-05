@@ -84,10 +84,14 @@
 
     transition: color 0.25s ease;
 }
-
-.bb:hover,
 .bb.active {
     color: #e9d5ff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .bb:hover {
+        color: #e9d5ff;
+    }
 }
 
 /* Animated sliding indicator */
@@ -237,16 +241,13 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-
-        width: 40px;
-        height: 40px;
-
+width: 44px;
+height: 44px;
+flex-shrink: 0;
         border: 0;
         border-radius: 8px;
-
         background: transparent;
         color: white;
-
         font-size: 21px;
         cursor: pointer;
     }
@@ -256,14 +257,19 @@
         top: calc(100% + 10px);
         left: 0;
         right: 0;
-
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 6px;
 
         padding: 14px;
-
+        max-height: calc(
+    100dvh - 105px
+    - env(safe-area-inset-top, 0px)
+    - env(safe-area-inset-bottom, 0px)
+);
+overflow-y: auto;
+overscroll-behavior-y: contain;
         background: rgba(10, 7, 15, 0.98);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 16px;
@@ -305,12 +311,10 @@
     font-size: 15px;
     gap: 12px;
 }
-
-    .navbar-links .bb.active,
-    .navbar-links .bb:not(.logout-btn):hover {
-        background: rgba(168, 85, 247, 0.18);
-        color: #e9d5ff;
-    }
+.navbar-links .bb.active {
+    background: rgba(168, 85, 247, 0.18);
+    color: #e9d5ff;
+}
 
 .navbar-links .logout-btn {
     justify-content: center;
@@ -334,7 +338,40 @@
         transform: rotate(0) scale(1);
     }
 }
+/*   Mobile Touch Feedback */
 
+@media (hover: none) and (pointer: coarse) {
+
+    .navbar-brand,
+    .nav-toggle,
+    .navbar-links .bb {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .navbar-links .bb {
+        min-height: 44px;
+        transition: none;
+    }
+
+    /* Hamburger pressed feedback */
+    .nav-toggle:active {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Navigation link pressed feedback */
+    .navbar-links .bb:not(.logout-btn):active {
+        background: rgba(168, 85, 247, 0.25);
+        color: #e9d5ff;
+    }
+
+    /* Logout pressed feedback */
+    .navbar-links .logout-btn:active {
+        background: rgba(239, 68, 68, 0.25);
+    }
+}
 /* Accessibility */
 
 .navbar a:focus-visible,
