@@ -38,21 +38,126 @@ const AboutUs = () => {
         {/* Text Content */}
         <div className="space-y-6 md:space-y-8">
 {/* Introduction */}
-<section className="max-w-3xl mx-auto text-center">
+<section className="grid grid-cols-1 sm:grid-cols-5 items-center
+                    gap-4 md:gap-8 p-6 md:p-10 rounded-2xl
+                    bg-purple-500/5 border border-purple-500/20">
 
-  <p className="text-sm md:text-base font-normal text-gray-300 leading-relaxed">
-    <span className="text-purple-400 font-semibold">
-      Notes Store
-    </span>{" "}
-    is a centralized academic resource platform designed specifically for{" "}
-    <span className="text-purple-400 font-semibold">
-      MCA students.
-    </span>{" "}
-    Our goal is to make study materials more organized,
-    accessible and easier to discover.
-  </p>
+  {/* Introduction Text */}
+  <div className="sm:col-span-3 flex flex-col gap-4
+                  text-center sm:text-left">
+
+    <span className="text-xs font-medium tracking-wider
+                     text-purple-400 uppercase">
+      The idea behind Notes Store
+    </span>
+
+    <h2 className="font-[font1] text-2xl md:text-3xl
+                   font-semibold leading-tight">
+      Learning made{" "}
+      <span className="text-purple-400">
+        simpler.
+      </span>
+    </h2>
+
+    <p className="text-sm md:text-base font-normal
+                  text-gray-300 leading-relaxed">
+      Created to eliminate the hassle of finding study
+      materials and bring academic resources together.
+    </p>
+
+    <div className="w-10 h-0.5 bg-purple-500 rounded-full
+                    mx-auto sm:mx-0" />
+
+  </div>
+
+  {/* PDF Illustration */}
+  <div className="sm:col-span-2 flex items-center justify-center">
+
+    <svg
+      viewBox="0 0 145 170"
+      className="w-full max-w-[160px] md:max-w-[200px]"
+      aria-hidden="true"
+    >
+      {[0, 1, 2].map((i) => (
+        <g
+          key={i}
+          transform={`translate(${24 + i * 13} ${15 + i * 22})
+                      rotate(${(i - 1) * 9} 42 54)`}
+        >
+          <rect
+            width="84"
+            height="108"
+            rx="9"
+            fill={["#21132e", "#2c1940", "#38204e"][i]}
+            stroke="#a855f7"
+            strokeOpacity=".7"
+          />
+
+          <rect
+            x="13"
+            y="14"
+            width="27"
+            height="6"
+            rx="3"
+            fill="#c084fc"
+          />
+
+          {[33, 45, 57, 69].map((y) => (
+            <rect
+              key={y}
+              x="13"
+              y={y}
+              width="56"
+              height="4"
+              rx="2"
+              fill="#c084fc"
+              opacity=".3"
+            />
+          ))}
+
+          <rect
+            x="13"
+            y="84"
+            width="28"
+            height="12"
+            rx="4"
+            fill="#a855f730"
+          />
+
+          <text
+            x="27"
+            y="93"
+            textAnchor="middle"
+            fontSize="8"
+            fill="#e9d5ff"
+          >
+            PDF
+          </text>
+        </g>
+      ))}
+
+      <circle
+        cx="113"
+        cy="140"
+        r="17"
+        fill="#7e22ce"
+        stroke="#c084fc"
+      />
+
+      <path
+        d="M105 140 L111 146 L121 134"
+        stroke="white"
+        fill="none"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+
+  </div>
 
 </section>
+
           {/* Feature Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
