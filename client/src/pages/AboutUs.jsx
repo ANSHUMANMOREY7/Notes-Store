@@ -365,24 +365,32 @@ const AboutUs = () => {
           </section>
 
           {/* Our Vision */}
-          <section className="flex flex-col items-center gap-5
-                              p-6 sm:p-8 md:p-12 rounded-2xl
-                              bg-purple-500/5 border border-purple-500/20">
 
-            <Quote size={36} className="text-purple-400" />
+{/* Our Vision */}
+<section className="flex flex-col items-center gap-3 md:gap-4
+                    p-6 md:p-8 rounded-2xl
+                    bg-purple-500/5 border border-purple-500/20
+                    text-center">
 
-            <h2 className="font-[font1] text-xl md:text-2xl lg:text-3xl font-semibold leading-tight">
-              Education should be accessible,
-              <span className="block text-purple-400">
-                not complicated.
-              </span>
-            </h2>
+  <span className="text-xs font-medium tracking-wider
+                   text-purple-400 uppercase">
+    Our Vision
+  </span>
 
-            <p className="text-sm md:text-base font-normal text-gray-300">
-              That's the vision behind Notes Store.
-            </p>
+  <h2 className="font-[font1] text-xl md:text-2xl
+                 font-semibold text-white leading-tight">
+    Making education more accessible.
+  </h2>
 
-          </section>
+  <p className="text-sm md:text-base font-normal
+                text-gray-300 leading-relaxed">
+    Less time finding resources. More time building knowledge.
+  </p>
+
+  <div className="w-8 h-0.5 bg-purple-500 rounded-full mt-1" />
+
+</section>
+
 
           {/* Project Identity */}
           <section className="flex flex-col items-center gap-3 py-6">
