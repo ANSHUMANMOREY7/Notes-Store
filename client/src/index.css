@@ -147,6 +147,8 @@ html {
     text-align: center;
 }
 .home-mobile-trust {
+    position: relative;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -162,6 +164,9 @@ html {
         gap: 2rem;
         padding: 7rem 2rem 3rem;
     }
+    .home-mission-content {
+    z-index: 10;
+}
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
