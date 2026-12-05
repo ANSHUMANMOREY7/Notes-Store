@@ -1,12 +1,15 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect, useMemo } from 'react';
 
-const coloredClasses = ["bg-purple-300", "bg-blue-200", "bg-yellow-200"];
+const coloredClasses = [
+  "bg-purple-300",
+  "bg-blue-200",
+  "bg-yellow-200"
+];
 
-// Positions are numbers now (0-95), used as vw / vh units
-const makePositions = (count, seed = 0) =>
-  Array.from({ length: count }, (_, index) => ({
-    x: Math.floor((((Math.random() + seed + index) % 1) * 95)),
-    y: Math.floor((((Math.random() + seed * 0.7 + index * 0.13) % 1) * 95)),
+const makePositions = (count) =>
+  Array.from({ length: count }, () => ({
+    x: Math.floor(Math.random() * 95),
+    y: Math.floor(Math.random() * 95),
   }));
 
 const starStyle = (pos) => ({
@@ -18,44 +21,71 @@ const starStyle = (pos) => ({
 const StarsBackground = () => {
   const [shuffle, setShuffle] = useState(0);
 
-  // Listen for the "stars-shuffle" signal
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia("(max-width: 767px)").matches
+  );
+
   useEffect(() => {
     const handler = () => setShuffle((n) => n + 1);
+
     window.addEventListener("stars-shuffle", handler);
-    return () => window.removeEventListener("stars-shuffle", handler);
+
+    return () =>
+      window.removeEventListener("stars-shuffle", handler);
   }, []);
 
-  const small = makePositions(18, shuffle);
-  const medium = makePositions(4, shuffle + 1);
-  const colored = makePositions(3, shuffle + 2);
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+
+    const handler = (event) => {
+      setIsMobile(event.matches);
+    };
+
+    mediaQuery.addEventListener("change", handler);
+
+    return () =>
+      mediaQuery.removeEventListener("change", handler);
+  }, []);
+
+  const { small, medium, colored } = useMemo(() => ({
+    small: makePositions(isMobile ? 12 : 18),
+    medium: makePositions(isMobile ? 3 : 4),
+    colored: makePositions(3),
+  }), [shuffle, isMobile]);
+
+  const animationClasses =
+    "animate-pulse transition-transform duration-700 motion-reduce:animate-none motion-reduce:transition-none";
 
   return (
-    <div className="fixed inset-0 z-[5] pointer-events-none overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-[5] pointer-events-none overflow-hidden"
+    >
       {small.map((pos, i) => (
         <div
           key={`small-${i}`}
-          className="absolute w-1 h-1 bg-white rounded-full animate-pulse transition-transform duration-700 will-change-transform"
+          className={`absolute w-1 h-1 bg-white rounded-full ${animationClasses}`}
           style={starStyle(pos)}
-        ></div>
+        />
       ))}
 
       {medium.map((pos, i) => (
         <div
           key={`med-${i}`}
-          className="absolute w-1.5 h-1.5 bg-white rounded-full animate-pulse transition-transform duration-700 will-change-transform"
+          className={`absolute w-1.5 h-1.5 bg-white rounded-full ${animationClasses}`}
           style={starStyle(pos)}
-        ></div>
+        />
       ))}
 
       {colored.map((pos, i) => (
         <div
           key={`color-${i}`}
-          className={`absolute w-2 h-2 ${coloredClasses[i]} rounded-full animate-pulse transition-transform duration-700 will-change-transform`}
+          className={`absolute w-2 h-2 ${coloredClasses[i]} rounded-full ${animationClasses}`}
           style={starStyle(pos)}
-        ></div>
+        />
       ))}
     </div>
   );
 };
 
-export default StarsBackground;
+export default memo(StarsBackground);
