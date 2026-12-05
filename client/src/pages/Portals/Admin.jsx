@@ -10,7 +10,7 @@ import Button from "../../components/Buttons/Button";
 import PageCard from "../../components/Cards/PageCard";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const getUnitLabel = (u) => (u === "QB" ? "Question Bank" : `Unit ${u}`);
 
 const Admin = () => {
@@ -342,22 +342,37 @@ useEffect(() => {
                   <input
                     type="file" accept="application/pdf" required
 className="text-sm text-gray-400 file:bg-purple-600 file:text-white file:border-0 file:px-4 file:py-3 file:rounded-xl file:cursor-pointer file:hover:bg-purple-500 file:transition-colors file:duration-200 file:mr-3 disabled:opacity-50 disabled:file:cursor-not-allowed"
-                    onChange={(e) => {
-                      const selectedFile = e.target.files[0];
+onChange={(e) => {
+  const selectedFile = e.target.files[0];
 
-                      if (!selectedFile || selectedFile.type !== "application/pdf") {
-                        setFile(null);
-                        e.target.value = "";
-                        if (selectedFile) {
-                          toast.error("Please select a valid PDF file");
-                        }
-                        return;
-                      }
+  // Validate file type
+  if (!selectedFile || selectedFile.type !== "application/pdf") {
+    setFile(null);
+    e.target.value = "";
 
-                      setFile(selectedFile);
-                    }}
+    if (selectedFile) {
+      toast.error("Please select a valid PDF file");
+    }
+
+    return;
+  }
+
+  // Validate file size
+  if (selectedFile.size > MAX_FILE_SIZE) {
+    setFile(null);
+    e.target.value = "";
+
+    toast.error("PDF exceeds 10 MB. Please compress it before uploading.");
+
+    return;
+  }
+
+  setFile(selectedFile);
+}}
                   />
-                 
+<p className="text-xs text-gray-500">
+  PDF only · Maximum file size: 10 MB
+</p>                 
 
 <div className="flex gap-3 mt-2 md:mt-4 h-12">
 
