@@ -297,3 +297,55 @@
     min-height: 52px;
     font-size: 15px;
 }
+/* ==============================
+   Mobile Touch Feedback
+================================ */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .button,
+    .shared-btn {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+
+        transition:
+            transform 0.15s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            opacity 0.2s ease;
+    }
+
+    .button:not(:disabled):active,
+    .shared-btn:not(:disabled):active {
+        transform: scale(0.97);
+    }
+
+    /* Prevent unwanted hover movement */
+    .button:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .shared-btn-purple:hover {
+        scale: 1;
+    }
+
+    /* Maintain touch feedback while pressed */
+    .button:not(:disabled):active {
+        transform: scale(0.97);
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+
+    .button,
+    .shared-btn {
+        transition: none;
+    }
+
+    .button:not(:disabled):active,
+    .shared-btn:not(:disabled):active {
+        transform: none;
+    }
+}
