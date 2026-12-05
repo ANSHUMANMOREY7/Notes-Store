@@ -185,11 +185,11 @@
 /* Mobile */
 
 @media (max-width: 767px) {
-    .navbar {
-        top: 10px;
-        left: 4%;
-        width: 92%;
-        height: 60px;
+.navbar {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: max(4%, env(safe-area-inset-left, 0px));
+    right: max(4%, env(safe-area-inset-right, 0px));
+    width: auto;
 
         padding: 8px 18px;
         gap: 12px;

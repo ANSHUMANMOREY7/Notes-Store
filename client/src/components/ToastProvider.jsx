@@ -24,10 +24,22 @@ const ToastProvider = () => {
     <Toaster
 position="top-center"
 containerStyle={{
-  top: isMobile ? 80 : 90,
-  bottom: 16,
-  left: isMobile ? 12 : "4%",
-  right: isMobile ? 12 : "4%",
+  top: isMobile
+    ? "calc(80px + env(safe-area-inset-top, 0px))"
+    : 90,
+
+  bottom: isMobile
+    ? "calc(16px + env(safe-area-inset-bottom, 0px))"
+    : 16,
+
+  left: isMobile
+    ? "max(12px, env(safe-area-inset-left, 0px))"
+    : "4%",
+
+  right: isMobile
+    ? "max(12px, env(safe-area-inset-right, 0px))"
+    : "4%",
+
   zIndex: 10000,
 }}
       toastOptions={{

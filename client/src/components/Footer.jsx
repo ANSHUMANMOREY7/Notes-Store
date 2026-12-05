@@ -3,7 +3,7 @@ import { FaInstagram, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white py-6 md:py-10 mt-auto">
+    <footer className="site-footer bg-black text-white py-6 md:py-10 mt-auto">
 
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-7 md:gap-16">
 
