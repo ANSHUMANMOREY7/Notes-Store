@@ -324,7 +324,7 @@
     /* Instant pressed feedback */
     .button:not(:disabled):active,
     .shared-btn:not(:disabled):active {
-        transform: scale(0.98);
+        transform: scale(0.95);
     }
 
     /* Prevent unwanted hover movement */
