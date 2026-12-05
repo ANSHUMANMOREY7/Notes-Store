@@ -1,0 +1,9 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /Admin
+Disallow: /Staff-register
+
+Sitemap: https://notes-store-ghrce.netlify.app/sitemap.xml
