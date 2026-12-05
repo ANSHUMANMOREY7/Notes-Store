@@ -1,6 +1,6 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import {Layers,Folder,BookOpen,FileText,ChevronRight,GraduationCap,Quote,Code2} from 'lucide-react';
+import {Layers,Folder,BookOpen,FileText,ChevronRight,GraduationCap,Code2} from 'lucide-react';
 const features = [
 ];
 
@@ -393,19 +393,28 @@ const AboutUs = () => {
 
 
           {/* Project Identity */}
-          <section className="flex flex-col items-center gap-3 py-6">
 
-            <Code2 size={30} className="text-purple-400" />
+{/* Project Identity */}
+<section className="flex flex-col items-center gap-2
+                    py-4 md:py-6 text-center">
 
-            <h2 className="font-[font1] text-lg md:text-xl font-semibold">
-              Built with purpose.
-            </h2>
+  <Code2
+    size={30}
+    strokeWidth={1.8}
+    className="text-purple-400"
+  />
 
-            <p className="text-sm md:text-base font-normal text-gray-300">
-              Developed as an MCA academic project.
-            </p>
+  <h2 className="font-[font1] text-lg md:text-xl
+                 font-semibold text-white">
+    Built with purpose.
+  </h2>
 
-          </section>
+  <p className="text-sm md:text-base font-normal
+                text-gray-400 leading-relaxed">
+    Designed and developed as an MCA academic project.
+  </p>
+
+</section>
 
         </div>
       </div>
