@@ -32,11 +32,6 @@
     max-width: 100%;
 }
 
-.button:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    transform: translateY(-1px);
-}
 
 /* ==============================
    Shared Button Base
@@ -240,11 +235,6 @@
     }
 }
 
-.button.explore-cta:hover {
-    animation: none;
-    background: rgba(255, 255, 255, 0.08);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .button.explore-cta {
         animation: none;
@@ -298,18 +288,39 @@
     font-size: 15px;
 }
 /* ==============================
+   Desktop Hover Effects
+================================ */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .button:not(:disabled):hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .button.explore-cta:not(:disabled):hover {
+        animation: none;
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+/* ==============================
    Mobile Touch Feedback
 ================================ */
 
 @media (hover: none) and (pointer: coarse) {
-
-    .button,
-    .shared-btn {
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-        transition: none;
-    }
-
+.button,
+.shared-btn {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.button:not(.auth-cta),
+.shared-btn:not(.shared-btn-text) {
+    min-height: 44px;
+}
     /* Instant pressed feedback */
     .button:not(:disabled):active,
     .shared-btn:not(:disabled):active {
@@ -317,13 +328,6 @@
     }
 
     /* Prevent unwanted hover movement */
-    .button:hover {
-        box-shadow: none;
-    }
-
-    .button:not(:active):hover {
-        transform: none;
-    }
 
     .shared-btn-purple:hover {
         scale: 1;
