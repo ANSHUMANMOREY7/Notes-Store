@@ -1,21 +1,18 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
 import {Layers,Folder,BookOpen,FileText,ChevronRight,GraduationCap,Code2} from 'lucide-react';
-const features = [
-];
-
 const AboutUs = () => {
   return (
-    <PageLayout centered={false}>
+    <PageLayout centered={false} className="about-page">
 
      <PageHeader
   title="About Us"
   description="Discover the purpose and vision behind Notes Store."
 />
 
-      <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 -mt-4 md:-mt-8 text-white font-sans text-center">
+      <div className="w-full max-w-5xl mx-auto px-0 sm:px-4 -mt-4 md:-mt-8 text-white font-sans text-center">
         {/* Text Content */}
-        <div className="space-y-6 md:space-y-8">
+        <div className="space-y-4 md:space-y-6">
 {/* Introduction */}
 <section className="grid grid-cols-1 sm:grid-cols-5 items-center
                     gap-4 md:gap-8 p-6 md:p-10 rounded-2xl
@@ -138,7 +135,7 @@ const AboutUs = () => {
 </section>
 
           {/* Feature Cards */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
 
 {/* Structured Learning */}
 <div className="flex flex-col gap-4 p-5 md:p-6

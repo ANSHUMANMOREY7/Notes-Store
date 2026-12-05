@@ -348,3 +348,9 @@ html {
         padding-right: env(safe-area-inset-right, 0px);
     }
 }
+@media (max-width: 767px) {
+    .portal-options.about-page {
+        padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+    }
+}
