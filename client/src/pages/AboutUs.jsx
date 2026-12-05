@@ -5,9 +5,28 @@ const AboutUs = () => {
 return (
   <PageLayout centered={false}>
 
-    <PageHeader title="Our Vision" />
+    <PageHeader title="About Us" />
 
     <div className="w-full max-w-4xl text-white font-[font1] text-center">
+      {/* Hero Section */}
+<section className="flex flex-col items-center gap-5 mb-12 md:mb-16">
+
+  <span className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-xs font-semibold tracking-widest uppercase">
+    A Better Way to Learn
+  </span>
+
+  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+    Less searching.
+    <span className="block text-purple-400">
+      More learning.
+    </span>
+  </h2>
+
+  <p className="max-w-xl text-base md:text-lg text-gray-400 leading-relaxed">
+    One platform. Every semester. Everything you need to stay academically prepared.
+  </p>
+
+</section>
 
         {/* Text Content */}
   <div className="space-y-8 md:space-y-12 lg:space-y-16">
