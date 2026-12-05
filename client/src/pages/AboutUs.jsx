@@ -1,6 +1,29 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
+import {LibraryBig,ShieldCheck,GraduationCap,Smartphone} from 'lucide-react';
 
+const features = [
+  {
+    icon: LibraryBig,
+    title: "Organized by Design",
+    description: "Find notes by semester, subject and unit without unnecessary searching."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Faculty Managed",
+    description: "Academic resources uploaded and managed by approved faculty members."
+  },
+  {
+    icon: GraduationCap,
+    title: "Student First",
+    description: "Designed specifically for MCA students and their academic needs."
+  },
+  {
+    icon: Smartphone,
+    title: "Learn Anywhere",
+    description: "Access your study materials anytime, across different devices."
+  }
+];
 const AboutUs = () => {
 return (
   <PageLayout centered={false}>
@@ -67,7 +90,31 @@ return (
   <h2 className="text-xs md:text-sm font-semibold text-purple-400 uppercase tracking-widest">
     Our Purpose
   </h2>
+{/* Feature Cards */}
+<section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
 
+  {features.map(({ icon: Icon, title, description }) => (
+    <div
+      key={title}
+      className="flex flex-col items-start gap-4 p-6 md:p-8
+                 bg-white/5 border border-white/10 rounded-2xl
+                 text-left"
+    >
+      <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+        <Icon size={26} strokeWidth={1.8} />
+      </div>
+
+      <h3 className="text-xl md:text-2xl font-semibold text-white">
+        {title}
+      </h3>
+
+      <p className="text-sm md:text-base text-gray-400 leading-relaxed">
+        {description}
+      </p>
+    </div>
+  ))}
+
+</section>
   <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
     Learning shouldn't be complicated.
   </h3>
