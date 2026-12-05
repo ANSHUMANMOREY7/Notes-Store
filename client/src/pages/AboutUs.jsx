@@ -1,17 +1,7 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import {Layers,Folder,BookOpen,FileText,ChevronRight,ShieldCheck,GraduationCap,Smartphone,Quote,Code2} from 'lucide-react';
+import {Layers,Folder,BookOpen,FileText,ChevronRight,GraduationCap,Quote,Code2} from 'lucide-react';
 const features = [
-  {
-    icon: GraduationCap,
-    title: "Student First",
-    description: "Designed specifically for MCA students and their academic needs."
-  },
-  {
-    icon: Smartphone,
-    title: "Learn Anywhere",
-    description: "Access your study materials anytime, across different devices."
-  }
 ];
 
 const AboutUs = () => {
@@ -258,26 +248,119 @@ const AboutUs = () => {
 
 </div>
 
-            {features.map(({ icon: Icon, title, description }) => (
-              <div
-                key={title}
-className="flex flex-col items-center gap-3 p-5 md:p-6
-           bg-white/5 border border-white/10 rounded-2xl
-           text-center"
-              >
-                <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400">
-                  <Icon size={26} strokeWidth={1.8} />
-                </div>
 
-                <h3 className="font-[font1] text-lg md:text-xl font-semibold text-white">
-                  {title}
-                </h3>
+{/* Built Around Students */}
+<div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-5
+                items-center gap-4 md:gap-8 p-5 md:p-8
+                bg-white/5 border border-white/10 rounded-2xl">
 
-                <p className="text-sm md:text-base font-normal text-gray-300 leading-relaxed">
-                  {description}
-                </p>
-              </div>
-            ))}
+  {/* Text Content */}
+  <div className="sm:col-span-3 flex flex-col gap-3
+                  items-center sm:items-start
+                  text-center sm:text-left">
+
+    <GraduationCap
+      size={30}
+      strokeWidth={1.8}
+      className="text-purple-400"
+    />
+
+    <h3 className="font-[font1] text-lg md:text-xl
+                   font-semibold text-white">
+      Built around students.
+    </h3>
+
+    <p className="text-sm md:text-base font-normal
+                  text-gray-300 leading-relaxed">
+      Access your study materials whenever and wherever
+      you need them.
+    </p>
+
+  </div>
+
+  {/* Device Illustration */}
+  <div className="sm:col-span-2 flex justify-center">
+
+    <svg
+      viewBox="0 0 125 110"
+      className="w-full max-w-[160px] md:max-w-[200px]"
+      aria-hidden="true"
+    >
+      {/* Laptop */}
+      <rect
+        x="5" y="10"
+        width="95" height="65" rx="6"
+        fill="#21142f"
+        stroke="#9863c8"
+        strokeWidth="1.5"
+      />
+
+      <rect
+        x="12" y="18"
+        width="81" height="48" rx="3"
+        fill="#100b19"
+      />
+
+      {/* Laptop Content */}
+      {[25, 37, 49].map((y) => (
+        <g key={y}>
+          <rect
+            x="20" y={y}
+            width="60" height="7" rx="2"
+            fill="#a855f725"
+          />
+
+          <rect
+            x="24" y={y + 2}
+            width="25" height="3" rx="1"
+            fill="#c084fc"
+          />
+        </g>
+      ))}
+
+      {/* Laptop Base */}
+      <path
+        d="M0 78 H105 L98 85 H8 Z"
+        fill="#38204d"
+        stroke="#9863c8"
+      />
+
+      {/* Smartphone */}
+      <rect
+        x="83" y="40"
+        width="36" height="65" rx="6"
+        fill="#1e122c"
+        stroke="#c084fc"
+        strokeWidth="1.5"
+      />
+
+      <rect
+        x="88" y="49"
+        width="26" height="43" rx="2"
+        fill="#0b0710"
+      />
+
+      {/* Smartphone Content */}
+      {[55, 65, 75].map((y) => (
+        <rect
+          key={y}
+          x="92" y={y}
+          width="18" height="5" rx="1"
+          fill="#a855f750"
+        />
+      ))}
+
+      <path
+        d="M97 99 H105"
+        stroke="#c084fc"
+        strokeLinecap="round"
+      />
+
+    </svg>
+
+  </div>
+
+</div>
 
           </section>
 
