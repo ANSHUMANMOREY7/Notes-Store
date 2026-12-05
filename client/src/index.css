@@ -139,6 +139,13 @@ html {
     margin: 0 0 24px;
     text-align: center;
 }
+.home-mobile-semester-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e3d6f0;
+    margin-bottom: 12px;
+    text-align: center;
+}
     .portal-options {
         min-height: 100svh;
         height: auto;

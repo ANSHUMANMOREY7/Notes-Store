@@ -100,9 +100,8 @@ const HomeBottomText = () => {
 
       </div>
 
-      {/* Semester Shortcuts */}
-      <div className="relative z-10 w-full max-w-xl mx-auto mt-8 md:mt-12">
-
+{/* Desktop Semester Shortcuts */}
+<div className="hidden md:block relative z-10 w-full max-w-xl mx-auto mt-8 md:mt-12">
         {/* Glass Container */}
         <div className="grid grid-cols-4 gap-2 sm:gap-3 p-2 sm:p-3 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
 
@@ -136,7 +135,44 @@ const HomeBottomText = () => {
         </div>
 
       </div>
+{/* Mobile Semester Shortcuts */}
+<div className="home-mobile-semesters md:hidden relative z-10 w-full max-w-xl mx-auto">
 
+  <p className="home-mobile-semester-label">
+    Choose your semester
+  </p>
+
+  <div className="grid grid-cols-2 gap-2.5">
+
+    {semesters.map((semester) => (
+      <Button
+        key={semester}
+        variant="filter"
+        className="home-mobile-semester-card"
+        onClick={() => navigate(`/Student?semester=${semester}`)}
+        label={
+          <>
+            <AnimatedIcon
+              icon={BookOpen}
+              size={23}
+              strokeWidth={1.6}
+              className="text-purple-300"
+            />
+
+            <span className="home-mobile-semester-title">
+              Semester {semester}
+            </span>
+
+            <span className="home-mobile-semester-caption">
+              View notes →
+            </span>
+          </>
+        }
+      />
+    ))}
+
+  </div>
+</div>
       {/* CTA Button */}
 <div className="relative z-10 w-full md:w-auto mt-4">
   <Button
