@@ -1,6 +1,6 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import {LibraryBig,ShieldCheck,GraduationCap,Smartphone} from 'lucide-react';
+import {LibraryBig,ShieldCheck,GraduationCap,Smartphone,Quote,Code2} from 'lucide-react';
 
 const features = [
   {
@@ -90,6 +90,16 @@ return (
   <h2 className="text-xs md:text-sm font-semibold text-purple-400 uppercase tracking-widest">
     Our Purpose
   </h2>
+   <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
+    Learning shouldn't be complicated.
+  </h3>
+
+  <p className="text-base md:text-lg text-gray-400 leading-relaxed max-w-3xl">
+    Notes Store was created to solve a simple problem — scattered
+    study materials. We bring academic resources together in one
+    structured and accessible platform, so students can spend less
+    time searching and more time learning.
+  </p>
 {/* Feature Cards */}
 <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
 
@@ -115,18 +125,40 @@ return (
   ))}
 
 </section>
-  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-    Learning shouldn't be complicated.
-  </h3>
+{/* Our Vision */}
+<section className="flex flex-col items-center gap-5
+                    p-8 md:p-12 rounded-2xl
+                    bg-purple-500/5 border border-purple-500/20">
 
-  <p className="text-base md:text-lg text-gray-400 leading-relaxed max-w-3xl">
-    Notes Store was created to solve a simple problem — scattered
-    study materials. We bring academic resources together in one
-    structured and accessible platform, so students can spend less
-    time searching and more time learning.
+  <Quote size={36} className="text-purple-400" />
+
+  <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight">
+    Education should be accessible,
+    <span className="block text-purple-400">
+      not complicated.
+    </span>
+  </h2>
+
+  <p className="text-sm md:text-base text-gray-400">
+    That's the vision behind Notes Store.
   </p>
 
-</section>          
+</section>
+{/* Project Identity */}
+<section className="flex flex-col items-center gap-3 py-6">
+
+  <Code2 size={30} className="text-purple-400" />
+
+  <h2 className="text-xl md:text-2xl font-semibold">
+    Built with purpose.
+  </h2>
+
+  <p className="text-sm md:text-base text-gray-400">
+    Developed as an MCA academic project.
+  </p>
+
+</section>
+ </section>          
           <div className="flex justify-center items-center gap-4">
             <div className="h-[1px] w-12 bg-white/10"></div>
             <div className="w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_10px_#a855f7]"></div>
