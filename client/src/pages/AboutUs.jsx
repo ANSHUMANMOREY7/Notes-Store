@@ -1,13 +1,7 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import { LibraryBig,ShieldCheck,GraduationCap,Smartphone,Quote,Code2} from 'lucide-react';
-
+import {Layers,Folder,BookOpen,FileText,ChevronRight,ShieldCheck,GraduationCap,Smartphone,Quote,Code2} from 'lucide-react';
 const features = [
-  {
-    icon: LibraryBig,
-    title: "Organized by Design",
-    description: "Find notes by semester, subject and unit without unnecessary searching."
-  },
   {
     icon: ShieldCheck,
     title: "Faculty Managed",
@@ -160,6 +154,57 @@ const AboutUs = () => {
 
           {/* Feature Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+{/* Structured Learning */}
+<div className="flex flex-col gap-4 p-5 md:p-6
+                bg-white/5 border border-white/10
+                rounded-2xl text-left">
+
+  <Layers
+    size={28}
+    strokeWidth={1.8}
+    className="text-purple-400"
+  />
+
+  <h3 className="font-[font1] text-lg md:text-xl
+                 font-semibold text-white">
+    Structured Learning
+  </h3>
+
+  <div className="flex flex-col gap-2">
+
+    {[
+      { icon: Folder, label: "Semester" },
+      { icon: BookOpen, label: "Subject" },
+      { icon: FileText, label: "Unit" }
+    ].map(({ icon: Icon, label }) => (
+
+      <div
+        key={label}
+        className="flex items-center gap-3
+                   px-4 py-3 rounded-lg bg-white/5"
+      >
+        <Icon
+          size={20}
+          strokeWidth={1.8}
+          className="text-purple-400"
+        />
+
+        <span className="text-sm md:text-base text-gray-300">
+          {label}
+        </span>
+
+        <ChevronRight
+          size={16}
+          className="ml-auto text-gray-500"
+        />
+      </div>
+
+    ))}
+
+  </div>
+
+</div>
 
             {features.map(({ icon: Icon, title, description }) => (
               <div
