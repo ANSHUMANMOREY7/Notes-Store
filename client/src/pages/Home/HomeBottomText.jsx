@@ -173,18 +173,36 @@ const HomeBottomText = () => {
 
   </div>
 </div>
-      {/* CTA Button */}
+{/* CTA Button */}
 <div className="relative z-10 w-full md:w-auto mt-4">
   <Button
     className="explore-cta"
     onClick={() => navigate("/Student")}
     label={
       <span className="flex items-center justify-center gap-3">
-        Explore Study Materials
+        <span className="hidden md:inline">
+          Explore Study Materials
+        </span>
+
+        <span className="md:hidden">
+          Explore All Notes
+        </span>
+
         <ArrowRight size={20} />
       </span>
     }
   />
+</div>
+
+{/* Mobile Faculty Assurance */}
+<div className="home-mobile-trust md:hidden font-sans">
+  <AnimatedIcon
+    icon={ShieldCheck}
+    size={16}
+    strokeWidth={1.6}
+    className="text-purple-300"
+  />
+  <span>Faculty-supervised materials</span>
 </div>
 
     </div>

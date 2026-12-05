@@ -146,6 +146,15 @@ html {
     margin-bottom: 12px;
     text-align: center;
 }
+.home-mobile-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 18px;
+    font-size: 11px;
+    color: #d3bde9;
+}
     .portal-options {
         min-height: 100svh;
         height: auto;
@@ -153,7 +162,6 @@ html {
         gap: 2rem;
         padding: 7rem 2rem 3rem;
     }
-
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -254,6 +262,7 @@ html {
         font-size: 14px;
         gap: 6px;
     }
+    
 }
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
