@@ -3,11 +3,6 @@ import PageHeader from '../components/Layout/PageHeader';
 import {Layers,Folder,BookOpen,FileText,ChevronRight,ShieldCheck,GraduationCap,Smartphone,Quote,Code2} from 'lucide-react';
 const features = [
   {
-    icon: ShieldCheck,
-    title: "Faculty Managed",
-    description: "Academic resources uploaded and managed by approved faculty members."
-  },
-  {
     icon: GraduationCap,
     title: "Student First",
     description: "Designed specifically for MCA students and their academic needs."
@@ -203,6 +198,63 @@ const AboutUs = () => {
     ))}
 
   </div>
+
+</div>
+
+{/* Faculty Managed */}
+<div className="flex flex-col items-center justify-center
+                gap-3 p-5 md:p-6 rounded-2xl
+                bg-white/5 border border-white/10
+                text-center">
+
+  {/* Shield Illustration */}
+  <svg
+    viewBox="0 0 120 100"
+    className="w-32 md:w-40"
+    aria-hidden="true"
+  >
+    <circle
+      cx="60"
+      cy="50"
+      r="45"
+      fill="#a855f708"
+      stroke="#a855f725"
+    />
+
+    <circle
+      cx="60"
+      cy="50"
+      r="35"
+      fill="#a855f710"
+      stroke="#a855f740"
+    />
+
+    <path
+      d="M60 23 L83 33 V51 Q83 70 60 82 Q37 70 37 51 V33 Z"
+      fill="#a855f720"
+      stroke="#c084fc"
+      strokeWidth="1.8"
+    />
+
+    <path
+      d="M49 51 L57 59 L72 43"
+      fill="none"
+      stroke="#d8b4fe"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+
+  <h3 className="font-[font1] text-lg md:text-xl
+                 font-semibold text-white">
+    Faculty Managed
+  </h3>
+
+  <p className="text-sm md:text-base font-normal
+                text-gray-300 leading-relaxed">
+    Resources shared and managed by approved faculty members.
+  </p>
 
 </div>
 
