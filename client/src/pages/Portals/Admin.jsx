@@ -29,6 +29,7 @@ const Admin = () => {
   const [unit, setUnit] = useState("");
   const [description, setDescription] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(null);
 
   const navigate = useNavigate();
 
@@ -150,8 +151,9 @@ useEffect(() => {
   ].sort((a, b) => a.localeCompare(b));
 
   const handleUpload = async (e) => {
-    e.preventDefault();
-    setUploading(true);
+e.preventDefault();
+setUploadProgress(null);
+setUploading(true);
     const formData = new FormData();
 
     formData.append("subject", subject);
@@ -164,12 +166,21 @@ useEffect(() => {
 
       const token = sessionStorage.getItem("adminToken");
 
-      await axios.post(`${API_URL}/api/notes/upload`, formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+await axios.post(`${API_URL}/api/notes/upload`, formData, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
 
+  onUploadProgress: (progressEvent) => {
+    if (progressEvent.total > 0) {
+      const percentage = Math.floor(
+        (progressEvent.loaded / progressEvent.total) * 100
+      );
+
+      setUploadProgress(Math.min(100, percentage));
+    }
+  },
+});
 
       toast.success("Note uploaded successfully!");
 
@@ -180,16 +191,27 @@ useEffect(() => {
       setAddingNewSubject(false);
       setUnit("");
       setDescription("");
-    } catch (err) {
-      console.error(err);
-      toast.error(
-        err.response?.data?.message || "Error uploading file."
-      );
-    } finally {
-      setUploading(false);
-    }
-  };
+} catch (err) {
+  console.error(err);
 
+  setShowModal(false);
+  setFile(null);
+  setSubject("");
+  setSemester("");
+  setAddingNewSubject(false);
+  setUnit("");
+  setDescription("");
+
+  toast.error(
+    err.response?.data?.message || "Error uploading file."
+  );
+
+} finally {
+  setUploading(false);
+  setUploadProgress(null);
+}
+  };
+  const isProcessing = uploading && uploadProgress === 100;
   if (!isAuth) return <Navigate to="/admin-login" />;
 
   return (
@@ -418,38 +440,106 @@ onChange={(e) => {
 {uploading && (
   <div
     role="status"
-   className="absolute bottom-0 left-0 right-0 h-[45%] z-20 bg-gradient-to-b from-[#121212] to-[#241334] rounded-b-3xl flex flex-col items-center justify-center gap-2 px-6 text-center border-t border-purple-500/20"
+    className="absolute bottom-0 left-0 right-0 h-[48%] z-20 bg-gradient-to-b from-[#121212] to-[#241334] rounded-b-3xl flex flex-col items-center justify-center gap-3 px-6 text-center border-t border-purple-500/20"
   >
+    {/* Upload Progress Ring */}
+    <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
 
-    {/* Animated Upload Ring */}
-    <div className="relative w-16 h-16 sm:w-[88px] sm:h-[88px] shrink-0 flex items-center justify-center">
+      <svg
+        viewBox="0 0 100 100"
+        className="absolute inset-0 w-full h-full -rotate-90"
+      >
+        {/* Background Ring */}
+        <circle
+          cx="50"
+          cy="50"
+          r="44"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          className="text-purple-500/20"
+        />
 
-      {/* Background Ring */}
-      <div className="absolute inset-0 rounded-full border-[3px] border-purple-500/20" />
+        {/* Actual Progress Ring */}
+        {uploadProgress !== null && !isProcessing && (
+          <circle
+            cx="50"
+            cy="50"
+            r="44"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={100 - uploadProgress}
+            className="text-purple-500 transition-all duration-300 ease-out"
+          />
+        )}
+      </svg>
 
-      {/* Rotating Ring */}
-      <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-purple-500 border-r-purple-500/30 animate-spin" />
+      {/* Indeterminate Ring */}
+      {(uploadProgress === null || isProcessing) && (
+        <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-purple-500 border-r-purple-500/30 animate-spin" />
+      )}
 
-      {/* Animated Cloud Icon */}
-      <CloudUpload className="w-8 h-8 sm:w-10 sm:h-10 text-purple-400 animate-[uploadFloat_1.5s_ease-in-out_infinite]" />
-
+      {/* Animated Upload Icon */}
+      <AnimatedIcon
+        icon={CloudUpload}
+        size={36}
+        strokeWidth={1.5}
+        className="text-purple-400"
+      />
     </div>
-<h2 className="font-[font1] text-xl sm:text-2xl font-bold tracking-wide text-white">
-  Uploading Notes
-</h2>
 
+    {/* Dynamic Heading */}
+    <h2 className="font-[font1] text-xl sm:text-2xl font-bold tracking-wide text-white">
+      {isProcessing ? "Processing PDF" : "Uploading Notes"}
+    </h2>
+
+    {/* Dynamic Description */}
     <p className="text-gray-400 text-xs sm:text-sm">
-      Securely uploading your PDF...
+      {isProcessing
+        ? "Saving your notes to the repository..."
+        : "Securely uploading your PDF..."}
     </p>
 
-    {/* Animated Loading Bar */}
-    <div className="w-[85%] h-1 bg-purple-500/20 rounded-full overflow-hidden">
-      <div className="h-full w-1/3 bg-purple-500 rounded-full animate-[uploadSlide_1.5s_ease-in-out_infinite]" />
+    {/* Progress Information */}
+    <div className="w-full max-w-[280px] space-y-2">
+
+      <div className="flex items-center justify-between text-xs">
+        <span className="text-gray-400">
+          {isProcessing ? "Finalizing upload" : "Upload progress"}
+        </span>
+
+        <span className="text-purple-400 font-semibold">
+          {isProcessing
+            ? "Processing..."
+            : uploadProgress === null
+              ? "Uploading..."
+              : `${uploadProgress}%`}
+        </span>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="w-full h-2 bg-purple-500/20 rounded-full overflow-hidden">
+        {uploadProgress === null || isProcessing ? (
+          <div className="h-full w-1/3 bg-purple-500 rounded-full animate-[uploadSlide_1.5s_ease-in-out_infinite]" />
+        ) : (
+          <div
+            className="h-full bg-gradient-to-r from-purple-600 to-purple-400 rounded-full transition-all duration-300 ease-out"
+            style={{ width: `${uploadProgress}%` }}
+          />
+        )}
+      </div>
+
     </div>
 
-    <p className="text-gray-500 text-[11px]">
-      Please do not close this page.
-    </p>
+    {/* Security Message */}
+    <div className="flex items-center justify-center gap-2 text-gray-400 text-xs mt-1">
+      <ShieldCheck size={13} />
+      <span>Please do not close this page.</span>
+    </div>
 
   </div>
 )}
