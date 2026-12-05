@@ -1,6 +1,6 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import {Layers,Folder,BookOpen,FileText,ChevronRight,GraduationCap,Code2} from 'lucide-react';
+import {Layers,Folder,BookOpen,FileText,GraduationCap,Code2} from 'lucide-react';
 const AboutUs = () => {
   return (
     <PageLayout centered={false} className="about-page">
@@ -136,7 +136,6 @@ const AboutUs = () => {
 
           {/* Feature Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-
 {/* Structured Learning */}
 <div className="flex flex-col gap-4 p-5 md:p-6
                 bg-white/5 border border-white/10
@@ -156,28 +155,32 @@ const AboutUs = () => {
   <div className="flex flex-col gap-2">
 
     {[
-      { icon: Folder, label: "Semester" },
-      { icon: BookOpen, label: "Subject" },
-      { icon: FileText, label: "Unit" }
-    ].map(({ icon: Icon, label }) => (
-
+      {
+        icon: <Folder size={20} strokeWidth={1.8} />,
+        label: "Semester"
+      },
+      {
+        icon: <BookOpen size={20} strokeWidth={1.8} />,
+        label: "Subject"
+      },
+      {
+        icon: <FileText size={20} strokeWidth={1.8} />,
+        label: "Unit"
+      }
+    ].map(({ icon, label }) => (
       <div
         key={label}
         className="flex items-center gap-3
                    px-3 py-2.5 rounded-lg bg-white/5"
       >
-        <Icon
-          size={20}
-          strokeWidth={1.8}
-          className="text-purple-400"
-        />
+        <span className="text-purple-400">
+          {icon}
+        </span>
 
         <span className="text-sm md:text-base text-gray-300">
           {label}
         </span>
-
       </div>
-
     ))}
 
   </div>
@@ -356,9 +359,6 @@ const AboutUs = () => {
 </div>
 
           </section>
-
-          {/* Our Vision */}
-
 {/* Our Vision */}
 <section className="flex flex-col items-center gap-3 md:gap-4
                     p-6 md:p-8 rounded-2xl
@@ -383,10 +383,6 @@ const AboutUs = () => {
   <div className="w-8 h-0.5 bg-purple-500 rounded-full mt-1" />
 
 </section>
-
-
-          {/* Project Identity */}
-
 {/* Project Identity */}
 <section className="flex flex-col items-center gap-2
                     py-4 md:py-6 text-center">
