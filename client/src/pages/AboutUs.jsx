@@ -15,7 +15,7 @@ const AboutUs = () => {
         <div className="space-y-4 md:space-y-6">
 {/* Introduction */}
 <section className="grid grid-cols-1 sm:grid-cols-5 items-center
-                    gap-4 md:gap-8 p-6 md:p-10 rounded-2xl
+                    gap-4 md:gap-6 p-5 md:p-8 rounded-2xl
                     bg-purple-500/5 border border-purple-500/20">
 
   {/* Introduction Text */}
@@ -51,7 +51,7 @@ const AboutUs = () => {
 
     <svg
       viewBox="0 0 145 170"
-      className="w-full max-w-[160px] md:max-w-[200px]"
+      className="w-full max-w-[140px] md:max-w-[180px]"
       aria-hidden="true"
     >
       {[0, 1, 2].map((i) => (
@@ -164,7 +164,7 @@ const AboutUs = () => {
       <div
         key={label}
         className="flex items-center gap-3
-                   px-4 py-3 rounded-lg bg-white/5"
+                   px-3 py-2.5 rounded-lg bg-white/5"
       >
         <Icon
           size={20}
@@ -176,10 +176,6 @@ const AboutUs = () => {
           {label}
         </span>
 
-        <ChevronRight
-          size={16}
-          className="ml-auto text-gray-500"
-        />
       </div>
 
     ))}
@@ -197,7 +193,7 @@ const AboutUs = () => {
   {/* Shield Illustration */}
   <svg
     viewBox="0 0 120 100"
-    className="w-32 md:w-40"
+    className="w-28 md:w-36"
     aria-hidden="true"
   >
     <circle
@@ -280,7 +276,7 @@ const AboutUs = () => {
 
     <svg
       viewBox="0 0 125 110"
-      className="w-full max-w-[160px] md:max-w-[200px]"
+      className="w-full max-w-[140px] md:max-w-[180px]"
       aria-hidden="true"
     >
       {/* Laptop */}
@@ -407,7 +403,7 @@ const AboutUs = () => {
   </h2>
 
   <p className="text-sm md:text-base font-normal
-                text-gray-400 leading-relaxed">
+                text-gray-300 leading-relaxed">
     Designed and developed as an MCA academic project.
   </p>
 
