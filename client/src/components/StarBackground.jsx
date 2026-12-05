@@ -47,12 +47,14 @@ const StarsBackground = () => {
       mediaQuery.removeEventListener("change", handler);
   }, []);
 
-  const { small, medium, colored } = useMemo(() => ({
-    small: makePositions(isMobile ? 12 : 18),
-    medium: makePositions(isMobile ? 3 : 4),
-    colored: makePositions(3),
-  }), [shuffle, isMobile]);
+const { small, medium, colored } = useMemo(() => ({
+  small: makePositions(isMobile ? 12 : 18),
+  medium: makePositions(isMobile ? 3 : 4),
+  colored: makePositions(3),
 
+  // shuffle intentionally triggers star position regeneration.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}), [shuffle, isMobile]);
   const animationClasses =
     "animate-pulse transition-transform duration-700 motion-reduce:animate-none motion-reduce:transition-none";
 
