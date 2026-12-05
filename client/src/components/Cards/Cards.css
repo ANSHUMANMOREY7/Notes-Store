@@ -184,3 +184,46 @@
 .panel-card.panel-amber {
     @apply border-amber-500/20;
 }
+/* ==============================
+   Mobile Card Optimization
+================================ */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .page-card,
+    .note-card,
+    .panel-card {
+        transition: none;
+    }
+
+    .auth-input {
+        transition: none;
+    }
+}
+@media (max-width: 767px) {
+
+    .page-card,
+    .note-card,
+    .panel-card {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+
+    .page-card,
+    .note-card,
+    .panel-card,
+    .auth-input {
+        transition: none;
+    }
+
+    .page-card:hover,
+    .note-card:hover {
+        transform: none;
+    }
+
+    .note-card-skeleton {
+        animation: none;
+    }
+}

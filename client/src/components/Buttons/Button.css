@@ -307,36 +307,48 @@
     .shared-btn {
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
-
-        transition:
-            transform 0.15s ease,
-            background-color 0.2s ease,
-            border-color 0.2s ease,
-            opacity 0.2s ease;
+        transition: none;
     }
 
+    /* Instant pressed feedback */
     .button:not(:disabled):active,
     .shared-btn:not(:disabled):active {
-        transform: scale(0.97);
+        transform: scale(0.98);
     }
 
     /* Prevent unwanted hover movement */
     .button:hover {
-        transform: none;
         box-shadow: none;
+    }
+
+    .button:not(:active):hover {
+        transform: none;
     }
 
     .shared-btn-purple:hover {
         scale: 1;
     }
 
-    /* Maintain touch feedback while pressed */
-    .button:not(:disabled):active {
-        transform: scale(0.97);
+    /* Prevent semester filter flickering */
+    .shared-btn-filter:not(.is-active):hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .shared-btn-filter.is-active {
+        background-color: #9333ea;
+    }
+
+    /* Homepage semester cards */
+    .shared-btn-filter.home-mobile-semester-card:not(:active):hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .shared-btn-filter.home-mobile-semester-card:active {
+        background: #9333ea;
     }
 }
 
-/* Respect reduced motion preferences */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
 
     .button,
