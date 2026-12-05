@@ -80,7 +80,7 @@ const Students = () => {
 useEffect(() => {
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-  toast.success("Student login successful!");
+  toast.success("Welcome to the Student Portal!");
 
 const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
