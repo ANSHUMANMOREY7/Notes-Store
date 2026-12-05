@@ -66,7 +66,7 @@ const HomeBottomText = () => {
 </div>
 
       {/* Features */}
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 mt-4 md:mt-6 text-sm md:text-base text-gray-200 font-sans font-medium">
+<div className="hidden md:flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8 mt-4 md:mt-6 text-sm md:text-base text-gray-200 font-sans font-medium">
 
         <div className="flex items-center gap-3">
           <AnimatedIcon
