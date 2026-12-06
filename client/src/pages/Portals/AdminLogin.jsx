@@ -107,7 +107,7 @@ if (isExpired) {
 sessionStorage.setItem("adminToken", data.token);
 sessionStorage.setItem("staffDetails", JSON.stringify(data.staff));
 
-toast.success("Login successful!");
+toast.success(`Welcome back, ${data.staff.name} !`);
 navigate("/admin", { replace: true });
     } catch (error) {
       toast.error(error.message);
