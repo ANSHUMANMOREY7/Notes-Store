@@ -15,7 +15,10 @@ const getUnitLabel = (u) => (u === "QB" ? "Question Bank" : `Unit ${u}`);
 
 const Admin = () => {
   const isAuth = sessionStorage.getItem("adminToken");
-
+  const staffDetails = JSON.parse(
+  sessionStorage.getItem("staffDetails") || "null"
+  );
+  const staffName = staffDetails?.name;
   const [showModal, setShowModal] = useState(false);
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [file, setFile] = useState(null);
@@ -217,12 +220,10 @@ await axios.post(`${API_URL}/api/notes/upload`, formData, {
   return (
   <>
     <PageLayout>
-
       <PageHeader
-        title="Admin Panel"
-        description="Manage your notes and uploads. Add, view, and delete study materials from a single secure dashboard."
+          title={staffName ? `Welcome, ${staffName}!` : "Admin Panel"}
+          description="Manage your notes and uploads. Add, view, and delete study materials from a single secure dashboard."
       />
-
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
       gap-5 md:gap-8 w-full max-w-7xl justify-items-center">
 
