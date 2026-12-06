@@ -78,7 +78,9 @@ const fetchNotes = async () => {
 
   // Separated Deletion Logic
   const executeDeletion = async (id) => {
-    const loadingId = toast.loading("Purging from database...");
+    const loadingId = toast.loading("Deleting note...", {
+  id: "delete-note",
+});
     try {
       setDeletingId(id);
 
@@ -89,8 +91,11 @@ await axios.delete(`${API_URL}/api/notes/${id}`, {
     Authorization: `Bearer ${token}`,
   },
 });
-      setNotes((prev) => prev.filter((note) => note._id !== id));
-      toast.success("Note deleted!", { id: loadingId });
+     setNotes((prev) => prev.filter((note) => note._id !== id));
+     toast.success("Note deleted!", {
+      id: loadingId,
+      duration: 1500,
+    });
     } catch (err) {
       console.error("Delete Error:", err);
       toast.error("Failed to delete.", { id: loadingId });
