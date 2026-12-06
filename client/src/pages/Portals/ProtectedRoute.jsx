@@ -40,6 +40,7 @@ try {
           error.response?.status === 403
         ) {
           sessionStorage.removeItem("adminToken");
+          sessionStorage.removeItem("staffDetails");
           setStatus("unauthorized");
 
           toast.error("Session expired or access revoked");
