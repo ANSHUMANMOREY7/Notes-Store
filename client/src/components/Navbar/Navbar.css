@@ -586,3 +586,43 @@ overscroll-behavior-y: contain;
         height: 32px;
     }
 }
+/* Mobile Staff Information */
+
+.mobile-staff-info {
+    display: none;
+}
+
+@media (max-width: 767px) {
+
+    /* Hide Faculty Portal label for registered staff */
+    .navbar-links .bb:has(.mobile-staff-info) .faculty-portal-label {
+        display: none;
+    }
+
+    .mobile-staff-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .mobile-staff-name {
+        font-size: 15px;
+        font-weight: 500;
+        color: #e9d5ff;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-staff-email {
+        font-size: 12px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.6);
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}

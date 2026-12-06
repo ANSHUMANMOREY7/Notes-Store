@@ -204,14 +204,30 @@ Contact Us
   onMouseEnter={(e) => moveIndicator(e.currentTarget)}
   onFocus={(e) => moveIndicator(e.currentTarget)}
 >
-  <AnimatedIcon
+<AnimatedIcon
   icon={ShieldCheck}
   size={20}
   strokeWidth={1.5}
   className="nav-link-icon"
 />
+
+<span className="faculty-portal-label">
   Faculty Portal
-  <ChevronRight className="nav-link-arrow" size={18} />
+</span>
+
+{isAdmin && staffDetails?.name && (
+  <span className="mobile-staff-info">
+    <span className="mobile-staff-name">
+      {staffName}
+    </span>
+
+    <span className="mobile-staff-email">
+      {staffEmail}
+    </span>
+  </span>
+)}
+
+<ChevronRight className="nav-link-arrow" size={18} />
 </NavLink>
 {/* Desktop Staff Profile */}
 {isAdmin && (
