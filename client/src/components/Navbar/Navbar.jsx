@@ -3,15 +3,7 @@ import "./Navbar.css";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { FaBars, FaTimes } from "react-icons/fa";
-import {
-  LibraryBig,
-  BookOpen,
-  Info,
-  Mail,
-  ShieldCheck,
-  LogOut,
-  ChevronRight
-} from "lucide-react";
+import {LibraryBig,BookOpen,Info,Mail,ShieldCheck,LogOut,ChevronRight} from "lucide-react";
 import AnimatedIcon from "../Icons/AnimatedIcon";
 
 const Navbar = () => {
@@ -64,13 +56,13 @@ useEffect(() => {
   };
 }, [location.pathname, isAdmin, resetIndicator]);
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("adminToken");
-    navigate("/");
-    closeMenu();
-    toast.success("Logged out successfully!");
-  };
-
+const handleLogout = () => {
+  sessionStorage.removeItem("adminToken");
+  sessionStorage.removeItem("staffDetails");
+  navigate("/");
+  closeMenu();
+  toast.success("Logged out successfully!");
+};
   return (
     <div className="navbar font-[font1]">
  <Link to="/" onClick={closeMenu} className="navbar-brand">
