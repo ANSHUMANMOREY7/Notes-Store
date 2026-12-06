@@ -394,3 +394,163 @@ overscroll-behavior-y: contain;
         transition: none;
     }
 }
+/* Desktop Staff Profile */
+
+.staff-profile {
+    display: none;
+}
+
+@media (min-width: 768px) {
+
+    .staff-profile {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        z-index: 2;
+
+        padding-left: 12px;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .navbar-links .mobile-logout {
+        display: none;
+    }
+
+    .staff-profile-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        padding: 6px 10px;
+        border-radius: 10px;
+
+        background: rgba(168, 85, 247, 0.08);
+        border: 1px solid rgba(192, 132, 252, 0.18);
+
+        color: white;
+        cursor: pointer;
+
+        transition: background 0.25s ease;
+    }
+
+    .staff-profile-btn:hover {
+        background: rgba(168, 85, 247, 0.16);
+    }
+
+    /* Staff Avatar */
+
+    .staff-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+
+        border-radius: 50%;
+        background: rgba(168, 85, 247, 0.25);
+        color: #e9d5ff;
+
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* Staff Information */
+    .staff-profile-role {
+        font-size: 11px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+        white-space: nowrap;
+    }
+
+    .staff-profile-arrow {
+        color: #d8b4fe;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .staff-profile-arrow.is-open {
+        transform: rotate(180deg);
+    }
+
+    /* Profile Dropdown */
+
+    .staff-profile-dropdown {
+        position: absolute;
+        top: calc(100% + 16px);
+        right: 0;
+
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        width: 260px;
+        padding: 16px;
+        box-sizing: border-box;
+
+        background: rgba(15, 10, 22, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .staff-dropdown-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .staff-dropdown-name {
+        font-size: 15px;
+        font-weight: 500;
+        color: #e9d5ff;
+        overflow-wrap: anywhere;
+    }
+
+    .staff-dropdown-email {
+        font-size: 12px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.6);
+        overflow-wrap: anywhere;
+    }
+
+    .staff-dropdown-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    .staff-dropdown-logout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+
+        color: #f87171;
+        font-size: 14px;
+        cursor: pointer;
+
+        transition: background 0.25s ease;
+    }
+
+    .staff-dropdown-logout:hover {
+        background: rgba(239, 68, 68, 0.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .staff-profile-btn,
+    .staff-profile-arrow,
+    .staff-dropdown-logout {
+        transition: none;
+    }
+}
