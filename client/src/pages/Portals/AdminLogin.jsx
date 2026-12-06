@@ -103,12 +103,12 @@ if (isExpired) {
         throw new Error(data.message || "Invalid OTP");
       }
 
-      // Store JWT after successful verification
-      sessionStorage.setItem("adminToken", data.token);
+// Store JWT and staff details after successful verification
+sessionStorage.setItem("adminToken", data.token);
+sessionStorage.setItem("staffDetails", JSON.stringify(data.staff));
 
-      toast.success("Login successful!");
-      navigate("/admin", { replace: true });
-
+toast.success("Login successful!");
+navigate("/admin", { replace: true });
     } catch (error) {
       toast.error(error.message);
     } finally {
