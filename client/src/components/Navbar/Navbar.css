@@ -554,3 +554,35 @@ overscroll-behavior-y: contain;
         transition: none;
     }
 }
+/* Compact Desktop Staff Profile */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+    .navbar:has(.staff-profile) {
+        gap: 12px;
+        padding: 0 18px;
+    }
+
+    .navbar:has(.staff-profile) .navbar-links {
+        gap: 4px;
+    }
+
+    .navbar:has(.staff-profile) .bb {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .staff-profile {
+        padding-left: 8px;
+    }
+
+    .staff-profile-btn {
+        gap: 6px;
+        padding: 6px 8px;
+    }
+
+    .staff-avatar {
+        width: 32px;
+        height: 32px;
+    }
+}
