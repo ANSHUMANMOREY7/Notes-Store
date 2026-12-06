@@ -617,12 +617,14 @@ overscroll-behavior-y: contain;
         overflow-wrap: anywhere;
     }
 
-    .mobile-staff-email {
-        font-size: 12px;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.6);
+.mobile-staff-email {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
 
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 }
