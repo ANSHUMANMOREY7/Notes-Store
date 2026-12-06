@@ -256,7 +256,7 @@ await axios.post(`${API_URL}/api/notes/upload`, formData, {
     </PageLayout>
 
     {showModal && (
-  <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-2">
+  <div className="upload-modal fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-2">
                 <div className="relative bg-[#121212] border border-white/10 p-5 md:p-8 rounded-3xl w-full max-w-md shadow-2xl max-md:max-h-[calc(100dvh-2rem)] max-md:overflow-y-auto">
               <h2 className="text-2xl font-bold mb-2 text-purple-400">Add New Note</h2>
               <form onSubmit={handleUpload}>

@@ -354,3 +354,13 @@ html {
         padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
     }
 }
+/* Mobile toast positioning */
+@media (max-width: 767px) {
+    .toast-container {
+        --mobile-toast-top: calc(85px + env(safe-area-inset-top, 0px));
+    }
+
+    body:has(.upload-modal) .toast-container {
+        --mobile-toast-top: calc(16px + env(safe-area-inset-top, 0px));
+    }
+}

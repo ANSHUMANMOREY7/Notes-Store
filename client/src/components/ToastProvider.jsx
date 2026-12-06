@@ -1,11 +1,19 @@
 import { useState, useEffect } from "react";
-import { Toaster } from "react-hot-toast";
+import { Toaster, useToaster, useToasterStore } from "react-hot-toast";
 
 const ToastProvider = () => {
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia("(max-width: 767px)").matches
   );
+  const { pausedAt } = useToasterStore();
+  const { handlers } = useToaster();
+  const { endPause } = handlers;
 
+  useEffect(() => {
+    if (isMobile && pausedAt !== undefined) {
+      endPause();
+    }
+  }, [isMobile, pausedAt, endPause]);
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
 
@@ -21,27 +29,28 @@ const ToastProvider = () => {
   }, []);
 
   return (
-    <Toaster
-position="top-center"
-containerStyle={{
-  top: isMobile
-    ? "calc(80px + env(safe-area-inset-top, 0px))"
-    : 90,
+<Toaster
+  position="top-center"
+  containerClassName="toast-container"
+      containerStyle={{
+top: isMobile
+  ? "var(--mobile-toast-top)"
+  : 90,
 
-  bottom: isMobile
-    ? "calc(16px + env(safe-area-inset-bottom, 0px))"
-    : 16,
+        bottom: isMobile
+          ? "calc(16px + env(safe-area-inset-bottom, 0px))"
+          : 16,
 
-  left: isMobile
-    ? "max(12px, env(safe-area-inset-left, 0px))"
-    : "4%",
+        left: isMobile
+          ? "max(16px, env(safe-area-inset-left, 0px))"
+          : "4%",
 
-  right: isMobile
-    ? "max(12px, env(safe-area-inset-right, 0px))"
-    : "4%",
+        right: isMobile
+          ? "max(16px, env(safe-area-inset-right, 0px))"
+          : "4%",
 
-  zIndex: 10000,
-}}
+        zIndex: 10000,
+      }}
       toastOptions={{
         style: {
           background: "#1a1717",
