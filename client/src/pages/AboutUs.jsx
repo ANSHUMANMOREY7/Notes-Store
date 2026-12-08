@@ -16,33 +16,24 @@ const AboutUs = () => {
         {/* Text Content */}
         <div className="space-y-4 md:space-y-6">
 {/* Introduction */}
-<PanelCard className="grid grid-cols-1 sm:grid-cols-5 items-center gap-4 md:gap-6 p-5 md:p-8">
-
+<PanelCard className="p-5 md:p-8">
   {/* Introduction Text */}
-  <div className="sm:col-span-3 flex flex-col gap-4 text-center sm:text-left">
-
+<div className="flex flex-col gap-4 text-center sm:text-left">
     <span className="text-xs font-medium tracking-wider
                      text-purple-400 uppercase">
       The idea behind Notes Store
     </span>
 
-    <h2 className="font-[font1] text-2xl md:text-3xl
-                   font-semibold leading-tight">
-      Learning made{" "}
-      <span className="text-purple-400">
-        simpler.
-      </span>
-    </h2>
+<h2 className="font-[font1] text-2xl md:text-3xl
+               font-semibold text-white leading-tight">
+  Learning made simpler.
+</h2>
 
     <p className="text-sm md:text-base font-normal
                   text-gray-300 leading-relaxed">
       Created to eliminate the hassle of finding study
       materials and bring academic resources together.
     </p>
-
-    <div className="w-10 h-0.5 bg-purple-500 rounded-full
-                    mx-auto sm:mx-0" />
-
   </div>
 </PanelCard>
 
@@ -126,12 +117,11 @@ const AboutUs = () => {
 
 
 {/* Built Around Students */}
-<PanelCard className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-5 items-center gap-4 md:gap-8 p-5 md:p-8">
-
+<PanelCard className="sm:col-span-2 p-5 md:p-8">
   {/* Text Content */}
-  <div className="sm:col-span-3 flex flex-col gap-3
-                  items-center sm:items-start
-                  text-center sm:text-left">
+<div className="flex flex-col gap-3
+                items-center sm:items-start
+                text-center sm:text-left">
 
     <AnimatedIcon
       icon={GraduationCap}
@@ -172,8 +162,6 @@ const AboutUs = () => {
                 text-gray-300 leading-relaxed">
     Less time finding resources. More time building knowledge.
   </p>
-
-  <div className="w-8 h-0.5 bg-purple-500 rounded-full mt-1" />
 
 </PanelCard>
 {/* Project Identity */}
