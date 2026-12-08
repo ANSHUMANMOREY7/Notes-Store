@@ -70,7 +70,7 @@ const ContactUs = () => {
   <AnimatedIcon
     icon={ShieldCheck}
     size={32}
-    strokeWidth={2}
+    strokeWidth={1.8}
     className="text-purple-400"
   />
 </div>
@@ -98,7 +98,7 @@ const ContactUs = () => {
   <AnimatedIcon
     icon={GraduationCap}
     size={36}
-    strokeWidth={2}
+    strokeWidth={1.8}
     className="text-purple-400"
   />
 </div>
@@ -117,7 +117,7 @@ const ContactUs = () => {
                 <AnimatedIcon
   icon={MapPin}
   size={20}
-  strokeWidth={2}
+  strokeWidth={1.8}
   className="text-purple-400"
 />
 
