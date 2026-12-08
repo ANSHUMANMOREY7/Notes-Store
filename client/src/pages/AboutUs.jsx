@@ -1,6 +1,8 @@
 import PageLayout from '../components/Layout/PageLayout';
 import PageHeader from '../components/Layout/PageHeader';
-import {Layers,Folder,BookOpen,FileText,GraduationCap,Code2} from 'lucide-react';
+import AnimatedIcon from '../components/Icons/AnimatedIcon';
+import {Layers,Folder,BookOpen,FileText,GraduationCap,Code2,ShieldCheck} from 'lucide-react';
+import PanelCard from '../components/Cards/PanelCard';
 const AboutUs = () => {
   return (
     <PageLayout centered={false} className="about-page">
@@ -14,13 +16,10 @@ const AboutUs = () => {
         {/* Text Content */}
         <div className="space-y-4 md:space-y-6">
 {/* Introduction */}
-<section className="grid grid-cols-1 sm:grid-cols-5 items-center
-                    gap-4 md:gap-6 p-5 md:p-8 rounded-2xl
-                    bg-purple-500/5 border border-purple-500/20">
+<PanelCard className="grid grid-cols-1 sm:grid-cols-5 items-center gap-4 md:gap-6 p-5 md:p-8">
 
   {/* Introduction Text */}
-  <div className="sm:col-span-3 flex flex-col gap-4
-                  text-center sm:text-left">
+  <div className="sm:col-span-3 flex flex-col gap-4 text-center sm:text-left">
 
     <span className="text-xs font-medium tracking-wider
                      text-purple-400 uppercase">
@@ -45,17 +44,16 @@ const AboutUs = () => {
                     mx-auto sm:mx-0" />
 
   </div>
-</section>
+</PanelCard>
 
           {/* Feature Cards */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
 {/* Structured Learning */}
-<div className="flex flex-col gap-4 p-5 md:p-6
-                bg-white/5 border border-white/10
-                rounded-2xl text-left">
+<PanelCard className="flex flex-col gap-4 p-5 md:p-6 text-left">
 
-  <Layers
-    size={28}
+  <AnimatedIcon
+    icon={Layers}
+    size={32}
     strokeWidth={1.8}
     className="text-purple-400"
   />
@@ -69,15 +67,15 @@ const AboutUs = () => {
 
     {[
       {
-        icon: <Folder size={20} strokeWidth={1.8} />,
+        icon: Folder,
         label: "Semester"
       },
       {
-        icon: <BookOpen size={20} strokeWidth={1.8} />,
+        icon: BookOpen,
         label: "Subject"
       },
       {
-        icon: <FileText size={20} strokeWidth={1.8} />,
+        icon: FileText,
         label: "Unit"
       }
     ].map(({ icon, label }) => (
@@ -87,7 +85,11 @@ const AboutUs = () => {
                    px-3 py-2.5 rounded-lg bg-white/5"
       >
         <span className="text-purple-400">
-          {icon}
+          <AnimatedIcon
+            icon={icon}
+            size={20}
+            strokeWidth={1.8}
+          />
         </span>
 
         <span className="text-sm md:text-base text-gray-300">
@@ -98,52 +100,17 @@ const AboutUs = () => {
 
   </div>
 
-</div>
+</PanelCard>
 
 {/* Faculty Managed */}
-<div className="flex flex-col items-center justify-center
-                gap-3 p-5 md:p-6 rounded-2xl
-                bg-white/5 border border-white/10
-                text-center">
+<PanelCard className="flex flex-col items-center justify-center gap-3 p-5 md:p-6 text-center">
 
-  {/* Shield Illustration */}
-  <svg
-    viewBox="0 0 120 100"
-    className="w-28 md:w-36"
-    aria-hidden="true"
-  >
-    <circle
-      cx="60"
-      cy="50"
-      r="45"
-      fill="#a855f708"
-      stroke="#a855f725"
-    />
-
-    <circle
-      cx="60"
-      cy="50"
-      r="35"
-      fill="#a855f710"
-      stroke="#a855f740"
-    />
-
-    <path
-      d="M60 23 L83 33 V51 Q83 70 60 82 Q37 70 37 51 V33 Z"
-      fill="#a855f720"
-      stroke="#c084fc"
-      strokeWidth="1.8"
-    />
-
-    <path
-      d="M49 51 L57 59 L72 43"
-      fill="none"
-      stroke="#d8b4fe"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
+<AnimatedIcon
+  icon={ShieldCheck}
+  size={32}
+  strokeWidth={1.8}
+  className="text-purple-400"
+/>
 
   <h3 className="font-[font1] text-lg md:text-xl
                  font-semibold text-white">
@@ -155,21 +122,20 @@ const AboutUs = () => {
     Resources shared and managed by approved faculty members.
   </p>
 
-</div>
+</PanelCard>
 
 
 {/* Built Around Students */}
-<div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-5
-                items-center gap-4 md:gap-8 p-5 md:p-8
-                bg-white/5 border border-white/10 rounded-2xl">
+<PanelCard className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-5 items-center gap-4 md:gap-8 p-5 md:p-8">
 
   {/* Text Content */}
   <div className="sm:col-span-3 flex flex-col gap-3
                   items-center sm:items-start
                   text-center sm:text-left">
 
-    <GraduationCap
-      size={30}
+    <AnimatedIcon
+      icon={GraduationCap}
+      size={32}
       strokeWidth={1.8}
       className="text-purple-400"
     />
@@ -186,14 +152,11 @@ const AboutUs = () => {
     </p>
 
   </div>
-</div>
+</PanelCard>
 
-          </section>
+</section>
 {/* Our Vision */}
-<section className="flex flex-col items-center gap-3 md:gap-4
-                    p-6 md:p-8 rounded-2xl
-                    bg-purple-500/5 border border-purple-500/20
-                    text-center">
+<PanelCard className="flex flex-col items-center gap-3 md:gap-4 p-6 md:p-8 text-center">
 
   <span className="text-xs font-medium tracking-wider
                    text-purple-400 uppercase">
@@ -212,12 +175,13 @@ const AboutUs = () => {
 
   <div className="w-8 h-0.5 bg-purple-500 rounded-full mt-1" />
 
-</section>
+</PanelCard>
 {/* Project Identity */}
 <section className="flex flex-col items-center gap-2
                     py-4 md:py-6 text-center">
 
-  <Code2
+  <AnimatedIcon
+    icon={Code2}
     size={30}
     strokeWidth={1.8}
     className="text-purple-400"
