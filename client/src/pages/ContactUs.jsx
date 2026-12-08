@@ -78,13 +78,13 @@ const ContactUs = () => {
                 Faculty Registration & Access
               </h3>
 
-              <p className="text-sm text-gray-300 leading-relaxed">
+             <p className="font-sans text-sm md:text-base font-normal text-gray-300 leading-relaxed">
                 Faculty members who wish to register must
                 have their email address authorized before
                 creating an account.
               </p>
 
-              <p className="text-sm text-gray-400 leading-relaxed mt-3">
+             <p className="font-sans text-sm md:text-base font-normal text-gray-300 leading-relaxed mt-3">
                 Contact the platform administrator to request
                 registration access.
               </p>
@@ -106,7 +106,7 @@ const ContactUs = () => {
                 Academic Support
               </h3>
 
-              <p className="text-sm text-gray-300 leading-relaxed ">
+              <p className="font-sans text-sm md:text-base font-normal text-gray-300 leading-relaxed">
                 For questions regarding study materials,
                 missing notes or academic content, please
                 contact the respective faculty.
@@ -121,8 +121,8 @@ const ContactUs = () => {
   className="text-purple-400"
 />
 
-                <p className="text-sm text-gray-400 leading-relaxed">
-                  Floor 1, Block A, MCA Department.
+               <p className="font-sans text-sm md:text-base font-normal text-gray-300 leading-relaxed">
+                    Floor 1, Block A, MCA Department.
                 </p>
 
               </div>
@@ -140,7 +140,7 @@ const ContactUs = () => {
                 Get in Touch
               </h3>
 
-              <p className="text-sm text-gray-400 leading-relaxed mb-4 text-center md:text-left">
+        <p className="font-sans text-sm md:text-base font-normal text-gray-300 leading-relaxed mb-4 text-center md:text-left">
                 Registration requests, technical issues,
                 feedback or suggestions.
               </p>
