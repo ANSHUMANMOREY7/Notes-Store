@@ -18,7 +18,7 @@ const starStyle = (pos) => ({
   transform: `translate(${pos.x}vw, ${pos.y}vh)`,
 });
 
-const StarsBackground = () => {
+const StarsBackground = ({semester}) => {
   const [shuffle, setShuffle] = useState(0);
 
   const [isMobile, setIsMobile] = useState(() =>
@@ -54,7 +54,7 @@ const { small, medium, colored } = useMemo(() => ({
 
   // shuffle intentionally triggers star position regeneration.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-}), [shuffle, isMobile]);
+}), [shuffle, isMobile, semester]);
   const animationClasses =
     "animate-pulse transition-transform duration-700 motion-reduce:animate-none motion-reduce:transition-none";
 
