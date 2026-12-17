@@ -110,6 +110,20 @@ html, body {
     text-align: center;
 }
 .page-gradient {
+    background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #18052b min(160px, 15%),
+        #3b0764 min(350px, 30%),
+        #581c87 min(600px, 50%),
+        #3b0764 max(calc(100% - 450px), 65%),
+        #18052b max(calc(100% - 200px), 85%),
+        #000000 100%
+    );
+}
+/* Preserve original homepage gradient */
+.page-gradient:has(.home-mission),
+.page-gradient.home-mission {
     background: radial-gradient(
         ellipse 115% 650px at 50% calc(100% - 560px),
         #581c87 0%,
@@ -369,5 +383,16 @@ html, body {
 
     body:has(.upload-modal) .toast-container {
         --mobile-toast-top: calc(16px + env(safe-area-inset-top, 0px));
+    }
+}
+@media (max-width: 767px) {
+    .site-footer {
+        background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(0, 0, 0, 0.75) 15%,
+            #000000 35%,
+            #000000 100%
+        );
     }
 }

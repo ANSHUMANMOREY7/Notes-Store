@@ -44,22 +44,19 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="site-footer bg-transparent text-white py-8 md:py-12 mt-auto relative">
-
+<footer className="site-footer bg-transparent text-white py-5 md:py-12 mt-auto relative">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
 
         {/* Footer Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 md:gap-16">
-
+<div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-16">
           {footerSections.map((section) => (
             <div key={section.title}>
 
-              <h3 className="text-gray-200 font-medium text-sm md:text-base mb-4">
-                {section.title}
+<h3 className="text-white md:text-gray-200 font-medium text-sm md:text-base mb-3 md:mb-4">
+                  {section.title}
               </h3>
 
-              <ul className="space-y-3 md:space-y-4 text-sm text-gray-400">
-
+<ul className="space-y-2 md:space-y-4 text-sm text-gray-300 md:text-gray-400">
                 {section.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -80,8 +77,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Branding and Social Links */}
-        <div className="mt-10 md:mt-14 flex flex-wrap items-center justify-between gap-6">
-
+<div className="mt-7 md:mt-14 flex flex-wrap items-center justify-between gap-4 md:gap-6">
           <div>
             <Link to="/" className="flex items-center gap-3">
 
