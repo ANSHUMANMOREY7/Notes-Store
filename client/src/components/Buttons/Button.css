@@ -258,7 +258,7 @@
         width: 100%;
         min-width: 0;
         padding: 13px 5px;
-        background: rgba(255, 255, 255, 0.05);
+        background-color: rgba(0, 0, 0, 0.7);
         backdrop-filter: blur(8px);
         border: 1px solid rgba(182, 139, 232, 0.22);
         border-radius: 11px;
