@@ -121,11 +121,11 @@ html, body {
         #000000 100%
     );
 }
-/* Preserve original homepage gradient */
+/* Mobile homepage gradient */
 .page-gradient:has(.home-mission),
 .page-gradient.home-mission {
     background: radial-gradient(
-        ellipse 115% 650px at 50% calc(100% - 560px),
+        ellipse 115% 650px at 50% calc(100% - 800px),
         #581c87 0%,
         #3b0764 35%,
         #18052b 60%,
@@ -390,8 +390,8 @@ html, body {
         background: linear-gradient(
             to bottom,
             transparent 0%,
-            rgba(0, 0, 0, 0.75) 15%,
-            #000000 35%,
+            rgba(0, 0, 0, 0.5) 10%,
+            #000000 25%,
             #000000 100%
         );
     }
