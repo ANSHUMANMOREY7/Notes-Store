@@ -194,7 +194,7 @@ return (
 
 
         {/* Grid Container */}
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 w-full max-w-7xl justify-items-center pb-24 min-h-[400px] content-start">
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 w-full max-w-7xl justify-items-center pb-6 md:pb-24 md:min-h-[400px] content-start">
 
 {loading ? (
   <>
@@ -229,7 +229,13 @@ return (
 </div>
 
 {/* Load More Button */}
-<div className="w-full flex justify-center items-center h-24 -mt-12">
+<div
+  className={`w-full justify-center items-center md:h-24 md:-mt-12 ${
+    !loading && visibleCount < filteredNotes.length
+      ? "flex pb-6 md:pb-0"
+      : "hidden md:flex"
+  }`}
+>
   {!loading && visibleCount < filteredNotes.length && (
     <Button
       label="Load More"

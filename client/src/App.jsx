@@ -24,7 +24,7 @@ function App() {
     <ToastProvider />
     <ScrollToTop />
     <StarsBackground semester={location.pathname + location.search} />
-    <main className="flex-grow">
+    <main className="flex-grow page-content">
     <Routes>
       <Route path='/Contact' element={<ContactUs />} />
       <Route path="/" element={<Home />} />

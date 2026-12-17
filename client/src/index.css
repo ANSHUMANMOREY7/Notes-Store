@@ -13,20 +13,26 @@ html, body {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+    background: #0a0a0a;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #7c3aed;
-  border-radius: 8px;
+    background: #7c3aed;
+    border-radius: 8px;
 }
+
 @font-face {
     font-family: Font1;
     src: url("/Fonts/Poppins-SemiBold.woff2") format("woff2");
     font-display: swap;
 }
+
+/* Desktop Page Gradient */
+
 .page-gradient {
     background: radial-gradient(
         ellipse 55% 420px at 50% calc(100% - 600px),
@@ -36,9 +42,12 @@ html, body {
         #000000 100%
     );
 }
+
 .home-mission-content {
     display: contents;
 }
+
+/* Contact Submit Button */
 
 .contact-submit {
     border: 0 solid transparent;
@@ -53,41 +62,44 @@ html, body {
     color: white;
 }
 
+/* Tablet and Mobile */
+
 @media (max-width: 1023px) {
-.home-mission-content {
-    display: block;
-    width: 100%;
-    max-width: 56rem;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-}
 
-.home-mission-title {
-    margin: 0 0 1.25rem;
-    padding: 1rem 0;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1.1;
-    text-align: center;
-}
+    .home-mission-content {
+        display: block;
+        width: 100%;
+        max-width: 56rem;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
 
-.home-mission-lead {
-    max-width: 48rem;
-    margin: 0 auto 0.5rem;
-    padding: 0;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #d1d5db;
-    text-align: center;
-}
+    .home-mission-title {
+        margin: 0 0 1.25rem;
+        padding: 1rem 0;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 1.1;
+        text-align: center;
+    }
 
-.home-hero-title {
-    font-size: clamp(3rem, 13vw, 7rem) !important;
-    line-height: 1.1 !important;
-    margin-top: 1rem !important;
-}
+    .home-mission-lead {
+        max-width: 48rem;
+        margin: 0 auto 0.5rem;
+        padding: 0;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #d1d5db;
+        text-align: center;
+    }
+
+    .home-hero-title {
+        font-size: clamp(3rem, 13vw, 7rem) !important;
+        line-height: 1.1 !important;
+        margin-top: 1rem !important;
+    }
 
     .home-hero-subtitle {
         font-size: clamp(1.25rem, 4.5vw, 2.75rem) !important;
@@ -96,128 +108,149 @@ html, body {
     }
 }
 
+/* Mobile Layout and Gradients */
+
 @media (max-width: 767px) {
+
     .home-screen {
         width: 100%;
     }
-.home-mission {
-    width: 100%;
-    min-height: 100svh;
-    height: auto;
-    padding: 7rem 1.5rem 7rem;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-.page-gradient {
-    background: linear-gradient(
-        to bottom,
-        #000000 0%,
-        #18052b min(160px, 15%),
-        #3b0764 min(350px, 30%),
-        #581c87 min(600px, 50%),
-        #3b0764 max(calc(100% - 450px), 65%),
-        #18052b max(calc(100% - 200px), 85%),
-        #000000 100%
-    );
-}
-/* Mobile homepage gradient */
-.page-gradient:has(.home-mission),
-.page-gradient.home-mission {
-    background: radial-gradient(
-        ellipse 115% 650px at 50% calc(100% - 800px),
-        #581c87 0%,
-        #3b0764 35%,
-        #18052b 60%,
-        #000000 100%
-    );
-}
-.home-mission .main-btn {
-    margin-top: 5px;
-}
-.home-mission-title {
-    margin: 10px 0 14px;
-    padding: 0;
-    font-size: 36px;
-    font-weight: 800;
-    white-space: normal;
-    letter-spacing: -1.4px;
-    line-height: 1.13;
-    text-align: center;
-}
 
-.home-mobile-eyebrow {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.1px;
-    color: #c4a1ec;
-    margin-bottom: 15px;
-    text-align: center;
-}
+    .page-gradient {
+        background: #000000;
+    }
 
-.home-mobile-description {
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.65;
-    color: #cfc3dc;
-    margin: 0 0 24px;
-    text-align: center;
-}
-.home-mobile-semester-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #e3d6f0;
-    margin-bottom: 12px;
-    text-align: center;
-}
-.home-mobile-trust {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-top: 18px;
-    font-size: 11px;
-    color: #d3bde9;
-}
+    .page-content {
+        background: linear-gradient(
+            to bottom,
+            #000000 0px,
+            #18052b 220px,
+            #3b0764 650px,
+            #3b0764 100%
+        );
+    }
+
+    /* Mobile Homepage Gradient */
+
+    .page-content:has(.home-mission) {
+        background: #000000;
+    }
+
+    .home-mission {
+        width: 100%;
+        min-height: 100svh;
+        height: auto;
+        padding: 7rem 1.5rem 7rem;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        background: linear-gradient(
+            to bottom,
+            #000000 0%,
+            #18052b 20%,
+            #3b0764 70%,
+            #3b0764 100%
+        );
+    }
+
+    .home-mission .main-btn {
+        margin-top: 5px;
+    }
+
+    .home-mission-title {
+        margin: 10px 0 14px;
+        padding: 0;
+        font-size: 36px;
+        font-weight: 800;
+        white-space: normal;
+        letter-spacing: -1.4px;
+        line-height: 1.13;
+        text-align: center;
+    }
+
+    .home-mobile-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.1px;
+        color: #c4a1ec;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .home-mobile-description {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.65;
+        color: #cfc3dc;
+        margin: 0 0 24px;
+        text-align: center;
+    }
+
+    .home-mobile-semester-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #e3d6f0;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+
+    .home-mobile-trust {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 18px;
+        font-size: 11px;
+        color: #d3bde9;
+    }
+
     .portal-options {
         min-height: 100svh;
         height: auto;
         flex-direction: column;
         gap: 2rem;
     }
+
     .home-mission-content {
-    z-index: 10;
-}
+        z-index: 10;
+    }
 }
 
+/* Tablet Portal Layout */
+
 @media (min-width: 768px) and (max-width: 1023px) {
+
     .portal-options {
         min-height: 100svh;
         height: auto;
         gap: 2rem;
         padding: 7rem 2rem 3rem;
     }
-
 }
+
+/* Upload Animations */
+
 @keyframes uploadSlide {
-  0% {
-    transform: translateX(-100%);
-  }
+    0% {
+        transform: translateX(-100%);
+    }
 
-  100% {
-    transform: translateX(300%);
-  }
+    100% {
+        transform: translateX(300%);
+    }
 }
-@keyframes uploadFloat {
-  0%, 100% {
-    transform: translateY(2px);
-  }
 
-  50% {
-    transform: translateY(-3px);
-  }
+@keyframes uploadFloat {
+    0%, 100% {
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
 }
 
 /* Home Scroll Indicator */
@@ -283,16 +316,20 @@ html, body {
     scroll-margin-top: 0;
 }
 
-/* Mobile */
+/* Mobile Scroll Indicator */
+
 @media (max-width: 767px) {
+
     .home-scroll-indicator {
         font-size: 14px;
         gap: 6px;
     }
-    
 }
+
 /* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+
     .scroll-arrows svg {
         animation: none;
     }
@@ -309,6 +346,7 @@ html, body {
         opacity: 1;
     }
 }
+
 /* Animated Icon Travelling Light */
 
 .animated-icon-light {
@@ -322,10 +360,9 @@ html, body {
 .animated-icon-light svg,
 .animated-icon-light path,
 .animated-icon-light line,
+.animated-icon-light circle,
 .animated-icon-light polyline,
 .animated-icon-light polygon,
-.animated-icon-light circle,
-.animated-icon-light rect,
 .animated-icon-light ellipse {
     stroke-dasharray: 4 60;
     animation: iconLightTravel 3s linear infinite;
@@ -342,10 +379,12 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .animated-icon-light {
         display: none;
     }
 }
+
 /* ==============================
    Mobile Safe Area Support
 ================================ */
@@ -369,14 +408,21 @@ html, body {
         padding-right: env(safe-area-inset-right, 0px);
     }
 }
+
+/* Mobile About Page */
+
 @media (max-width: 767px) {
+
     .portal-options.about-page {
         padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
         padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
     }
 }
-/* Mobile toast positioning */
+
+/* Mobile Toast Positioning */
+
 @media (max-width: 767px) {
+
     .toast-container {
         --mobile-toast-top: calc(85px + env(safe-area-inset-top, 0px));
     }
@@ -385,13 +431,17 @@ html, body {
         --mobile-toast-top: calc(16px + env(safe-area-inset-top, 0px));
     }
 }
+
+/* Mobile Footer Gradient */
+
 @media (max-width: 767px) {
+
     .site-footer {
         background: linear-gradient(
             to bottom,
-            transparent 0%,
-            rgba(0, 0, 0, 0.5) 10%,
-            #000000 25%,
+            #3b0764 0%,
+            #18052b 12%,
+            #000000 30%,
             #000000 100%
         );
     }
