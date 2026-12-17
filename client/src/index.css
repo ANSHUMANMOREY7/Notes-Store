@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 html {
-  scroll-behavior:smooth;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #544966 #0a0a0a;
 }
+
 html, body {
     overflow-x: hidden;
     background-color: #000000;
     color-scheme: dark;
-}
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #544966 #0a0a0a;
 }
 
 ::-webkit-scrollbar {
@@ -28,7 +27,15 @@ html {
     src: url("/Fonts/Poppins-SemiBold.woff2") format("woff2");
     font-display: swap;
 }
-
+.page-gradient {
+    background: radial-gradient(
+        ellipse 45% 55% at 50% 100%,
+        #7e22ce 0%,
+        #3b0764 35%,
+        #18052b 60%,
+        #000000 100%
+    );
+}
 .home-mission-content {
     display: contents;
 }
@@ -47,12 +54,14 @@ html {
 }
 
 @media (max-width: 1023px) {
-    .home-mission-content {
-        display: block;
-        width: 100%;
-        max-width: 56rem;
-        margin: 0 auto;
-    }
+.home-mission-content {
+    display: block;
+    width: 100%;
+    max-width: 56rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
 
 .home-mission-title {
     margin: 0 0 1.25rem;
@@ -73,10 +82,7 @@ html {
     color: #d1d5db;
     text-align: center;
 }
-.home-mission-content {
-    position: relative;
-    z-index: 1;
-}
+
 .home-hero-title {
     font-size: clamp(3rem, 13vw, 7rem) !important;
     line-height: 1.1 !important;
@@ -94,7 +100,6 @@ html {
     .home-screen {
         width: 100%;
     }
-
 .home-mission {
     width: 100%;
     min-height: 100svh;
@@ -105,10 +110,15 @@ html {
     text-align: center;
 }
 
-.home-mission-lead {
-    margin-bottom: 0.5rem;
+.page-gradient {
+    background: radial-gradient(
+        ellipse 115% 85% at 50% 100%,
+        #581c87 0%,
+        #3b0764 35%,
+        #18052b 60%,
+        #000000 100%
+    );
 }
-
 .home-mission .main-btn {
     margin-top: 5px;
 }
@@ -163,7 +173,6 @@ html {
         height: auto;
         flex-direction: column;
         gap: 2rem;
-        padding: 7rem 2rem 3rem;
     }
     .home-mission-content {
     z-index: 10;
@@ -264,7 +273,6 @@ html {
 /* Mobile */
 @media (max-width: 767px) {
     .home-scroll-indicator {
-        bottom: 55px;
         font-size: 14px;
         gap: 6px;
     }
