@@ -6,7 +6,7 @@ const PageLayout = ({
   className = ""
 }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black to-purple-900 relative overflow-hidden">
+    <div className="min-h-screen page-gradient relative overflow-hidden">
 
       <Navbar />
 

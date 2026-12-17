@@ -61,7 +61,7 @@ try {
   }
 if (status === "loading") {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-black to-purple-950 text-white flex flex-col items-center justify-center gap-5 px-6">
+<div className="min-h-screen page-gradient text-white flex flex-col items-center justify-center gap-5 px-6">
 
       {/* Animated Security Loader */}
       <div className="relative w-20 h-20 flex items-center justify-center">
@@ -93,7 +93,7 @@ if (status === "loading") {
 }
   if (status === "error") {
     return (
-      <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen page-gradient text-white flex flex-col items-center justify-center gap-4">
         <p>Unable to verify your session.</p>
 
         <button

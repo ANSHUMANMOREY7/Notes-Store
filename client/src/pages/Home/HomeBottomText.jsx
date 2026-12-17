@@ -31,7 +31,7 @@ const HomeBottomText = () => {
   return (
     <div
       ref={sectionRef}
-      className="home-mission w-full min-h-screen bg-gradient-to-b from-black to-purple-900 text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden">
+className="home-mission page-gradient w-full min-h-screen text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden">
 <div className="home-mission-content w-full">
 
   {/* Mobile Eyebrow */}
