@@ -20,7 +20,7 @@ function App() {
   return (
     
     
-  <div className="flex flex-col min-h-screen">
+<div className="page-gradient flex flex-col min-h-screen">
     <ToastProvider />
     <ScrollToTop />
     <StarsBackground semester={location.pathname + location.search} />
