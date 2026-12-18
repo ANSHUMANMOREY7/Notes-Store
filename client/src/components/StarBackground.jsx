@@ -210,6 +210,12 @@ const StarsBackground = () => {
 
       width = canvas.clientWidth;
       height = canvas.clientHeight;
+      if (
+  width === previousWidth &&
+  height === previousHeight
+) {
+  return;
+}
 
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
@@ -326,7 +332,7 @@ const StarsBackground = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full z-[5] pointer-events-none"
+className="fixed top-0 left-0 w-full h-[100lvh] md:h-full z-[5] pointer-events-none"
     />
   );
 };
