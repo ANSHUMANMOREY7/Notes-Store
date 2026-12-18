@@ -120,7 +120,7 @@
 }
 
 
-/* ==============================
+/* ================================
    Semester Filter Buttons
 ================================ */
 .shared-btn-filter {
@@ -128,12 +128,12 @@
 }
 
 .shared-btn-filter:not(.is-active) {
-    @apply bg-white/10 ;
+    @apply bg-black/70;
 }
+
 .shared-btn-filter.is-active {
     @apply bg-purple-600;
 }
-
 /* ==============================
    Load More Button
 ================================ */
