@@ -65,7 +65,7 @@ function App() {
      <Route path="/about" element={<AboutUs />} />
     </Routes> 
     </main>
-        <div className="relative z-10">
+        <div className="relative md:z-10">
       <Footer />
     </div>
     </div>
