@@ -26,7 +26,7 @@ const NoteFilters = ({
       <select
         value={selectedSubject}
         onChange={(event) => onSubjectChange(event.target.value)}
-        className="md:w-72 px-4 py-3 rounded-xl text-sm font-semibold bg-black/60 border border-purple-500/30 text-white outline-none focus:border-purple-400 transition backdrop-blur-md cursor-pointer"
+className="md:w-72 px-4 py-3 rounded-xl text-sm font-semibold bg-black/70 border border-purple-500/30 text-white outline-none focus:border-purple-400 transition backdrop-blur-md cursor-pointer"
       >
         <option value="all" className="bg-black text-white">
           All Subjects

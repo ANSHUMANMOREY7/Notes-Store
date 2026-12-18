@@ -124,7 +124,7 @@
    Semester Filter Buttons
 ================================ */
 .shared-btn-filter {
-    @apply py-3 text-sm font-semibold text-white;
+    @apply py-3 text-sm font-semibold text-white border border-white/10;
 }
 
 .shared-btn-filter:not(.is-active) {
@@ -132,7 +132,7 @@
 }
 
 .shared-btn-filter.is-active {
-    @apply bg-purple-600;
+    @apply bg-purple-600 border-purple-500;
 }
 /* ==============================
    Load More Button
@@ -334,10 +334,9 @@
         @apply bg-red-500/10;
     }
 
-    .shared-btn-filter:not(.is-active):not(:disabled):hover {
-        @apply bg-white/20;
-    }
-
+.shared-btn-filter:not(.is-active):not(:disabled):hover {
+    @apply bg-white/20;
+}
     .shared-btn-filter.home-semester-btn:not(:disabled):hover {
         @apply bg-purple-600;
     }
