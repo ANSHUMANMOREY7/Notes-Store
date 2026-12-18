@@ -114,7 +114,7 @@ const StarsBackground = () => {
         ctx.save();
 
         ctx.shadowBlur = 8;
-        ctx.shadowColor = "#c084fc";
+        ctx.shadowColor = "#93c5fd";
 
         // Travelling light trail.
         ctx.beginPath();
@@ -122,7 +122,7 @@ const StarsBackground = () => {
         ctx.lineTo(x, y);
         ctx.lineWidth = 1.4;
         ctx.lineCap = "round";
-        ctx.strokeStyle = `rgba(216, 180, 254, ${opacity})`;
+        ctx.strokeStyle = `rgba(191, 219, 254, ${opacity})`;
         ctx.stroke();
 
         // Bright white centre.
@@ -168,8 +168,8 @@ const StarsBackground = () => {
             const opacity =
               (1 - distance / connectionDistance) * 0.4;
 
-            ctx.strokeStyle =
-              `rgba(192, 132, 252, ${opacity})`;
+ctx.strokeStyle =
+  `rgba(147, 197, 253, ${opacity})`;
 
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -196,7 +196,7 @@ const StarsBackground = () => {
 
         ctx.fillStyle =
           index % 3 === 0
-            ? `rgba(192, 132, 252, ${particle.opacity})`
+            ? `rgba(147, 197, 253, ${particle.opacity})`
             : `rgba(255, 255, 255, ${particle.opacity})`;
 
         ctx.fill();
