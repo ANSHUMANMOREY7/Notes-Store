@@ -120,15 +120,16 @@ html, body {
         background: #000000;
     }
 
-    .page-content {
-        background: linear-gradient(
-            to bottom,
-            #000000 0px,
-            #18052b 220px,
-            #3b0764 650px,
-            #3b0764 100%
-        );
-    }
+.page-content {
+    background: linear-gradient(
+        to bottom,
+        #000000 0px,
+        #000000 180px,
+        #18052b 380px,
+        #3b0764 650px,
+        #3b0764 100%
+    );
+}
 
     /* Mobile Homepage Gradient */
 
@@ -145,13 +146,14 @@ html, body {
         justify-content: center;
         text-align: center;
 
-        background: linear-gradient(
-            to bottom,
-            #000000 0%,
-            #18052b 20%,
-            #3b0764 70%,
-            #3b0764 100%
-        );
+background: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 15%,
+    #18052b 35%,
+    #3b0764 70%,
+    #3b0764 100%
+);
     }
 
     .home-mission .main-btn {
