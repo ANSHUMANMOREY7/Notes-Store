@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import StarsBackground from './components/StarBackground'
 import Home from './pages/Home/Home'
 import Students from "./pages/Portals/Students"
@@ -16,14 +16,13 @@ import ProtectedRoute from "./pages/Portals/ProtectedRoute";
 import ToastProvider from './components/ToastProvider'
 
 function App() {
-  const location = useLocation();
   return (
     
     
 <div className="page-gradient flex flex-col min-h-screen">
     <ToastProvider />
     <ScrollToTop />
-    <StarsBackground semester={location.pathname + location.search} />
+    <StarsBackground />
     <main className="flex-grow page-content">
     <Routes>
       <Route path='/Contact' element={<ContactUs />} />

@@ -82,8 +82,6 @@ useEffect(() => {
 
   toast.success("Welcome to the Student Portal!");
 
-const isMobile = window.matchMedia("(max-width: 767px)").matches;
-
   const fetchNotes = async () => {
     try {
       const res = await axios.get(`${API_URL}/api/notes`);
@@ -123,14 +121,9 @@ const isMobile = window.matchMedia("(max-width: 767px)").matches;
       console.error("Notes fetch error:", err);
       setNotes([]);
       toast.error("Unable to load notes. Please try again.");
-
 } finally {
   setLoading(false);
-
-  if (isMobile) {
-    window.dispatchEvent(new Event("stars-shuffle"));
-  }
- } 
+}
 };
 
   fetchNotes();
@@ -178,13 +171,12 @@ return (
       selectedSemester={selectedSemester}
       selectedSubject={selectedSubject}
       availableSubjects={availableSubjects}
-      onSemesterChange={(semester) => {
-        hasManualFilterSelection.current = true;
-        setSelectedSemester(selectedSemester === semester ? "all" : semester);
-        setSelectedSubject("all");
-        setVisibleCount(3);
-        window.dispatchEvent(new Event("stars-shuffle"));
-      }}
+onSemesterChange={(semester) => {
+  hasManualFilterSelection.current = true;
+  setSelectedSemester(selectedSemester === semester ? "all" : semester);
+  setSelectedSubject("all");
+  setVisibleCount(3);
+}}
       onSubjectChange={(subject) => {
         hasManualFilterSelection.current = true;
         setSelectedSubject(subject);
@@ -222,7 +214,6 @@ return (
       setSelectedSemester("all");
       setSelectedSubject("all");
       setVisibleCount(3);
-      window.dispatchEvent(new Event("stars-shuffle"));
     }}
   />
 )}

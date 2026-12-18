@@ -32,8 +32,6 @@ const AdminStats = () => {
     const controller = new AbortController();
     request.current = controller;
 
-const mobile = window.matchMedia("(max-width: 767px)").matches;
-
     initial ? setLoading(true) : setRefreshing(true);
     setError(false);
 
@@ -67,10 +65,6 @@ const mobile = window.matchMedia("(max-width: 767px)").matches;
   if (!controller.signal.aborted) {
     setLoading(false);
     setRefreshing(false);
-
-    if (initial && mobile) {
-      window.dispatchEvent(new Event("stars-shuffle"));
-    }
   }
 }
   };

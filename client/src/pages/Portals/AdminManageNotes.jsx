@@ -23,8 +23,6 @@ const AdminManageNotes = () => {
   const [deletingId, setDeletingId] = useState(null);
 
 const fetchNotes = async () => {
-  const isMobile = window.matchMedia("(max-width: 767px)").matches;
-
   try {
     setLoading(true);
 
@@ -40,13 +38,9 @@ const fetchNotes = async () => {
     console.error(err);
     toast.error("Unable to load notes. Please check your connection.");
 
-  } finally {
-    setLoading(false);
-
-    if (isMobile) {
-      window.dispatchEvent(new Event("stars-shuffle"));
-    }
-  }
+ } finally {
+  setLoading(false);
+}
 };
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -174,11 +168,10 @@ return (
           selectedSemester={selectedSemester}
           selectedSubject={selectedSubject}
           availableSubjects={availableSubjects}
-          onSemesterChange={(semester) => {
-            setSelectedSemester(selectedSemester === semester ? "all" : semester);
-            setSelectedSubject("all");
-            window.dispatchEvent(new Event("stars-shuffle"));
-          }}
+onSemesterChange={(semester) => {
+  setSelectedSemester(selectedSemester === semester ? "all" : semester);
+  setSelectedSubject("all");
+}}
           onSubjectChange={(subject) => {
             setSelectedSubject(subject);
             setVisibleCount(3);
@@ -198,12 +191,11 @@ return (
 
     <NoteCardEmpty
       hasNotes={notes.length > 0}
-      onReset={() => {
-        setSelectedSemester("all");
-        setSelectedSubject("all");
-        setVisibleCount(3);
-        window.dispatchEvent(new Event("stars-shuffle"));
-      }}
+onReset={() => {
+  setSelectedSemester("all");
+  setSelectedSubject("all");
+  setVisibleCount(3);
+}}
     />
 
   ) : (

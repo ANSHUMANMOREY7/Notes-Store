@@ -26,7 +26,6 @@ const [revokingId, setRevokingId] = useState(null);
 useEffect(() => {
   const fetchFaculty = async () => {
     if (!token) return;
-const isMobile = window.matchMedia("(max-width: 767px)").matches;
     try {
       const res = await axios.get(
         `${API_URL}/api/super-admin/faculty`,
@@ -56,10 +55,6 @@ const isMobile = window.matchMedia("(max-width: 767px)").matches;
       }
 } finally {
   setLoading(false);
-
-  if (isMobile) {
-    window.dispatchEvent(new Event("stars-shuffle"));
-  }
 }
   };
 

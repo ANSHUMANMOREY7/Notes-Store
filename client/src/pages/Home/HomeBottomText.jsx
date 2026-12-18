@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/Buttons/Button';
 import { BookOpen, FolderOpen, ShieldCheck, ArrowRight } from 'lucide-react';
@@ -7,31 +7,10 @@ import AnimatedIcon from '../../components/Icons/AnimatedIcon';
 const semesters = ["1", "2", "3", "4"];
 
 const HomeBottomText = () => {
-const sectionRef = useRef(null);
-const navigate = useNavigate();
-
-  // Send the "stars-shuffle" signal whenever the mission section scrolls into view
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          window.dispatchEvent(new Event("stars-shuffle"));
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const navigate = useNavigate();
 
   return (
-    <div
-      ref={sectionRef}
-className="home-mission w-full min-h-screen text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden">
+<div className="home-mission w-full min-h-screen text-white p-5 sm:p-8 md:p-10 flex flex-col justify-center items-center text-center relative overflow-hidden">
 <div className="home-mission-content w-full">
 
   {/* Mobile Eyebrow */}
