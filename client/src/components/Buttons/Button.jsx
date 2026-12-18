@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Button.css";
 
@@ -15,16 +15,49 @@ const Button = ({
   rel,
   type = "button",
   disabled = false,
+  instant = false,
 }) => {
-  const navigate = useNavigate();
+const navigate = useNavigate();
+const clickTimer = useRef(null);
 
-  const handleClick = () => {
+useEffect(() => {
+  return () => clearTimeout(clickTimer.current);
+}, []);
+
+const handleClick = () => {
+  if (disabled || clickTimer.current !== null) return;
+
+  const isTouchDevice = window.matchMedia(
+    "(hover: none) and (pointer: coarse)"
+  ).matches;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const executeAction = () => {
     if (onClick) {
       onClick();
-    } else {
+    } else if (variant === "default") {
       navigate(to, { state: param });
     }
   };
+
+  if (
+    !isTouchDevice ||
+    reducedMotion ||
+    instant ||
+    type !== "button"
+  ) {
+    executeAction();
+    return;
+  }
+
+  clickTimer.current = setTimeout(() => {
+    clickTimer.current = null;
+    executeAction();
+  }, 180);
+};
 
   // Preserve existing Home and Path buttons
   if (variant === "default") {
@@ -67,7 +100,7 @@ const Button = ({
       type={type}
       className={buttonClass}
       style={style}
-      onClick={onClick}
+      onClick={handleClick}
       disabled={disabled}
     >
       {label}

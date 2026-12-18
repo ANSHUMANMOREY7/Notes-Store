@@ -7,8 +7,8 @@ import AnimatedIcon from '../../components/Icons/AnimatedIcon';
 const semesters = ["1", "2", "3", "4"];
 
 const HomeBottomText = () => {
-  const sectionRef = useRef(null);
-  const navigate = useNavigate();
+const sectionRef = useRef(null);
+const navigate = useNavigate();
 
   // Send the "stars-shuffle" signal whenever the mission section scrolls into view
   useEffect(() => {
@@ -145,11 +145,11 @@ className="home-mission w-full min-h-screen text-white p-5 sm:p-8 md:p-10 flex f
   <div className="grid grid-cols-2 gap-2.5">
 
     {semesters.map((semester) => (
-      <Button
-        key={semester}
-        variant="filter"
-        className="home-mobile-semester-card"
-        onClick={() => navigate(`/Student?semester=${semester}`)}
+<Button
+  key={semester}
+  variant="filter"
+  className="home-mobile-semester-card"
+  onClick={() => navigate(`/Student?semester=${semester}`)}
         label={
           <>
             <AnimatedIcon

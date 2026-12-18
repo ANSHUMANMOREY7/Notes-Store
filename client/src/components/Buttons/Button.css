@@ -48,13 +48,13 @@
 
 .shared-btn-primary {
     @apply bg-white text-black py-3 font-bold
-    hover:bg-gray-200 text-sm shadow-lg
+     text-sm shadow-lg
     flex items-center justify-center;
 }
 
 .shared-btn-outline {
     @apply border border-white/20 text-white py-3
-    font-bold hover:bg-white/10 text-sm;
+    font-bold  text-sm;
 }
 
 
@@ -71,23 +71,23 @@
 }
 
 .shared-btn-solid-purple {
-    @apply bg-purple-600 hover:bg-purple-700;
+    @apply bg-purple-600 ;
 }
 
 .shared-btn-solid-blue {
-    @apply bg-blue-600 hover:bg-blue-700;
+    @apply bg-blue-600 ;
 }
 
 .shared-btn-solid-green {
-    @apply bg-green-600 hover:bg-green-700;
+    @apply bg-green-600 ;
 }
 
 .shared-btn-solid-amber {
-    @apply bg-amber-600 hover:bg-amber-700;
+    @apply bg-amber-600 ;
 }
 
 .shared-btn-solid-red {
-    @apply bg-red-600 hover:bg-red-700 text-sm;
+    @apply bg-red-600  text-sm;
 }
 
 
@@ -96,12 +96,11 @@
 ================================ */
 
 .shared-btn-secondary {
-    @apply bg-white/10 text-white py-3
-    hover:bg-white/20;
+    @apply bg-white/10 text-white py-3;
 }
 
 .shared-btn-secondary-outline {
-    @apply bg-white/5 hover:bg-white/10
+    @apply bg-white/5
     border border-white/10 text-white
     py-3 font-bold text-sm;
 }
@@ -113,13 +112,11 @@
 
 .shared-btn-danger-outline {
     @apply border border-red-600 text-red-600
-    bg-transparent py-3 font-bold
-    hover:bg-red-600/10 text-sm;
+    bg-transparent py-3 font-bold text-sm;
 }
 
 .shared-btn-revoke {
-    @apply border border-red-500/50 text-red-400
-    hover:bg-red-500/10 px-6 py-3 font-bold;
+    @apply border border-red-500/50 text-red-400 px-6 py-3 font-bold;
 }
 
 
@@ -131,11 +128,9 @@
 }
 
 .shared-btn-filter:not(.is-active) {
-    @apply bg-white/10 hover:bg-white/20;
+    @apply bg-white/10 ;
 }
-
-.shared-btn-filter.is-active,
-.shared-btn-filter.home-semester-btn:hover {
+.shared-btn-filter.is-active {
     @apply bg-purple-600;
 }
 
@@ -146,8 +141,7 @@
 .shared-btn-purple {
     @apply px-12 py-4 font-bold text-white text-base
     tracking-wide bg-purple-600/80 border
-    border-purple-400/40 shadow-2xl backdrop-blur-md
-    hover:bg-purple-500 hover:scale-105 duration-300;
+    border-purple-400/40 shadow-2xl backdrop-blur-md duration-300;
 }
 
 
@@ -156,14 +150,12 @@
 ================================ */
 
 .shared-btn-retry {
-    @apply bg-purple-600 hover:bg-purple-700
-    text-white px-8 py-3;
+    @apply bg-purple-600 text-white px-8 py-3;
 }
 
 .shared-btn-refresh {
     @apply flex items-center gap-2 bg-white/5
-    border border-white/10 text-white
-    hover:border-purple-500/50 px-4 py-2;
+    border border-white/10 text-white px-4 py-2;
 }
 
 
@@ -172,7 +164,7 @@
 ================================ */
 
 .shared-btn-text {
-    @apply text-sm text-purple-300 hover:text-white;
+    @apply text-sm text-purple-300 ;
 }
 
 
@@ -263,12 +255,6 @@
         border: 1px solid rgba(182, 139, 232, 0.22);
         border-radius: 11px;
     }
-
-    .shared-btn-filter.home-mobile-semester-card:hover,
-    .shared-btn-filter.home-mobile-semester-card:active {
-        background: #9333ea;
-    }
-
     .home-mobile-semester-title {
         font-size: 13px;
         font-weight: 600;
@@ -303,52 +289,106 @@
         animation: none;
         background: rgba(255, 255, 255, 0.08);
     }
+
+    .shared-btn-primary:not(:disabled):hover {
+        @apply bg-gray-200;
+    }
+
+    .shared-btn-outline:not(:disabled):hover {
+        @apply bg-white/10;
+    }
+
+    .shared-btn-solid-purple:not(:disabled):hover {
+        @apply bg-purple-700;
+    }
+
+    .shared-btn-solid-blue:not(:disabled):hover {
+        @apply bg-blue-700;
+    }
+
+    .shared-btn-solid-green:not(:disabled):hover {
+        @apply bg-green-700;
+    }
+
+    .shared-btn-solid-amber:not(:disabled):hover {
+        @apply bg-amber-700;
+    }
+
+    .shared-btn-solid-red:not(:disabled):hover {
+        @apply bg-red-700;
+    }
+
+    .shared-btn-secondary:not(:disabled):hover {
+        @apply bg-white/20;
+    }
+
+    .shared-btn-secondary-outline:not(:disabled):hover {
+        @apply bg-white/10;
+    }
+
+    .shared-btn-danger-outline:not(:disabled):hover {
+        @apply bg-red-600/10;
+    }
+
+    .shared-btn-revoke:not(:disabled):hover {
+        @apply bg-red-500/10;
+    }
+
+    .shared-btn-filter:not(.is-active):not(:disabled):hover {
+        @apply bg-white/20;
+    }
+
+    .shared-btn-filter.home-semester-btn:not(:disabled):hover {
+        @apply bg-purple-600;
+    }
+
+    .shared-btn-purple {
+        @apply duration-300;
+    }
+
+    .shared-btn-purple:not(:disabled):hover {
+        @apply bg-purple-500 scale-105;
+    }
+
+    .shared-btn-retry:not(:disabled):hover {
+        @apply bg-purple-700;
+    }
+
+    .shared-btn-refresh:not(:disabled):hover {
+        @apply border-purple-500/50;
+    }
+
+    .shared-btn-text:not(:disabled):hover {
+        @apply text-white;
+    }
 }
 /* ==============================
    Mobile Touch Feedback
 ================================ */
 
 @media (hover: none) and (pointer: coarse) {
-.button,
-.shared-btn {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    transition: none;
-    user-select: none;
-    -webkit-user-select: none;
-}
-.button:not(.auth-cta),
-.shared-btn:not(.shared-btn-text) {
-    min-height: 44px;
-}
-    /* Instant pressed feedback */
+
+    .button,
+    .shared-btn {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        transition: transform 100ms ease-out;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .button:not(.auth-cta),
+    .shared-btn:not(.shared-btn-text) {
+        min-height: 44px;
+    }
+
     .button:not(:disabled):active,
     .shared-btn:not(:disabled):active {
         transform: scale(0.95);
     }
 
-    /* Prevent unwanted hover movement */
-
-    .shared-btn-purple:hover {
-        scale: 1;
-    }
-
-    /* Prevent semester filter flickering */
-    .shared-btn-filter:not(.is-active):hover {
-        background-color: rgba(255, 255, 255, 0.1);
-    }
-
     .shared-btn-filter.is-active {
         background-color: #9333ea;
-    }
-
-    /* Homepage semester cards */
-    .shared-btn-filter.home-mobile-semester-card:not(:active):hover {
-        background: rgba(255, 255, 255, 0.05);
-    }
-
-    .shared-btn-filter.home-mobile-semester-card:active {
-        background: #9333ea;
     }
 }
 
