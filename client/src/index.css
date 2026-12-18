@@ -346,7 +346,6 @@ html, body {
         opacity: 1;
     }
 }
-
 /* Animated Icon Travelling Light */
 
 .animated-icon-light {
@@ -355,31 +354,39 @@ html, body {
     color: #ffffff;
     pointer-events: none;
     filter: drop-shadow(0 0 3px currentColor);
+    visibility: hidden;
 }
 
-.animated-icon-light svg,
-.animated-icon-light path,
-.animated-icon-light line,
-.animated-icon-light circle,
-.animated-icon-light polyline,
-.animated-icon-light polygon,
-.animated-icon-light ellipse {
-    stroke-dasharray: 4 60;
+.animated-icon-light.light-ready {
+    visibility: visible;
+}
+
+.animated-icon-light.light-ready :is(
+    path,
+    line,
+    circle,
+    rect,
+    polyline,
+    polygon,
+    ellipse
+) {
+    stroke-dasharray: 4px calc(var(--total-length) - 4px);
     animation: iconLightTravel 3s linear infinite;
 }
 
 @keyframes iconLightTravel {
     from {
-        stroke-dashoffset: 0;
+        stroke-dashoffset: var(--path-offset);
     }
 
     to {
-        stroke-dashoffset: -64;
+        stroke-dashoffset: calc(
+            var(--path-offset) - var(--total-length)
+        );
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .animated-icon-light {
         display: none;
     }
